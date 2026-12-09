@@ -1,0 +1,45 @@
+BubbaAI
+Copyright 2026 The BubbaAI authors
+
+This product includes third-party software:
+
+1. llama.cpp
+   Path: TrainWebsite/tools/llama.cpp (vendored, not tracked in git)
+   Licence: MIT
+   Copyright (c) 2023-2026 The ggml authors
+   Used for: GGUF conversion and optional quantisation of exported checkpoints.
+
+2. Python packages installed at run time (torch, transformers, tokenizers,
+   safetensors, fastapi, uvicorn, datasets, pyarrow, psutil, huggingface_hub,
+   bitsandbytes, accelerate, gguf). Each keeps its own licence; see
+   `requirements.lock` for the exact versions in use.
+
+3. Cytoscape.js
+   Path: TrainWebsite/web/vendor/cytoscape.min.js (vendored, tracked in git)
+   Licence: MIT
+   Copyright (c) 2016-2026, The Cytoscape Consortium.
+   Used for: the read-only node-link graph view in the TrainWebsite
+   internals page. The file is not modified. The full MIT permission
+   notice is at the top of that file and is repeated here:
+
+   Permission is hereby granted, free of charge, to any person obtaining a
+   copy of this software and associated documentation files (the
+   "Software"), to deal in the Software without restriction, including
+   without limitation the rights to use, copy, modify, merge, publish,
+   distribute, sublicense, and/or sell copies of the Software, and to permit
+   persons to whom the Software is furnished to do so, subject to the
+   following conditions:
+
+   The above copyright notice and this permission notice shall be included
+   in all copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+   CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
+   OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+   THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+The model weights under `exports/` are random initialisation produced by this
+repository. They contain no third-party training data.

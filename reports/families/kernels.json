@@ -1,0 +1,42 @@
+{
+  "heads": 4,
+  "hidden": 64,
+  "kernels": [
+    {
+      "causal_earlier_equal": true,
+      "finite": true,
+      "kernel": "gdn",
+      "parameters": 16904,
+      "step_parallel_max_abs": 0.0
+    },
+    {
+      "causal_earlier_equal": true,
+      "finite": true,
+      "kernel": "mamba3",
+      "parameters": 12480,
+      "step_parallel_max_abs": 0.0
+    },
+    {
+      "causal_earlier_equal": true,
+      "finite": true,
+      "kernel": "rwkv7",
+      "parameters": 16644,
+      "step_parallel_max_abs": 0.0
+    },
+    {
+      "causal_earlier_equal": true,
+      "finite": true,
+      "kernel": "retnet",
+      "parameters": 16384,
+      "step_parallel_max_abs": 0.0
+    },
+    {
+      "causal_earlier_equal": true,
+      "finite": true,
+      "kernel": "lstm",
+      "parameters": 16640,
+      "step_parallel_max_abs": 0.0
+    }
+  ],
+  "length": 16
+}

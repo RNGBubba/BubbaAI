@@ -1,0 +1,39 @@
+# Lint and format configuration (audit R-07, T-19).
+# ruff is a declared dev dependency and is installed in .venv; CI runs the same file.
+
+target-version = "py312"
+line-length = 100
+
+exclude = [
+    ".venv*",
+    ".cache",
+    "checkpoints",
+    "exports",
+    "store",
+    "unsloth_compiled_cache",
+    "TrainWebsite/tools",
+    "TrainWebsite/runs",
+    "TrainWebsite/data",
+    "*.egg-info",
+]
+
+[lint]
+select = ["E", "F", "W", "I", "UP", "B", "BLE"]
+# E501 is the formatter's job; the formatter wraps code, not comments.
+# UP017 rewrites ``timezone.utc`` to ``datetime.UTC``, which is 3.11+; the
+# project still supports 3.10 (pyproject requires-python and the CI matrix).
+ignore = ["E501", "UP017"]
+
+[lint.per-file-ignores]
+# Scripts set up sys.path before importing the project, and some import for
+# side effects only.
+"scripts/*.py" = ["E402", "F401"]
+"tests/*.py" = ["E402"]
+"TrainWebsite/tests/*.py" = ["E402"]
+# The trainer keeps its broad handlers on purpose: it must not kill a run.
+"TrainWebsite/trainer/*.py" = ["BLE001"]
+"TrainWebsite/app/*.py" = ["BLE001"]
+
+[format]
+quote-style = "double"
+indent-style = "space"

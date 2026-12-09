@@ -1,0 +1,11 @@
+{
+  "base_tensors": 326,
+  "keys_non_moe": 388,
+  "keys_with_moe": 425,
+  "moe_tensors_absent_from_non_moe": 31,
+  "non_moe": "<repo-root>\\exports\\bubba-1_785b-256k-non-moe",
+  "shared_sidecar_tensors": 62,
+  "status": "ok",
+  "unequal": [],
+  "with_moe": "<repo-root>\\exports\\bubba-1_785b-256k-with-moe"
+}

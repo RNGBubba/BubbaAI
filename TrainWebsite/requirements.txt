@@ -1,0 +1,30 @@
+# Pinned environment for the training console (TW-16, R-13, R-14).
+#
+# The source of truth for this stack is the root `pyproject.toml`:
+#   pip install -e ".[train]"
+# This file exists so `pip install -r TrainWebsite/requirements.txt` reproduces
+# the exact versions that were tested, instead of 13 unpinned lower bounds.
+#
+# Web / API
+fastapi==0.165.2
+uvicorn==0.56.0
+psutil==7.2.2
+httpx==0.29.0
+pydantic==2.14.4
+huggingface_hub==2.6.0
+datasets==5.2.0
+pyarrow==26.0.1
+
+# Trainer (no Unsloth, no TRL, no PEFT)
+# The CUDA build comes from the PyTorch index; add it when installing:
+#   pip install -r TrainWebsite/requirements.txt \
+#       --extra-index-url https://download.pytorch.org/whl/cu132
+torch==2.15.0
+transformers==5.26.0
+bitsandbytes==0.50.2
+accelerate==1.16.0
+safetensors==0.8.0
+sentencepiece==0.2.3
+
+# GGUF export
+gguf==0.19.0

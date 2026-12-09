@@ -1,0 +1,46 @@
+{
+  "finished_at": "2026-12-06T02:49:52Z",
+  "integrity": {
+    "checks": {
+      "duplicate_hashes": true,
+      "evidence_packs": true,
+      "injection_guard": true,
+      "provenance": true,
+      "raw_integrity": true
+    },
+    "contradictions_open": 0,
+    "ok": true
+  },
+  "pass": 2,
+  "reason": "idempotency-check",
+  "started_at": "2026-12-06T02:49:52Z",
+  "stats": {
+    "assertions_synced": 3,
+    "contradiction_ids": [],
+    "contradictions": 0,
+    "duplicates_skipped": 0,
+    "embeddings_refreshed": 0,
+    "errors": [],
+    "importance_updated": 23,
+    "ingested": 0,
+    "merge_pairs": [],
+    "merged": 0,
+    "sessions_summarized": 0,
+    "vault": {
+      "changed": 1,
+      "imported": 0,
+      "notes": 67,
+      "pass": 2,
+      "path": "<repo-root>\\vault"
+    },
+    "working_promoted": 0
+  },
+  "status": "ok",
+  "vault": {
+    "changed": 1,
+    "imported": 0,
+    "notes": 67,
+    "pass": 2,
+    "path": "<repo-root>\\vault"
+  }
+}

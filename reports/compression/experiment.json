@@ -1,0 +1,144 @@
+{
+  "budgets": [
+    64,
+    128,
+    256
+  ],
+  "claim": "deterministic compression views retain raw ids and recover exact raw evidence",
+  "command": "<repo-root>\\.venv\\Scripts\\python.exe <repo-root>\\scripts\\run_compression_experiment.py --input data\\eval\\wikitext2-valid.txt",
+  "compressor_version": "compression-0.1",
+  "control": "raw uncompressed records, byte-for-byte",
+  "device": "cpu",
+  "input": "data\\eval\\wikitext2-valid.txt",
+  "limitations": [
+    "token counts use the project's 4-characters/token estimate, not the BPE",
+    "learned latent memory tokens and compressive Transformer variants are not trained",
+    "hashed-code (vq) is a deterministic surrogate, not a learned codebook",
+    "quality-vs-compression is term/character based, not a language-model score"
+  ],
+  "methods": [
+    {
+      "budget_tokens": 64,
+      "exact_recovery_rate": 1.0,
+      "mean_char_ratio": 0.249917,
+      "mean_info_loss_estimate": 0.680758,
+      "mean_token_ratio": 0.250852,
+      "method": "hierarchical",
+      "query_fallback_rate": 0.916667,
+      "samples": 12
+    },
+    {
+      "budget_tokens": 128,
+      "exact_recovery_rate": 1.0,
+      "mean_char_ratio": 0.48662,
+      "mean_info_loss_estimate": 0.453307,
+      "mean_token_ratio": 0.487815,
+      "method": "hierarchical",
+      "query_fallback_rate": 0.583333,
+      "samples": 12
+    },
+    {
+      "budget_tokens": 256,
+      "exact_recovery_rate": 1.0,
+      "mean_char_ratio": 0.850773,
+      "mean_info_loss_estimate": 0.13033,
+      "mean_token_ratio": 0.851664,
+      "method": "hierarchical",
+      "query_fallback_rate": 0.0,
+      "samples": 12
+    },
+    {
+      "budget_tokens": 64,
+      "exact_recovery_rate": 1.0,
+      "mean_char_ratio": 0.189209,
+      "mean_info_loss_estimate": 0.736616,
+      "mean_token_ratio": 0.190839,
+      "method": "recursive",
+      "query_fallback_rate": 1.0,
+      "samples": 12
+    },
+    {
+      "budget_tokens": 128,
+      "exact_recovery_rate": 1.0,
+      "mean_char_ratio": 0.364607,
+      "mean_info_loss_estimate": 0.559806,
+      "mean_token_ratio": 0.366326,
+      "method": "recursive",
+      "query_fallback_rate": 0.833333,
+      "samples": 12
+    },
+    {
+      "budget_tokens": 256,
+      "exact_recovery_rate": 1.0,
+      "mean_char_ratio": 0.715845,
+      "mean_info_loss_estimate": 0.238661,
+      "mean_token_ratio": 0.716622,
+      "method": "recursive",
+      "query_fallback_rate": 0.0,
+      "samples": 12
+    },
+    {
+      "budget_tokens": 64,
+      "exact_recovery_rate": 1.0,
+      "mean_char_ratio": 0.249917,
+      "mean_info_loss_estimate": 0.680758,
+      "mean_token_ratio": 0.250852,
+      "method": "query",
+      "query_fallback_rate": 0.916667,
+      "samples": 12
+    },
+    {
+      "budget_tokens": 128,
+      "exact_recovery_rate": 1.0,
+      "mean_char_ratio": 0.48662,
+      "mean_info_loss_estimate": 0.453307,
+      "mean_token_ratio": 0.487815,
+      "method": "query",
+      "query_fallback_rate": 0.583333,
+      "samples": 12
+    },
+    {
+      "budget_tokens": 256,
+      "exact_recovery_rate": 1.0,
+      "mean_char_ratio": 0.850773,
+      "mean_info_loss_estimate": 0.13033,
+      "mean_token_ratio": 0.851664,
+      "method": "query",
+      "query_fallback_rate": 0.0,
+      "samples": 12
+    },
+    {
+      "budget_tokens": 64,
+      "exact_recovery_rate": 1.0,
+      "mean_char_ratio": 0.259016,
+      "mean_info_loss_estimate": 0.671845,
+      "mean_token_ratio": 0.258708,
+      "method": "vq",
+      "query_fallback_rate": 1.0,
+      "samples": 12
+    },
+    {
+      "budget_tokens": 128,
+      "exact_recovery_rate": 1.0,
+      "mean_char_ratio": 0.488244,
+      "mean_info_loss_estimate": 0.384388,
+      "mean_token_ratio": 0.488177,
+      "method": "vq",
+      "query_fallback_rate": 1.0,
+      "samples": 12
+    },
+    {
+      "budget_tokens": 256,
+      "exact_recovery_rate": 1.0,
+      "mean_char_ratio": 0.781505,
+      "mean_info_loss_estimate": 0.012937,
+      "mean_token_ratio": 0.78309,
+      "method": "vq",
+      "query_fallback_rate": 1.0,
+      "samples": 12
+    }
+  ],
+  "raw_recovery": "exact: join of raw ids equals the original input",
+  "result": "positive",
+  "samples": 12
+}

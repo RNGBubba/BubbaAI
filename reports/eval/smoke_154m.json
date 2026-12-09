@@ -1,0 +1,239 @@
+{
+  "claim": "held-out loss/perplexity and in-memory sidecar ablations for both 256K exports",
+  "created_at": "2026-12-07T00:42:38Z",
+  "heldout": "<repo-root>\\data\\eval\\wikitext2-valid.txt",
+  "limitations": [
+    "random initialization: losses measure the harness and architecture, not capability",
+    "no benchmark suites were run because there is no trained checkpoint or licensed data",
+    "ablation changes only in-memory gates; weights are never written"
+  ],
+  "results": [
+    {
+      "ablation": {
+        "baseline": {
+          "loss": 10.304021,
+          "perplexity": 29852.410868,
+          "seconds": 2.069,
+          "tokens": 32,
+          "windows": 1
+        },
+        "restored_disabled": [],
+        "restored_enabled": true,
+        "sidecars": []
+      },
+      "benchmark_coverage": {
+        "arc_challenge": "blocked: no trained checkpoint / licensed benchmark data",
+        "arc_easy": "blocked: no trained checkpoint / licensed benchmark data",
+        "gsm8k": "blocked: no trained checkpoint / licensed benchmark data",
+        "heldout_loss_perplexity": "measured",
+        "hellaswag": "blocked: no trained checkpoint / licensed benchmark data",
+        "humaneval_mbpp": "blocked: no trained checkpoint / licensed benchmark data",
+        "mmlu_subset": "blocked: no trained checkpoint / licensed benchmark data",
+        "triviaqa_nq": "blocked: no trained checkpoint / licensed benchmark data"
+      },
+      "command": "<repo-root>\\.venv\\Scripts\\python.exe <repo-root>\\scripts\\run_evaluation.py --models exports/bubba-154m-hf --heldout <repo-root>\\data\\eval\\wikitext2-valid.txt --seq-len 32 --max-windows 1 --device cuda",
+      "context_tested": 32,
+      "created_at": "2026-12-07T00:42:38Z",
+      "data_sha256": "f0737ed31fc1329026e95cb8b98e19c2a182c39c240ab909dc31abf2f8af58e8",
+      "families": [
+        {
+          "ablation": "not-a-sidecar",
+          "family": "dense_decoder",
+          "id": 1,
+          "kind": "core",
+          "present_in_export": false,
+          "sidecar": null,
+          "training": "reference"
+        },
+        {
+          "ablation": "not-a-sidecar",
+          "family": "encoder_only",
+          "id": 2,
+          "kind": "mode",
+          "present_in_export": false,
+          "sidecar": null,
+          "training": "active"
+        },
+        {
+          "ablation": "not-present",
+          "family": "encoder_decoder",
+          "id": 3,
+          "kind": "mode",
+          "present_in_export": false,
+          "sidecar": "cross_attention",
+          "training": "active"
+        },
+        {
+          "ablation": "not-a-sidecar",
+          "family": "sparse_attention",
+          "id": 4,
+          "kind": "mode",
+          "present_in_export": false,
+          "sidecar": null,
+          "training": "active"
+        },
+        {
+          "ablation": "not-present",
+          "family": "moe",
+          "id": 5,
+          "kind": "sidecar",
+          "present_in_export": false,
+          "sidecar": "moe",
+          "training": "user_trained"
+        },
+        {
+          "ablation": "not-present",
+          "family": "latent_moe",
+          "id": 6,
+          "kind": "sidecar",
+          "present_in_export": false,
+          "sidecar": "latent_moe",
+          "training": "user_trained"
+        },
+        {
+          "ablation": "not-present",
+          "family": "engram",
+          "id": 7,
+          "kind": "sidecar",
+          "present_in_export": false,
+          "sidecar": "engram",
+          "training": "active"
+        },
+        {
+          "ablation": "not-present",
+          "family": "mamba3",
+          "id": 8,
+          "kind": "kernel",
+          "present_in_export": false,
+          "sidecar": "recurrent",
+          "training": "active"
+        },
+        {
+          "ablation": "not-present",
+          "family": "rwkv7",
+          "id": 9,
+          "kind": "kernel",
+          "present_in_export": false,
+          "sidecar": "recurrent",
+          "training": "active"
+        },
+        {
+          "ablation": "not-present",
+          "family": "retnet",
+          "id": 10,
+          "kind": "kernel",
+          "present_in_export": false,
+          "sidecar": "recurrent",
+          "training": "active"
+        },
+        {
+          "ablation": "not-present",
+          "family": "gated_deltanet",
+          "id": 11,
+          "kind": "kernel",
+          "present_in_export": false,
+          "sidecar": "recurrent",
+          "training": "active"
+        },
+        {
+          "ablation": "not-a-sidecar",
+          "family": "hybrid_layout",
+          "id": 12,
+          "kind": "layout",
+          "present_in_export": false,
+          "sidecar": null,
+          "training": "active"
+        },
+        {
+          "ablation": "not-present",
+          "family": "lstm",
+          "id": 13,
+          "kind": "kernel",
+          "present_in_export": false,
+          "sidecar": "recurrent",
+          "training": "control"
+        },
+        {
+          "ablation": "not-a-sidecar",
+          "family": "hnet",
+          "id": 14,
+          "kind": "frontend",
+          "present_in_export": false,
+          "sidecar": null,
+          "training": "active"
+        },
+        {
+          "ablation": "not-a-sidecar",
+          "family": "looped",
+          "id": 15,
+          "kind": "execution",
+          "present_in_export": false,
+          "sidecar": null,
+          "training": "active"
+        },
+        {
+          "ablation": "not-present",
+          "family": "diffusion",
+          "id": 16,
+          "kind": "sidecar",
+          "present_in_export": false,
+          "sidecar": "diffusion",
+          "training": "active"
+        },
+        {
+          "ablation": "not-present",
+          "family": "concept",
+          "id": 17,
+          "kind": "sidecar",
+          "present_in_export": false,
+          "sidecar": "concept",
+          "training": "active"
+        },
+        {
+          "ablation": "not-present",
+          "family": "liquid",
+          "id": 18,
+          "kind": "sidecar",
+          "present_in_export": false,
+          "sidecar": "liquid",
+          "training": "active"
+        },
+        {
+          "ablation": "not-present",
+          "family": "jepa",
+          "id": 19,
+          "kind": "sidecar",
+          "present_in_export": false,
+          "sidecar": "jepa",
+          "training": "active"
+        }
+      ],
+      "heldout": "<repo-root>\\data\\eval\\wikitext2-valid.txt",
+      "limitations": [
+        "weights are random initialization; scores measure the harness, not capability",
+        "held-out text is WikiText-2 valid, tokenized by the bundled 65,536 BPE",
+        "ablation changes in-memory gate state only; no weight or file is written",
+        "no 262,144-token forward is attempted; context_tested records the real length"
+      ],
+      "max_context": 262144,
+      "metrics": {
+        "loss": 10.304021,
+        "perplexity": 29852.410868,
+        "seconds": 2.069,
+        "tokens": 32,
+        "windows": 1
+      },
+      "model": "exports\\bubba-154m-hf",
+      "sidecar_state": {
+        "disabled": [],
+        "enabled": true,
+        "gates": {},
+        "names": [],
+        "open_count": 0
+      },
+      "tensor_sha256": "54ee4b6836aff025dc8bc437468168d6a8caa3e135abc41091101da831dc632f",
+      "tokenizer_sha256": "4fc34139d49bb717f714f803d184bd6db21067a0e374220d5b1e6332d0957b01",
+      "windows": 1
+    }
+  ]
+}

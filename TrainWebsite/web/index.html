@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bubba Train — local training console</title>
+<link rel="stylesheet" href="styles.css?v=6" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">B</div>
+      <div>
+        <div class="brand-name">BUBBA<span>/</span>TRAIN</div>
+        <div class="brand-sub">local training console</div>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Sections">
+      <button class="nav-item" data-view="overview"><span class="nav-num">01</span>Overview</button>
+      <button class="nav-item" data-view="new"><span class="nav-num">02</span>New run</button>
+      <button class="nav-item" data-view="datasets"><span class="nav-num">03</span>Datasets</button>
+      <button class="nav-item" data-view="runs"><span class="nav-num">04</span>Runs</button>
+      <button class="nav-item" data-view="export"><span class="nav-num">05</span>Export</button>
+      <button class="nav-item" data-view="doctor"><span class="nav-num">06</span>Doctor</button>
+      <a class="nav-item" href="internals.html"><span class="nav-num">07</span>Internals</a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="sidebar-line"><span id="sidebar-run">No active run</span></div>
+      <div class="sidebar-line muted">127.0.0.1:8765</div>
+      <div class="sidebar-line muted">4-bit QLoRA · CUDA</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <div class="eyebrow">BUBBA 1.785B · 256K</div>
+        <h1 id="page-title">Overview</h1>
+      </div>
+      <div class="topbar-status">
+        <span id="pill-server" class="pill"><i class="dot"></i> server</span>
+        <span id="pill-gpu" class="pill"><i class="dot"></i> GPU</span>
+        <button id="global-refresh" class="btn ghost small" title="Refresh all data">Refresh</button>
+      </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section id="view-overview" class="view" hidden>
+      <div id="ov-empty" class="panel empty-state">
+        <div class="empty-kicker">NO RUN SELECTED</div>
+        <h2>Train the 1.785B export</h2>
+        <p>Pick a dataset, set the context, and watch loss, accuracy and GPU telemetry live. Runs are local and write only under <code>TrainWebsite/</code>.</p>
+        <a class="btn primary" href="#new">Start a run</a>
+      </div>
+
+      <div id="ov-content" hidden>
+        <header class="panel run-head">
+          <div class="run-head-main">
+            <div class="eyebrow">RUN</div>
+            <h2 id="ov-run-name">—</h2>
+            <div class="run-meta">
+              <span id="ov-model" class="chip">—</span>
+              <span id="ov-dataset" class="muted mono">—</span>
+            </div>
+          </div>
+          <div class="run-head-side">
+            <span id="ov-state" class="badge">—</span>
+            <button id="ov-stop" class="btn danger small" disabled>Stop run</button>
+          </div>
+          <div class="run-progress">
+            <div class="progress-head">
+              <span class="mono"><b id="ov-step">0</b> / <span id="ov-maxstep">0</span> steps</span>
+              <span class="mono muted">elapsed <b id="ov-elapsed">0s</b> · ETA <b id="ov-eta">—</b></span>
+            </div>
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ov-progress">
+              <div class="progress-fill" id="ov-progress-fill"></div>
+            </div>
+            <div class="run-sub mono muted" id="ov-sub">—</div>
+            <div class="run-sub mono muted" id="ov-usage">—</div>
+          </div>
+        </header>
+
+        <div class="tiles">
+          <div class="tile"><div class="tile-k">LOSS</div><div class="tile-v mono" id="tile-loss">—</div><div class="tile-s" id="tile-loss-s">train</div></div>
+          <div class="tile"><div class="tile-k">EVAL LOSS</div><div class="tile-v mono" id="tile-eval">—</div><div class="tile-s" id="tile-eval-s">held-out</div></div>
+          <div class="tile"><div class="tile-k">PERPLEXITY</div><div class="tile-v mono" id="tile-ppl">—</div><div class="tile-s">exp(loss)</div></div>
+          <div class="tile"><div class="tile-k">TOKEN ACC</div><div class="tile-v mono" id="tile-acc">—</div><div class="tile-s">top-1, masked</div></div>
+          <div class="tile"><div class="tile-k">LEARNING RATE</div><div class="tile-v mono" id="tile-lr">—</div><div class="tile-s">optimizer</div></div>
+          <div class="tile"><div class="tile-k">THROUGHPUT</div><div class="tile-v mono" id="tile-toks">—</div><div class="tile-s">tokens / s</div></div>
+          <div class="tile"><div class="tile-k">VRAM</div><div class="tile-v mono" id="tile-vram">—</div><div class="tile-s" id="tile-vram-s">allocated</div></div>
+          <div class="tile"><div class="tile-k">GPU UTIL</div><div class="tile-v mono" id="tile-gpu">—</div><div class="tile-s" id="tile-gpu-s">—</div></div>
+        </div>
+
+        <div class="chart-grid">
+          <article class="panel chart-panel span-2">
+            <div class="panel-head">
+              <div><h3>Loss</h3><div class="panel-sub">train · eval · smoothed</div></div>
+              <div class="chart-controls">
+                <label class="inline">Smooth
+                  <select id="loss-smooth">
+                    <option value="0">raw</option>
+                    <option value="0.85" selected>EMA 0.85</option>
+                    <option value="0.95">EMA 0.95</option>
+                  </select>
+                </label>
+                <label class="inline check"><input type="checkbox" id="loss-log" /> log</label>
+              </div>
+            </div>
+            <div class="legend" id="legend-loss"></div>
+            <div class="chart-wrap"><canvas id="chart-loss" data-chart="loss" aria-label="Training loss chart" role="img"></canvas><div class="chart-tip" hidden></div></div>
+          </article>
+
+          <article class="panel chart-panel">
+            <div class="panel-head">
+              <div><h3>Token accuracy</h3><div class="panel-sub">next-token top-1</div></div>
+              <div class="chart-controls">
+                <label class="inline">Smooth
+                  <select id="acc-smooth">
+                    <option value="0">raw</option>
+                    <option value="0.85" selected>EMA 0.85</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <div class="legend" id="legend-acc"></div>
+            <div class="chart-wrap"><canvas id="chart-acc" data-chart="acc" aria-label="Token accuracy chart" role="img"></canvas><div class="chart-tip" hidden></div></div>
+          </article>
+
+          <article class="panel chart-panel">
+            <div class="panel-head">
+              <div><h3>LR &amp; gradient norm</h3><div class="panel-sub">left: LR · right: grad norm</div></div>
+            </div>
+            <div class="legend" id="legend-lr"></div>
+            <div class="chart-wrap"><canvas id="chart-lr" data-chart="lr" aria-label="Learning rate and gradient norm chart" role="img"></canvas><div class="chart-tip" hidden></div></div>
+          </article>
+
+          <article class="panel chart-panel span-2">
+            <div class="panel-head">
+              <div><h3>GPU telemetry</h3><div class="panel-sub">utilization · VRAM · temperature</div></div>
+              <span class="mono muted small" id="gpu-name">—</span>
+            </div>
+            <div class="legend" id="legend-gpu"></div>
+            <div class="chart-wrap"><canvas id="chart-gpu" data-chart="gpu" aria-label="GPU utilization and memory chart" role="img"></canvas><div class="chart-tip" hidden></div></div>
+          </article>
+        </div>
+
+        <article class="panel log-panel">
+          <div class="panel-head">
+            <div><h3>Console</h3><div class="panel-sub" id="log-sub">train.log</div></div>
+            <div class="chart-controls">
+              <input id="log-filter" class="input small" type="search" placeholder="filter lines" aria-label="Filter log lines" />
+              <label class="inline check"><input type="checkbox" id="log-autoscroll" checked /> autoscroll</label>
+              <button id="log-clear" class="btn ghost small" type="button">Clear view</button>
+              <button id="log-download" class="btn ghost small" type="button">Save</button>
+            </div>
+          </div>
+          <pre id="log-view" class="log-view" aria-live="polite" tabindex="0">Waiting for log output…</pre>
+        </article>
+      </div>
+    </section>
+
+    <!-- NEW RUN -->
+    <section id="view-new" class="view" hidden>
+      <div class="section-head">
+        <h2>New run</h2>
+        <p>One process at a time. Batch stays 1; gradient accumulation carries the effective batch.</p>
+      </div>
+
+      <div class="new-grid">
+        <div class="stack">
+          <section class="panel">
+            <div class="panel-head"><div><h3>Model</h3><div class="panel-sub">from exports/</div></div></div>
+            <div id="model-cards" class="model-cards"><div class="skeleton h96"></div><div class="skeleton h96"></div></div>
+            <p class="warn-inline" id="model-warning" hidden></p>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><div><h3>Dataset</h3><div class="panel-sub">installed under TrainWebsite/data</div></div></div>
+            <select id="dataset-select" class="input" aria-label="Dataset"></select>
+            <p class="hint" id="dataset-hint">No datasets yet. <a href="#datasets">Search Hugging Face →</a></p>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><div><h3>Preset</h3><div class="panel-sub">starting points</div></div></div>
+            <div class="preset-row" id="preset-buttons">
+              <button type="button" class="preset active" data-preset="smoke"><b>100-step smoke</b><span>4096 ctx · eval every 25</span></button>
+              <button type="button" class="preset" data-preset="standard"><b>1,000 steps</b><span>4096 ctx · eval every 50</span></button>
+              <button type="button" class="preset" data-preset="custom"><b>Custom</b><span>keep my values</span></button>
+            </div>
+          </section>
+        </div>
+
+        <form id="run-form" class="panel form-panel" novalidate>
+          <div class="panel-head">
+            <div><h3>Configuration</h3><div class="panel-sub">writes runs/&lt;id&gt;/config.json</div></div>
+            <span class="badge neutral" id="vram-badge">~— VRAM</span>
+          </div>
+
+          <div class="field-grid">
+            <label class="field span-2">Run name
+              <input class="input" name="name" id="run-name" value="non-moe smoke" autocomplete="off" />
+            </label>
+            <label class="field">Max steps
+              <input class="input mono" name="max_steps" id="max_steps" type="number" min="1" step="1" value="100" />
+            </label>
+            <label class="field">Context length
+              <select class="input mono" name="seq_len" id="seq_len">
+                <option value="512">512</option>
+                <option value="1024">1024</option>
+                <option value="2048">2048</option>
+                <option value="4096" selected>4096</option>
+                <option value="8192" data-warning="8192 is above the measured fit on a 12 GB card; expect an out-of-memory failure">8192 (may not fit)</option>
+              </select>
+              <span class="hint">4096 is the measured fit on this GPU. 8192 is offered but may run out of memory.</span>
+            </label>
+            <label class="field span-2">Training graph
+              <select class="input" name="train_mode" id="train_mode">
+                <option value="fast" selected>Fast — every sidecar except liquid / recurrent</option>
+                <option value="full">Full — all sidecars (very slow at 4096)</option>
+                <option value="core">Core only — dense blocks, bit-exact</option>
+              </select>
+              <span class="hint">Liquid and recurrent step once per token in Python, which makes the CPU the bottleneck. Fast mode skips only those two; every tensor still runs on CUDA.</span>
+            </label>
+            <label class="field">Grad accumulation
+              <input class="input mono" name="grad_accum" id="grad_accum" type="number" min="1" max="64" value="8" />
+            </label>
+            <label class="field">Learning rate
+              <input class="input mono" name="lr" id="lr" type="number" step="any" min="0.000001" value="0.0002" />
+            </label>
+            <label class="field">LoRA rank
+              <input class="input mono" name="lora_r" id="lora_r" type="number" min="1" max="256" value="16" />
+            </label>
+            <label class="field">LoRA alpha
+              <input class="input mono" name="lora_alpha" id="lora_alpha" type="number" min="1" value="32" />
+            </label>
+            <label class="field">LoRA dropout
+              <input class="input mono" name="lora_dropout" id="lora_dropout" type="number" min="0" max="0.9" step="0.01" value="0.05" />
+            </label>
+            <label class="field span-2">Resume from checkpoint (optional)
+              <input class="input mono" name="resume_from" id="resume_from" placeholder="step_0000025 or a path under runs/&lt;id&gt;/checkpoints" autocomplete="off" />
+              <span class="hint">Leave empty to start from the base export. The trainer accepts a step number or a checkpoint path.</span>
+            </label>
+            <label class="field">Warmup steps
+              <input class="input mono" name="warmup_steps" id="warmup_steps" type="number" min="0" value="5" />
+            </label>
+            <label class="field">Eval every
+              <input class="input mono" name="eval_steps" id="eval_steps" type="number" min="1" value="25" />
+            </label>
+            <label class="field">Save every
+              <input class="input mono" name="save_steps" id="save_steps" type="number" min="1" value="25" />
+            </label>
+            <label class="field">Seed
+              <input class="input mono" name="seed" id="seed" type="number" value="3407" />
+            </label>
+            <label class="field">LR schedule
+              <select class="input" name="lr_scheduler" id="lr_scheduler">
+                <option value="linear" selected>linear</option>
+                <option value="cosine">cosine</option>
+                <option value="constant">constant</option>
+              </select>
+            </label>
+            <label class="field">Batch size
+              <input class="input mono" value="1" disabled title="Batch stays 1 on the 12 GB card" />
+            </label>
+          </div>
+
+          <p class="warn-inline" id="ctx-warning" hidden>4096 fits this card in fast mode (~5.6 GB measured, about 4.3 s per optimizer step). Full mode is launch-bound by the token-by-token sidecars and can take minutes per step; use 512 for a full-graph pass.</p>
+          <p class="hint" id="budget-hint">Choose a dataset to estimate how many passes over it these steps will make.</p>
+          <p class="warn-inline" id="epoch-warning" hidden></p>
+
+          <details class="advanced" id="advanced">
+            <summary>Advanced</summary>
+            <div class="field-grid">
+              <label class="field">Weight decay
+                <input class="input mono" name="weight_decay" id="weight_decay" type="number" step="0.001" min="0" value="0.01" />
+              </label>
+              <label class="field">Max grad norm
+                <input class="input mono" name="max_grad_norm" id="max_grad_norm" type="number" step="0.1" min="0" value="1" />
+              </label>
+              <label class="field check-field"><input type="checkbox" name="packing" id="packing" checked /> Pack sequences</label>
+              <label class="field check-field"><input type="checkbox" name="load_in_4bit" id="load_in_4bit" checked /> Load in 4-bit</label>
+              <label class="field check-field"><input type="checkbox" name="gradient_checkpointing" id="gradient_checkpointing" checked /> Gradient checkpointing</label>
+            </div>
+            <p class="hint">Packing concatenates documents to fill the context. Turn it off for chat data if you need strict turn boundaries.</p>
+          </details>
+
+          <div class="form-foot">
+            <div class="estimate mono" id="est-detail">—</div>
+            <button type="submit" class="btn primary" id="start-run">Start run</button>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- DATASETS -->
+    <section id="view-datasets" class="view" hidden>
+      <div class="section-head">
+        <h2>Datasets</h2>
+        <p>Search the Hub, inspect splits, download a bounded slice or the full corpus. Files land in <code>TrainWebsite/data</code>.</p>
+      </div>
+
+      <div class="ds-layout">
+        <section class="panel ds-search-panel">
+          <form id="ds-search-form" class="search-row">
+            <input id="ds-search" class="input" type="search" placeholder="Search datasets, e.g. fineweb-edu" aria-label="Search Hugging Face datasets" />
+            <button class="btn primary" type="submit">Search</button>
+          </form>
+          <div class="quick-row">
+            <button class="chip-btn" data-q="TinyStories">TinyStories</button>
+            <button class="chip-btn" data-q="fineweb-edu">FineWeb-Edu</button>
+            <button class="chip-btn" data-q="allenai/c4">C4</button>
+            <button class="chip-btn" data-q="smoltalk">SmolTalk</button>
+            <button class="chip-btn" data-q="ultrachat">UltraChat</button>
+          </div>
+          <div id="ds-results" class="result-list"><div class="empty small">Search the Hub or pick a shortcut.</div></div>
+        </section>
+
+        <section class="panel ds-detail-panel">
+          <div id="ds-detail" class="empty small">Select a dataset to inspect its configs, splits and preview.</div>
+        </section>
+      </div>
+
+      <div class="two-col">
+        <section class="panel">
+          <div class="panel-head"><div><h3>Installed</h3><div class="panel-sub">ready for training</div></div><button class="btn ghost small" id="ds-refresh-installed" type="button">Refresh</button></div>
+          <div id="ds-installed"><div class="empty small">No local datasets yet.</div></div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><div><h3>Downloads</h3><div class="panel-sub">streaming · parquet shards</div></div></div>
+          <div id="ds-jobs"><div class="empty small">No active downloads.</div></div>
+        </section>
+      </div>
+
+      <section class="panel danger-zone">
+        <div>
+          <h3>Download the recommended five</h3>
+          <p class="hint">TinyStories 7.6 GB · FineWeb-Edu 10BT 28.5 GB · SmolTalk 4.2 GB · UltraChat 1.6 GB · C4 en 305 GB. Full mode is about 347 GB and can take days.</p>
+        </div>
+        <div class="danger-actions">
+          <button class="btn" id="download-all-slice" type="button">Slice 100k each</button>
+          <button class="btn danger" id="download-all-full" type="button">Download all (~347 GB)</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- RUNS -->
+    <section id="view-runs" class="view" hidden>
+      <div class="section-head">
+        <h2>Runs</h2>
+        <p>Every run keeps its config, metrics, console log and adapter checkpoints.</p>
+      </div>
+
+      <section class="panel">
+        <div class="table-toolbar">
+          <input id="runs-filter" class="input small" type="search" placeholder="Filter runs" aria-label="Filter runs" />
+          <div class="toolbar-right">
+            <button id="runs-compare" class="btn small" type="button" disabled>Compare selected (0)</button>
+            <button id="runs-refresh" class="btn ghost small" type="button">Refresh</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table" id="runs-table">
+            <thead>
+              <tr>
+                <th class="w-check"></th>
+                <th data-sort="name">Run</th>
+                <th data-sort="model">Model</th>
+                <th data-sort="dataset">Dataset</th>
+                <th data-sort="state">State</th>
+                <th data-sort="step" class="num">Step</th>
+                <th data-sort="loss" class="num">Loss</th>
+                <th data-sort="eval_loss" class="num">Eval</th>
+                <th data-sort="token_acc" class="num">Acc</th>
+                <th data-sort="created_at">Created</th>
+              </tr>
+            </thead>
+            <tbody id="runs-body"><tr><td colspan="10"><div class="empty small">No runs yet.</div></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="compare-panel" hidden>
+        <div class="panel-head">
+          <div><h3>Compare</h3><div class="panel-sub">train loss overlay</div></div>
+          <button class="btn ghost small" id="compare-close" type="button">Close</button>
+        </div>
+        <div class="legend" id="legend-compare"></div>
+        <div class="chart-wrap tall"><canvas id="chart-compare" data-chart="compare" aria-label="Run comparison chart" role="img"></canvas><div class="chart-tip" hidden></div></div>
+        <div id="compare-table"></div>
+      </section>
+    </section>
+
+    <!-- EXPORT -->
+    <section id="view-export" class="view" hidden>
+      <div class="section-head">
+        <h2>Export</h2>
+        <p>Merge the adapter back into the base, or convert the dense core to GGUF for llama.cpp / Ollama / LM Studio.</p>
+      </div>
+
+      <div class="notice">
+        <b>Test the merged export, not the base.</b> The 1.785B base folders in <code>../exports</code> are random initialization (the 154M development checkpoints are also untrained), and the normal serving command loads them without an adapter. After a merged export finishes, serve that folder explicitly:<br />
+        <code>python -m bubba.serving --model TrainWebsite/exports/&lt;run_id&gt;/merged</code>
+      </div>
+
+      <div class="export-grid">
+        <form id="export-form" class="panel">
+          <div class="field-grid">
+            <label class="field span-2">Run
+              <select class="input" id="export-run"></select>
+            </label>
+            <label class="field span-2">Checkpoint
+              <select class="input" id="export-checkpoint"></select>
+            </label>
+            <label class="field span-2">Format
+              <select class="input" id="export-kind">
+                <option value="merged">Merged HF (full model, sidecars intact)</option>
+                <option value="gguf">GGUF (dense core only)</option>
+              </select>
+            </label>
+            <label class="field span-2" id="quant-field" hidden>GGUF quantization
+              <select class="input" id="export-quant">
+                <option value="q4_k_m" selected>Q4_K_M</option>
+                <option value="q5_k_m">Q5_K_M</option>
+                <option value="q8_0">Q8_0</option>
+                <option value="bf16">BF16</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="notice" id="gguf-notice" hidden>
+            <b>GGUF is core-only.</b> The 36 dense blocks are remapped to the Llama layout. Sidecars, the gated bus, MoE and LatentMoE are not representable in llama.cpp's Bubba-less runtime and are dropped. Use Merged HF for the faithful full model.
+          </div>
+
+          <div class="form-foot">
+            <div class="estimate mono" id="export-hint">Choose a run with a checkpoint.</div>
+            <button class="btn primary" id="export-start" type="submit" disabled>Start export</button>
+          </div>
+        </form>
+
+        <section class="panel">
+          <div class="panel-head"><div><h3>Export status</h3><div class="panel-sub" id="export-state">idle</div></div></div>
+          <div id="export-files" class="file-list"><div class="empty small">No export yet.</div></div>
+          <div class="hint" id="export-quant-line" hidden></div>
+          <div class="serve-block" id="serve-block" hidden>
+            <h4 class="mini-head">Serve this export</h4>
+            <div class="serve-row">
+              <code class="mono" id="serve-command">—</code>
+              <button class="btn ghost small" id="serve-copy" type="button">Copy</button>
+            </div>
+            <div class="hint" id="serve-hint"></div>
+          </div>
+          <h4 class="mini-head">Log</h4>
+          <pre id="export-log" class="log-view short">—</pre>
+        </section>
+      </div>
+    </section>
+
+    <!-- DOCTOR -->
+    <section id="view-doctor" class="view" hidden>
+      <div class="section-head">
+        <h2>Doctor</h2>
+        <p>Proves the non-Unsloth path on this machine: CUDA, bitsandbytes, 4-bit load, LoRA grads and checkpointed forward/backward at each context.</p>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div><h3>Feasibility report</h3><div class="panel-sub" id="doctor-time">not run</div></div>
+          <button class="btn primary" id="doctor-run" type="button">Run doctor</button>
+        </div>
+        <div id="doctor-report"><div class="empty small">No report yet. The doctor loads the non-MoE export, attaches LoRA and runs one backward pass at progressively longer contexts.</div></div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <span>TrainWebsite · local only</span>
+      <span class="muted">No Unsloth · no TRL · no PEFT</span>
+    </footer>
+  </main>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h2 id="modal-title">Confirm</h2>
+    <div id="modal-body" class="modal-body"></div>
+    <div class="modal-actions">
+      <button class="btn ghost" id="modal-cancel" type="button">Cancel</button>
+      <button class="btn danger" id="modal-confirm" type="button">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<noscript><div class="noscript">TrainWebsite needs JavaScript. The API is local at 127.0.0.1:8765.</div></noscript>
+<script type="module" src="app.js?v=6"></script>
+</body>
+</html>

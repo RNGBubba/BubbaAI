@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bubba Internals — graph, J-Space, Graph RAG</title>
+<link rel="stylesheet" href="styles.css?v=12" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">B</div>
+      <div>
+        <div class="brand-name">BUBBA<span>/</span>TRAIN</div>
+        <div class="brand-sub">local training console</div>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Sections">
+      <a class="nav-item" href="index.html#overview"><span class="nav-num">01</span>Overview</a>
+      <a class="nav-item" href="index.html#new"><span class="nav-num">02</span>New run</a>
+      <a class="nav-item" href="index.html#datasets"><span class="nav-num">03</span>Datasets</a>
+      <a class="nav-item" href="index.html#runs"><span class="nav-num">04</span>Runs</a>
+      <a class="nav-item" href="index.html#export"><span class="nav-num">05</span>Export</a>
+      <a class="nav-item" href="index.html#doctor"><span class="nav-num">06</span>Doctor</a>
+      <a class="nav-item active" href="internals.html" aria-current="page"><span class="nav-num">07</span>Internals</a>
+    </nav>
+
+    <!-- HISTORY: the last 20 captures and traces of this server process. It
+         sits above the footer so the footer keeps its place at the bottom. -->
+    <section class="panel int-history" aria-label="Recent captures and traces">
+      <div class="int-history-head">
+        <div>
+          <h3>History</h3>
+          <div class="panel-sub">last 20 · this server process</div>
+        </div>
+        <button class="btn ghost small" id="int-history-refresh" type="button" title="Reload the history list">Reload</button>
+      </div>
+      <div class="int-history-list" id="int-history">
+        <div class="empty small">No capture or trace yet.</div>
+      </div>
+      <p class="hint" id="int-history-note"></p>
+    </section>
+
+    <div class="sidebar-foot">
+      <div class="sidebar-line">reads a snapshot</div>
+      <div class="sidebar-line muted">127.0.0.1:8765</div>
+      <div class="sidebar-line muted">no login · local only</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <div class="eyebrow">BUBBA 1.785B · INTERNALS</div>
+        <h1 id="page-title">Internals</h1>
+      </div>
+      <div class="topbar-status">
+        <span id="pill-store" class="pill"><i class="dot"></i><span class="pill-text">store</span></span>
+        <span id="pill-snapshot" class="pill"><i class="dot"></i><span class="pill-text">snapshot</span></span>
+        <button id="int-refresh" class="btn ghost small" type="button" title="Reload the status and the graph">Refresh</button>
+      </div>
+    </header>
+
+    <div class="int-tabs" role="tablist" aria-label="Internals views">
+      <button class="int-tab" role="tab" id="tab-btn-jspace" data-tab="jspace" aria-controls="tab-jspace" aria-selected="false">J-Space</button>
+      <button class="int-tab" role="tab" id="tab-btn-graph" data-tab="graph" aria-controls="tab-graph" aria-selected="true">Graph knowledge</button>
+      <button class="int-tab" role="tab" id="tab-btn-rag" data-tab="rag" aria-controls="tab-rag" aria-selected="false">Graph RAG</button>
+    </div>
+
+    <p class="form-error" id="int-error" role="alert" hidden></p>
+
+    <!-- J-SPACE -->
+    <section id="tab-jspace" class="view" role="tabpanel" aria-labelledby="tab-btn-jspace" hidden>
+      <div class="section-head">
+        <h2>J-Space — logit lens, Jacobian row, steering</h2>
+        <p>This is a logit lens plus one exact Jacobian row per layer, not the corpus-averaged J-lens. No subspace is computed.</p>
+      </div>
+
+      <div class="int-banner">
+        <span id="js-progress-text">No capture yet. Pick a model, type a prompt, press Run.</span>
+        <span class="int-counts" id="js-progress-meta"></span>
+        <button class="btn ghost small" id="js-stop" type="button" hidden>Stop capture</button>
+      </div>
+      <p class="int-note" id="js-avail" hidden></p>
+
+      <div class="js-layout">
+        <div class="js-side">
+          <section class="panel">
+            <div class="panel-head">
+              <div><h3>Capture</h3><div class="panel-sub">one prompt, one short process</div></div>
+            </div>
+            <label class="field">Model
+              <select class="input" id="js-model" aria-label="Model to capture"></select>
+            </label>
+            <p class="hint" id="js-model-note" hidden></p>
+            <label class="field" style="margin-top:8px">Prompt
+              <textarea class="input js-prompt" id="js-prompt" rows="3" spellcheck="false" aria-label="Prompt to capture">The capital of France is</textarea>
+            </label>
+            <div class="js-row">
+              <label class="field">Layers
+                <input class="input mono" id="js-layers" placeholder="auto: 8 spaced" aria-label="Layers to capture, comma separated" />
+              </label>
+              <label class="field">Positions
+                <input class="input mono" id="js-positions" placeholder="last token" aria-label="Token positions to capture, comma separated" />
+              </label>
+            </div>
+            <div class="js-row" style="margin-top:8px">
+              <label class="field">Top-k
+                <input class="input mono" id="js-topk" type="number" min="1" max="20" value="5" />
+              </label>
+              <label class="field">Target token
+                <input class="input mono" id="js-target" type="number" min="0" placeholder="from lens" />
+              </label>
+            </div>
+            <button class="btn primary block" id="js-run" type="button" style="margin-top:10px">Run capture</button>
+            <button class="btn ghost small block" id="js-export" type="button" style="margin-top:8px" disabled>Export JSON</button>
+            <p class="hint">A capture loads the model and holds the GPU. One capture runs at a time, and it is refused while a training run uses the GPU.</p>
+            <div class="js-flags">
+              <span class="badge neutral" id="js-precision" hidden>—</span>
+              <span class="badge neutral" id="js-model-hash" hidden>—</span>
+              <span class="badge neutral" id="js-input-hash" hidden>—</span>
+            </div>
+            <p class="warn-inline" id="js-warning" hidden></p>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div><h3>Steering</h3><div class="panel-sub" id="js-steer-sub">a second capture of the same prompt</div></div>
+            </div>
+            <label class="field">Layer
+              <input class="input mono" id="js-steer-layer" type="number" min="0" aria-label="Layer to steer" />
+            </label>
+            <label class="field" style="margin-top:8px">Scale
+              <input class="js-range" id="js-steer-scale" type="range" min="-8" max="8" step="0.5" value="2" aria-label="Steering scale" />
+            </label>
+            <div class="int-counts" style="margin-top:2px"><span id="js-steer-scale-label">2.0</span></div>
+            <button class="btn block" id="js-steer-run" type="button" style="margin-top:10px" disabled>Steer and compare</button>
+            <p class="hint">This starts a new capture: this phase has no warm worker, so the model loads again.</p>
+            <div id="js-steer-table"><div class="empty small">No steering run yet.</div></div>
+          </section>
+        </div>
+
+        <section class="panel js-main" style="padding:10px">
+          <div class="int-counts" id="js-grid-meta">No capture loaded.</div>
+          <div class="js-grid-wrap">
+            <table class="js-grid-table" id="js-grid-table" aria-label="Logit lens: layers by token position">
+              <thead id="js-grid-head"></thead>
+              <tbody id="js-grid-body"></tbody>
+            </table>
+          </div>
+          <p class="warn-inline" id="js-truncated" hidden></p>
+        </section>
+
+        <div class="js-detail">
+          <section class="panel">
+            <div class="panel-head">
+              <div><h3>Jacobian row</h3><div class="panel-sub" id="js-jac-sub">one exact autograd row</div></div>
+              <span class="badge neutral" id="js-jac-layer" hidden>—</span>
+            </div>
+            <canvas class="js-chart" id="js-jac-chart" height="180" aria-label="Jacobian row: the eight largest dimensions" role="img"></canvas>
+            <div class="int-counts" id="js-jac-meta">No row yet.</div>
+            <p class="int-note" id="js-jac-note" hidden></p>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div><h3>Selected cell</h3><div class="panel-sub">click a cell in the grid</div></div>
+            </div>
+            <div id="js-cell"><div class="empty small">No cell selected.</div></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRAPH -->
+    <section id="tab-graph" class="view" role="tabpanel" aria-labelledby="tab-btn-graph">
+      <div class="int-banner">
+        <span id="int-banner-text">Snapshot not loaded yet.</span>
+        <span class="int-counts" id="int-banner-meta"></span>
+      </div>
+
+      <div class="int-grid">
+        <div class="int-side">
+          <section class="panel">
+            <div class="panel-head">
+              <div><h3>Filters</h3><div class="panel-sub">applies to nodes and edges</div></div>
+            </div>
+            <h4 class="int-sub" style="margin-top:0">Node type</h4>
+            <div class="int-types" id="int-types"><div class="empty small">Loading…</div></div>
+            <h4 class="int-sub">As of date</h4>
+            <input class="input" id="int-asof" type="date" aria-label="Show the graph as of this date" />
+            <label class="int-type-row" style="margin-top:8px">
+              <input type="checkbox" id="int-expired" checked /> include expired edges
+            </label>
+            <div class="row-actions" style="margin-top:10px">
+              <button class="btn small" id="int-clear" type="button">Clear filters</button>
+            </div>
+            <p class="hint">An expired edge ends at <code>valid_to</code>. It is drawn faded and dashed.</p>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div><h3>Contradictions</h3><div class="panel-sub" id="int-contra-sub">disputed and resolved</div></div>
+            </div>
+            <div class="int-list" id="int-contradictions"><div class="empty small">Loading…</div></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div><h3>Snapshot</h3><div class="panel-sub">read-only copy of the store</div></div>
+            </div>
+            <dl class="int-kv" id="int-snapshot-kv"></dl>
+            <button class="btn small block" id="int-snapshot-refresh" type="button" style="margin-top:10px">Refresh snapshot</button>
+            <p class="hint">Copies <code>store/memory.sqlite3</code> into <code>data/internals/</code>. The live store is only read.</p>
+          </section>
+        </div>
+
+        <section class="panel int-main" style="padding:10px">
+          <div class="int-counts" id="int-counts" style="margin:0 2px 8px">No graph loaded yet.</div>
+          <div class="int-canvas" id="int-canvas" aria-label="Knowledge graph" role="img"></div>
+          <p class="int-note" id="int-canvas-note" style="margin-top:8px" hidden></p>
+          <p class="warn-inline int-trunc" id="int-trunc" hidden></p>
+        </section>
+
+        <div class="int-detail">
+          <section class="panel">
+            <div class="panel-head">
+              <div><h3>Node detail</h3><div class="panel-sub" id="int-detail-sub">click a node</div></div>
+              <span class="badge neutral" id="int-detail-type" hidden>—</span>
+            </div>
+            <div id="int-detail"><div class="empty small">Click a node in the graph to see its attributes, source record, assertions and neighbours.</div></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRAPH RAG -->
+    <section id="tab-rag" class="view" role="tabpanel" aria-labelledby="tab-btn-rag" hidden>
+      <div class="section-head">
+        <h2>Graph RAG trace</h2>
+        <p>Seeds, two hops of graph expansion and the evidence pack, with the citations behind each item. The trace runs on a throwaway copy of the store.</p>
+      </div>
+
+      <p class="form-error" id="rag-error" role="alert" hidden></p>
+
+      <div class="rag-layout">
+        <div class="rag-col rag-left">
+          <section class="panel">
+            <div class="panel-head">
+              <div><h3>Query</h3><div class="panel-sub">one hybrid search, two hops</div></div>
+            </div>
+            <label class="field">Question
+              <textarea class="input rag-query" id="rag-query" rows="3" spellcheck="false" aria-label="Question to trace">memory evidence pack</textarea>
+            </label>
+            <div class="rag-row">
+              <label class="field">Budget
+                <select class="input" id="rag-budget" aria-label="Token budget">
+                  <option value="cheap">cheap</option>
+                  <option value="standard" selected>standard</option>
+                  <option value="deep">deep</option>
+                </select>
+              </label>
+              <label class="field">Max tokens
+                <input class="input mono" id="rag-maxtokens" type="number" min="256" max="262144" placeholder="budget default" />
+              </label>
+            </div>
+            <label class="field" id="rag-reason-field" style="margin-top:8px" hidden>Why the deep budget
+              <input class="input" id="rag-reason-input" placeholder="at least 12 characters" aria-label="Reason for the deep budget" />
+            </label>
+            <button class="btn primary block" id="rag-run" type="button" style="margin-top:10px">Run trace</button>
+            <div class="rag-row" style="margin-top:8px">
+              <button class="btn ghost small" id="rag-cancel" type="button" disabled>Cancel</button>
+              <button class="btn ghost small" id="rag-export" type="button" disabled>Export JSON</button>
+            </div>
+            <p class="hint">Enter runs it; Shift+Enter adds a line. The trace copies the store to <code>data/internals/traces/</code> and deletes the copy.</p>
+            <p class="int-note" id="rag-avail" style="margin-top:8px" hidden></p>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div><h3>Seeds</h3><div class="panel-sub" id="rag-seeds-sub">records the search returned</div></div>
+            </div>
+            <div class="rag-list" id="rag-seeds"><div class="empty small">No trace yet.</div></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div><h3>Seed nodes</h3><div class="panel-sub" id="rag-seed-nodes-sub">the nodes the walk started from</div></div>
+            </div>
+            <div class="rag-list" id="rag-seed-nodes"><div class="empty small">No trace yet.</div></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div><h3>Walk</h3><div class="panel-sub" id="rag-walk-sub">two hops from the seeds</div></div>
+            </div>
+            <div class="rag-list" id="rag-walk"><div class="empty small">No trace yet.</div></div>
+          </section>
+        </div>
+
+        <section class="panel rag-col rag-mid">
+          <div class="panel-head">
+            <div><h3>Pack items</h3><div class="panel-sub" id="rag-items-sub">in pack order</div></div>
+            <span class="badge neutral" id="rag-pack-badge" hidden>—</span>
+          </div>
+          <p class="rag-summary" id="rag-summary">No trace yet. Ask a question and press Run trace.</p>
+          <p class="int-note" id="rag-channels" hidden></p>
+          <div class="rag-items" id="rag-items"><div class="empty small">Run a trace to see the pack.</div></div>
+        </section>
+
+        <div class="rag-col rag-right">
+          <section class="panel">
+            <div class="panel-head">
+              <div><h3>Prompt block</h3><div class="panel-sub" id="rag-prompt-sub">exactly what the model receives</div></div>
+            </div>
+            <pre class="rag-prompt" id="rag-prompt">No trace yet.</pre>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div><h3>Timings</h3><div class="panel-sub">against a throwaway copy</div></div>
+            </div>
+            <dl class="int-kv" id="rag-timings"></dl>
+            <p class="int-note" id="rag-persisted">The live store was not written; the trace ran on a throwaway copy.</p>
+            <p class="warn-inline" id="rag-warnings" hidden></p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>TrainWebsite · internals · local only</span>
+      <span class="muted">snapshot reads · no writes to store/</span>
+    </footer>
+  </main>
+</div>
+
+<script src="vendor/cytoscape.min.js"></script>
+<script type="module" src="internals.js?v=8"></script>
+</body>
+</html>

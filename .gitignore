@@ -1,0 +1,64 @@
+# --- weights and large artifacts (never in git) ---
+checkpoints/
+exports/
+*.safetensors
+*.gguf
+*.pt
+*.bin
+*.parquet
+
+# --- live data and generated state ---
+store/
+TrainWebsite/data/datasets/
+TrainWebsite/data/jobs/
+TrainWebsite/runs/
+TrainWebsite/exports/
+TrainWebsite/doctor.json
+TrainWebsite/server.log
+TrainWebsite/server-test.log
+.memory-pass.json
+.vault-sync.json
+launcher-test.log
+
+# --- environments and caches ---
+.venv/
+.venv-unsloth/
+.cache/
+.pytest_cache/
+__pycache__/
+*.pyc
+unsloth_compiled_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# --- vendored third-party tree (250 MB, has its own .git) ---
+TrainWebsite/tools/llama.cpp/
+
+# --- logs ---
+*.log
+
+# --- local secrets, state and backups ---
+.env
+.env.*
+!.env.example
+backups/
+inbox/*
+!inbox/.gitkeep
+
+# --- private release material (never publish) ---
+# The owner's memory notes and the Obsidian mirror of the memory store.
+vault/
+# Internal audit notes. They name accepted risks and local paths.
+audit/
+# Local tool state.
+.freebuff/
+# Runtime state of the training console: datasets, jobs, logs, merged output.
+TrainWebsite/data/
+TrainWebsite/logs/
+TrainWebsite/dashboard.png
+TrainWebsite/.session-token
+# Release-prep scratch file, if one is ever left behind.
+.release-prep.py

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+# Runtime data, not source (TW-29, TW-34).
+data/
+runs/
+exports/
+logs/
+server.log
+*.log
+doctor.json
+dashboard*.png
+.session-token

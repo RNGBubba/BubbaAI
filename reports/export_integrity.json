@@ -1,0 +1,98 @@
+{
+  "all_unchanged": true,
+  "baseline_file": "reports/export_baseline.sha256",
+  "checked_at": "2026-12-07T00:54:51.998320+00:00",
+  "claim": "existing export weights, config, tokenizer and shims are byte-identical before and after the evidence pass",
+  "files": {
+    "exports/bubba-1_785b-256k-non-moe/chat_template.jinja": {
+      "actual": "efc39208872e93667296bbc8d8843ad9b735ab7e4e8f36d3ca9002a3f581994f",
+      "expected": "efc39208872e93667296bbc8d8843ad9b735ab7e4e8f36d3ca9002a3f581994f",
+      "unchanged": true
+    },
+    "exports/bubba-1_785b-256k-non-moe/config.json": {
+      "actual": "4096e836ba62fc558bc12eddafd405cc4916e64504ba83b283b75854563587c8",
+      "expected": "4096e836ba62fc558bc12eddafd405cc4916e64504ba83b283b75854563587c8",
+      "unchanged": true
+    },
+    "exports/bubba-1_785b-256k-non-moe/configuration_bubba.py": {
+      "actual": "ac0d33cb725d9759ef9eca187584abae0fe4e7253bb556291cfcfa8947787d83",
+      "expected": "ac0d33cb725d9759ef9eca187584abae0fe4e7253bb556291cfcfa8947787d83",
+      "unchanged": true
+    },
+    "exports/bubba-1_785b-256k-non-moe/generation_config.json": {
+      "actual": "797b1720a5e6d1045e29dc37f552eae9c3b6966e18831a80b786413b038e08cd",
+      "expected": "797b1720a5e6d1045e29dc37f552eae9c3b6966e18831a80b786413b038e08cd",
+      "unchanged": true
+    },
+    "exports/bubba-1_785b-256k-non-moe/model.safetensors": {
+      "actual": "1f1954b7fa817020fea257845b398bfd54342c395b48f2f42f79666f41f0e32c",
+      "expected": "1f1954b7fa817020fea257845b398bfd54342c395b48f2f42f79666f41f0e32c",
+      "unchanged": true
+    },
+    "exports/bubba-1_785b-256k-non-moe/modeling_bubba.py": {
+      "actual": "ae04c6f5ff035d15edfe28a4a03a08a6aac98984d3fef2cfb664de1f9b5dfe66",
+      "expected": "ae04c6f5ff035d15edfe28a4a03a08a6aac98984d3fef2cfb664de1f9b5dfe66",
+      "unchanged": true
+    },
+    "exports/bubba-1_785b-256k-non-moe/tokenizer.json": {
+      "actual": "13161d88754aa796156740f579128a61331bb177f28e1f61c76e274823fdfc33",
+      "expected": "13161d88754aa796156740f579128a61331bb177f28e1f61c76e274823fdfc33",
+      "unchanged": true
+    },
+    "exports/bubba-1_785b-256k-non-moe/tokenizer_config.json": {
+      "actual": "f9da1038098b9139c792b636ae977c342233fccc3e0d88c14a0058254ef6d6f5",
+      "expected": "f9da1038098b9139c792b636ae977c342233fccc3e0d88c14a0058254ef6d6f5",
+      "unchanged": true
+    },
+    "exports/bubba-1_785b-256k-with-moe/chat_template.jinja": {
+      "actual": "efc39208872e93667296bbc8d8843ad9b735ab7e4e8f36d3ca9002a3f581994f",
+      "expected": "efc39208872e93667296bbc8d8843ad9b735ab7e4e8f36d3ca9002a3f581994f",
+      "unchanged": true
+    },
+    "exports/bubba-1_785b-256k-with-moe/config.json": {
+      "actual": "ea58dd3d6e24f87007f34b1e798bda79930701a3a2ce160cbb4db1ebb4b4d296",
+      "expected": "ea58dd3d6e24f87007f34b1e798bda79930701a3a2ce160cbb4db1ebb4b4d296",
+      "unchanged": true
+    },
+    "exports/bubba-1_785b-256k-with-moe/configuration_bubba.py": {
+      "actual": "ac0d33cb725d9759ef9eca187584abae0fe4e7253bb556291cfcfa8947787d83",
+      "expected": "ac0d33cb725d9759ef9eca187584abae0fe4e7253bb556291cfcfa8947787d83",
+      "unchanged": true
+    },
+    "exports/bubba-1_785b-256k-with-moe/generation_config.json": {
+      "actual": "797b1720a5e6d1045e29dc37f552eae9c3b6966e18831a80b786413b038e08cd",
+      "expected": "797b1720a5e6d1045e29dc37f552eae9c3b6966e18831a80b786413b038e08cd",
+      "unchanged": true
+    },
+    "exports/bubba-1_785b-256k-with-moe/model.safetensors": {
+      "actual": "d836edf246b3ee6e008cd0f707491f8a8e2aa603717532014e35b1d92dfa7d96",
+      "expected": "d836edf246b3ee6e008cd0f707491f8a8e2aa603717532014e35b1d92dfa7d96",
+      "unchanged": true
+    },
+    "exports/bubba-1_785b-256k-with-moe/modeling_bubba.py": {
+      "actual": "ae04c6f5ff035d15edfe28a4a03a08a6aac98984d3fef2cfb664de1f9b5dfe66",
+      "expected": "ae04c6f5ff035d15edfe28a4a03a08a6aac98984d3fef2cfb664de1f9b5dfe66",
+      "unchanged": true
+    },
+    "exports/bubba-1_785b-256k-with-moe/tokenizer.json": {
+      "actual": "13161d88754aa796156740f579128a61331bb177f28e1f61c76e274823fdfc33",
+      "expected": "13161d88754aa796156740f579128a61331bb177f28e1f61c76e274823fdfc33",
+      "unchanged": true
+    },
+    "exports/bubba-1_785b-256k-with-moe/tokenizer_config.json": {
+      "actual": "f9da1038098b9139c792b636ae977c342233fccc3e0d88c14a0058254ef6d6f5",
+      "expected": "f9da1038098b9139c792b636ae977c342233fccc3e0d88c14a0058254ef6d6f5",
+      "unchanged": true
+    }
+  },
+  "manifest_added": {
+    "bubba-1_785b-256k-non-moe": "bubba-release-manifest/1",
+    "bubba-1_785b-256k-with-moe": "bubba-release-manifest/1"
+  },
+  "manifests_claim_release_candidate": {
+    "bubba-1_785b-256k-non-moe": false,
+    "bubba-1_785b-256k-with-moe": false
+  },
+  "training_performed": false,
+  "weights_modified": false
+}

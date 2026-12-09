@@ -1,0 +1,11 @@
+{
+  "count": 28248,
+  "created_at": "2026-12-06T02:56:36Z",
+  "documents": 10,
+  "dtype": "uint16",
+  "path": "val-00000.bin",
+  "seed": 0,
+  "sha256": "2ced4ad95fc92dcb2829a8a7800019a8e3d1816e4d0e39582c3ee7dcd9d31649",
+  "split": "val",
+  "tokenizer_hash": "4fc34139d49bb717f714f803d184bd6db21067a0e374220d5b1e6332d0957b01"
+}

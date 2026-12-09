@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bubba-ai"
+# One version source: bubba/__init__.py __version__ (audit R-21).
+dynamic = ["version"]
+description = "Bubba AI: clean-room 1.785B Ultra Hybrid decoder plus the UNBOUNDED persistent machine memory (untrained interface exports)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+# The model stack. `bubba.modeling.hf` imports transformers at module level, so
+# anything that loads, exports or serves a checkpoint needs this extra.
+# `import bubba` and the memory system work without it.
+model = [
+    "torch>=2.2",
+    "transformers>=4.40",
+    "tokenizers>=0.20",
+    "safetensors>=0.4",
+]
+# Kept for existing scripts; same packages as `model` minus transformers.
+train = ["torch>=2.2", "tokenizers>=0.20", "safetensors>=0.4"]
+data = ["datasets>=3", "pyarrow>=15"]
+gguf = ["gguf>=0.10"]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5",
+    "ruff>=0.6",
+    # `tomllib` is 3.11+; the CI matrix still runs 3.10 (audit N-T-01).
+    "tomli>=2; python_version < '3.11'",
+]
+
+[project.scripts]
+bubba = "bubba.cli:main"
+bubba-memory = "bubba.cognition.memory.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["bubba*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "bubba.__version__" }
+
+[tool.coverage.run]
+# Audit T-18: measure the library, not the tests or the vendored trees.
+source = ["bubba"]
+branch = true
+omit = ["*/tests/*", "TrainWebsite/tools/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+]
+
+[tool.pytest.ini_options]
+# TrainWebsite has its own tests; they were never collected before (audit T-06).
+testpaths = ["tests", "TrainWebsite/tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "cuda: requires a CUDA GPU",
+    "slow: takes more than a few seconds",
+    "model: requires a trained checkpoint",
+]

@@ -1,0 +1,70 @@
+{
+  "claim": "inference-only serving layer accepted a real HTTP completion",
+  "command": "python -c \"from bubba.serving.smoke import run_smoke; run_smoke('<repo-root>\\\\exports\\\\bubba-1_785b-256k-with-moe', 'reports\\\\serving\\\\smoke_with_moe.json')\"",
+  "config_sha256": "ea58dd3d6e24f87007f34b1e798bda79930701a3a2ce160cbb4db1ebb4b4d296",
+  "control": "single deterministic completion; no serving control",
+  "device": "cuda",
+  "health": {
+    "default_max_len": 32768,
+    "max_model_len": 262144,
+    "model": "bubba-1_785b-256k-with-moe",
+    "status": "ok",
+    "training": false,
+    "weights_written": false
+  },
+  "http_status": 200,
+  "limitations": [
+    "One deterministic completion on one prompt; this is a serving smoke, not a benchmark.",
+    "No full 262,144-token prompt is run on the 12 GB RTX 3060.",
+    "The report hashes the weights before and after serving to prove no write."
+  ],
+  "model": "<repo-root>\\exports\\bubba-1_785b-256k-with-moe",
+  "model_id": "bubba-1_785b-256k-with-moe",
+  "optimizer": false,
+  "request": {
+    "max_tokens": 1,
+    "prompt": "The Bubba decoder is",
+    "temperature": 0
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "text": " ZeRO"
+      }
+    ],
+    "created": 1796607796,
+    "id": "cmpl_1796607796754",
+    "model": "bubba-1_785b-256k-with-moe",
+    "object": "text_completion",
+    "serving": {
+      "kv_cache_dtype": "auto",
+      "max_model_len": 262144,
+      "training": false,
+      "use_cache": false,
+      "weights_written": false
+    },
+    "timings": {
+      "cached_tokens": 0,
+      "decode_ms": 0.0,
+      "peak_memory_bytes": 3790402048,
+      "prefill_ms": 936.715,
+      "total_ms": 946.279
+    },
+    "usage": {
+      "completion_tokens": 1,
+      "prompt_tokens": 4,
+      "total_tokens": 5
+    }
+  },
+  "result": "http_200",
+  "samples": 1,
+  "saved": false,
+  "status": "ok",
+  "training": false,
+  "wall_seconds": 19.746,
+  "weights_sha256": "d836edf246b3ee6e008cd0f707491f8a8e2aa603717532014e35b1d92dfa7d96",
+  "weights_unchanged": true,
+  "weights_written": false
+}

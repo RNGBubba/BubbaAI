@@ -1,0 +1,1325 @@
+{
+  "characters": 15402935,
+  "corpus_limit": "Trained on the available open project text, not the blueprint's 20-50 GB license-cleared corpus; retrain on the release corpus before a quality claim.",
+  "created_at": "2026-12-07T01:43:27Z",
+  "documents": 319,
+  "kind": "tokenizer-training-corpus",
+  "sha256": "1f4ad9314cc8cf369ee511bb749b050795783804cc5f375613112746ccab0c9a",
+  "sources": [
+    {
+      "bytes": 60240,
+      "exists": true,
+      "path": "BUBBA_CUSTOM_256K_BLUEPRINT.md",
+      "sha256": "a5b08d9904a72f7730429b67fd0404e6c249e8f2d5be55577793554d3075757e"
+    },
+    {
+      "bytes": 363,
+      "exists": true,
+      "path": "bubba/__init__.py",
+      "sha256": "c5eb5f5ab28a4d3272f85f2c82876b4fbd44a0ce4b2cfa138211e1b2e9f973f5"
+    },
+    {
+      "bytes": 48,
+      "exists": true,
+      "path": "bubba/__main__.py",
+      "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+    },
+    {
+      "bytes": 489,
+      "exists": true,
+      "path": "bubba/budgets.py",
+      "sha256": "e430635a835847d9bc564fa9e82cb0c49337e2e6783f7b6a1309f984492ca5b3"
+    },
+    {
+      "bytes": 12603,
+      "exists": true,
+      "path": "bubba/cli.py",
+      "sha256": "03c217e0c1f1328bf18dc31b796ab8df308208983eba7fe5b801de8590350a9e"
+    },
+    {
+      "bytes": 1582,
+      "exists": true,
+      "path": "bubba/cognition/__init__.py",
+      "sha256": "483322fc23f111b9bb26758ea05cdb40171bf4e72c9df982da8b0981dbccc3f2"
+    },
+    {
+      "bytes": 8365,
+      "exists": true,
+      "path": "bubba/cognition/cognitive_router.py",
+      "sha256": "f536fa76930d71e90ab333fd113badde316870ac3cfb3b99079d01130d351347"
+    },
+    {
+      "bytes": 1530,
+      "exists": true,
+      "path": "bubba/cognition/jspace/__init__.py",
+      "sha256": "0207b31a29b14f1e4833228dec3022e983ca4366b39d87343bf9fff37333a0f8"
+    },
+    {
+      "bytes": 6939,
+      "exists": true,
+      "path": "bubba/cognition/jspace/hooks.py",
+      "sha256": "ae3bcf56aa27033061c4a079ab049b5c6934082e9eeef4246898015a49b8279a"
+    },
+    {
+      "bytes": 7140,
+      "exists": true,
+      "path": "bubba/cognition/jspace/interventions.py",
+      "sha256": "049af60262bb4d1258ad08ab8bdd4c17f4cb81d223677357d63f12063defd876"
+    },
+    {
+      "bytes": 3910,
+      "exists": true,
+      "path": "bubba/cognition/jspace/jacobian.py",
+      "sha256": "297ea1a1a979a691403efa7be9c42317e6dfb5eeca9fd252dfde64502f209278"
+    },
+    {
+      "bytes": 6365,
+      "exists": true,
+      "path": "bubba/cognition/jspace/lens.py",
+      "sha256": "5287e332df62e648b0be1ad2b288d6773f880dcbbdfa1eff7e1de7bade59bf49"
+    },
+    {
+      "bytes": 517,
+      "exists": true,
+      "path": "bubba/cognition/memory/__init__.py",
+      "sha256": "dac6ae6a3ea601dc59488327e2704bb204e360e4820944462f539f0ba260a0d8"
+    },
+    {
+      "bytes": 22918,
+      "exists": true,
+      "path": "bubba/cognition/memory/api.py",
+      "sha256": "b06a0fec22249f3705a77342d4ff159a49ad3f226e03489fc7253648722ac979"
+    },
+    {
+      "bytes": 21819,
+      "exists": true,
+      "path": "bubba/cognition/memory/bench.py",
+      "sha256": "e223df312a8b03505d7fb322c17ce2872a59539b8522d9a71fef281227354c18"
+    },
+    {
+      "bytes": 177,
+      "exists": true,
+      "path": "bubba/cognition/memory/cli.py",
+      "sha256": "630b2747b05ec7fe5666d4588d831a0d9948e8a8765bbe69a634dacd9151140b"
+    },
+    {
+      "bytes": 1720,
+      "exists": true,
+      "path": "bubba/cognition/memory/config.py",
+      "sha256": "13d1e09fbe912a3d15a08b0b135845b05c5fdea1f33f1baf99c43cfad2971400"
+    },
+    {
+      "bytes": 18903,
+      "exists": true,
+      "path": "bubba/cognition/memory/consolidation.py",
+      "sha256": "b06aa46fba043154edf8d9d6433e2478fa9dd0a33953dda74f8d58e9654648e6"
+    },
+    {
+      "bytes": 8053,
+      "exists": true,
+      "path": "bubba/cognition/memory/contradictions.py",
+      "sha256": "4de80235ff4742aab216dc7e40bd15c2cd5f57cf552142c8a3d0299ab2f50128"
+    },
+    {
+      "bytes": 2847,
+      "exists": true,
+      "path": "bubba/cognition/memory/daemon.py",
+      "sha256": "3de9d43d0b99752318968b682dbc872aa2455e58c441b44a9dab00499d196e76"
+    },
+    {
+      "bytes": 1882,
+      "exists": true,
+      "path": "bubba/cognition/memory/db.py",
+      "sha256": "eac6035d62d166ea6af4a71a93ec5125ff5bf3e5a6ebb9494286d7b96133fb29"
+    },
+    {
+      "bytes": 5945,
+      "exists": true,
+      "path": "bubba/cognition/memory/dedupe.py",
+      "sha256": "13a1e89e7fabfb7fea979f9b9aff016f62713573297fa9656c4a1f2f19ccf69e"
+    },
+    {
+      "bytes": 12154,
+      "exists": true,
+      "path": "bubba/cognition/memory/embeddings.py",
+      "sha256": "5e7cba3393fd547450db889812d94114a3dc02102e997905ee466b77be949902"
+    },
+    {
+      "bytes": 19068,
+      "exists": true,
+      "path": "bubba/cognition/memory/graph.py",
+      "sha256": "6de3c6cb6ae775dcccb361a8041e360a7dd30d6e17b36fcd0520d6ffb39a0a2f"
+    },
+    {
+      "bytes": 4415,
+      "exists": true,
+      "path": "bubba/cognition/memory/graphrag.py",
+      "sha256": "e7dac0a2487bb203952b9f5ef4c68607f3b47adf5ab9db8bce6735c810d379d1"
+    },
+    {
+      "bytes": 7115,
+      "exists": true,
+      "path": "bubba/cognition/memory/integrity.py",
+      "sha256": "4651eda7477dbaf215a6ab0883e98846a6df915a8e99fbb6251ef1a8dd9780f9"
+    },
+    {
+      "bytes": 2460,
+      "exists": true,
+      "path": "bubba/cognition/memory/lexical.py",
+      "sha256": "06a4157c23465e5a235d8619e0f30439584ecfef5ea9abd17608e3c84d807c46"
+    },
+    {
+      "bytes": 9763,
+      "exists": true,
+      "path": "bubba/cognition/memory/mcp_server.py",
+      "sha256": "be93a8a1d1e256a0fc212b84e0a75f02e0f019ee3777fb43eaa18c74f627c266"
+    },
+    {
+      "bytes": 5582,
+      "exists": true,
+      "path": "bubba/cognition/memory/raw_store.py",
+      "sha256": "f2d243a6302b6d0a44a059d8bb20c1f0b4fb95c2532e9ca7d1636f03de462c00"
+    },
+    {
+      "bytes": 22804,
+      "exists": true,
+      "path": "bubba/cognition/memory/records.py",
+      "sha256": "43cba3cdd3db4319ad334a5fa946cb4a83efadcc3baa66805f9d03e881b28db1"
+    },
+    {
+      "bytes": 11833,
+      "exists": true,
+      "path": "bubba/cognition/memory/retrieval.py",
+      "sha256": "867303ed5a77549ca5ecc600b3971443931d6bdd183d4698d212eb489d3fb14a"
+    },
+    {
+      "bytes": 33325,
+      "exists": true,
+      "path": "bubba/cognition/memory/vault_mirror.py",
+      "sha256": "a98e68a4e019b712d77fbcfcfa23b3946371395cdbb5e79e724defa3c0b15cec"
+    },
+    {
+      "bytes": 5625,
+      "exists": true,
+      "path": "bubba/cognition/runtime.py",
+      "sha256": "e573100ae3ef0a276e1d94437aed3376d7ea7f61bdc48b3009b8886446469a44"
+    },
+    {
+      "bytes": 7967,
+      "exists": true,
+      "path": "bubba/cognition/workspace.py",
+      "sha256": "cae486d244aaf4c2d1affc177b90a585666a2d02e5e109a1faaee63a3243d996"
+    },
+    {
+      "bytes": 10900,
+      "exists": true,
+      "path": "bubba/config.py",
+      "sha256": "c293bec891d563472b76e1c694bf4f2d139d3dd0bd1499cdaae97f7318bbf607"
+    },
+    {
+      "bytes": 5703,
+      "exists": true,
+      "path": "bubba/minhash.py",
+      "sha256": "f693ea01f896093c393a662438e7f8fece2f0599d257b14fde8d65ffc548cec1"
+    },
+    {
+      "bytes": 569,
+      "exists": true,
+      "path": "bubba/modeling/__init__.py",
+      "sha256": "e77a5b9495c8b3fa37ffe1893baa1b136ffeefcc902b8a32e8c02ab8fa8307a8"
+    },
+    {
+      "bytes": 5561,
+      "exists": true,
+      "path": "bubba/modeling/architecture.py",
+      "sha256": "0832fcf6dd2b67622d4b93faff2f3ea06065570980b3638d562c6b9d0f5bc27b"
+    },
+    {
+      "bytes": 10334,
+      "exists": true,
+      "path": "bubba/modeling/attention.py",
+      "sha256": "4cd58a17c618da518ebdd730a6977517b2acac556544b9796abda57e11266d72"
+    },
+    {
+      "bytes": 11597,
+      "exists": true,
+      "path": "bubba/modeling/bus.py",
+      "sha256": "364f22feca5e215fd3d1807bb07ffef73149ed88d46b304b21af64348e13c94c"
+    },
+    {
+      "bytes": 1920,
+      "exists": true,
+      "path": "bubba/modeling/concept.py",
+      "sha256": "a90978d33eb6f3164edeaed800d1f7d58b8dcc31b91589853c8f6c8506ebe5ee"
+    },
+    {
+      "bytes": 23184,
+      "exists": true,
+      "path": "bubba/modeling/core.py",
+      "sha256": "567f7e1391573874e0813d4c4a99acfbecd46efa41fb57d6062cd72e6f16d6d9"
+    },
+    {
+      "bytes": 2548,
+      "exists": true,
+      "path": "bubba/modeling/crossattn.py",
+      "sha256": "710e74c13b00f467ed6de56f38aea5935e8a8aaa1568d4a06fe0c0e715712ebe"
+    },
+    {
+      "bytes": 1826,
+      "exists": true,
+      "path": "bubba/modeling/diffusion_head.py",
+      "sha256": "4927cac224a8a8cb87f526a9ebca208ef02005f3a22e798e2eea3e8de10d9418"
+    },
+    {
+      "bytes": 3337,
+      "exists": true,
+      "path": "bubba/modeling/encoder_decoder.py",
+      "sha256": "6f366d01437f572f6538b22149e9d1ad91e3f917b25991ebeb1982c54da94b76"
+    },
+    {
+      "bytes": 2226,
+      "exists": true,
+      "path": "bubba/modeling/engram.py",
+      "sha256": "b7dc7ac440ff30aee315e7419e1b3a7e0b12d6cc5697e8b2224c45935bd27aa9"
+    },
+    {
+      "bytes": 577,
+      "exists": true,
+      "path": "bubba/modeling/errors.py",
+      "sha256": "cb999492e774509a0ddb91093ff2cfb4115725ee90baed53a56a681925fe6471"
+    },
+    {
+      "bytes": 3015,
+      "exists": true,
+      "path": "bubba/modeling/families.py",
+      "sha256": "2d1bcd8a2fd81a53ad8bbb3bf305e329dacfb2c8fab7de293af747aa539b30bf"
+    },
+    {
+      "bytes": 8537,
+      "exists": true,
+      "path": "bubba/modeling/hf.py",
+      "sha256": "1f171d6f362454eb90ac34f9c4cf298d34c1e8fe6e8b7b169142d505e6340869"
+    },
+    {
+      "bytes": 4051,
+      "exists": true,
+      "path": "bubba/modeling/hnet.py",
+      "sha256": "8f7a55f1fa5ab60e6f3b3ef3dfe766b345b6ca14732838f35d4d49023323081e"
+    },
+    {
+      "bytes": 2102,
+      "exists": true,
+      "path": "bubba/modeling/jepa.py",
+      "sha256": "4f24def1be7f6af9896be65e67cc0b5a76fad40af971bd7a4f684db7659ba9e4"
+    },
+    {
+      "bytes": 5917,
+      "exists": true,
+      "path": "bubba/modeling/kv.py",
+      "sha256": "a04d5690c3c23dbde3b4b32818cf23328d17d04dd6b6e083ecff42d84c6d919f"
+    },
+    {
+      "bytes": 2160,
+      "exists": true,
+      "path": "bubba/modeling/latentmoe.py",
+      "sha256": "51b7180da3719e3ef0a360e0a937e7aa55e3087934baa735458903b220f3761b"
+    },
+    {
+      "bytes": 7657,
+      "exists": true,
+      "path": "bubba/modeling/layers.py",
+      "sha256": "b27e9487edaaf3ac31e790c70fd7a884ad28af3eab2df766538c4dbaa114f236"
+    },
+    {
+      "bytes": 1734,
+      "exists": true,
+      "path": "bubba/modeling/liquid.py",
+      "sha256": "c4b93292710dd33d9258dc598be0720ea2ff9012c39a41211b70bcef97979809"
+    },
+    {
+      "bytes": 1819,
+      "exists": true,
+      "path": "bubba/modeling/looped.py",
+      "sha256": "b61cf9af1bf6b0b2704dedba3817dac2f844455a6b821d56d76ca774f4dad58a"
+    },
+    {
+      "bytes": 526,
+      "exists": true,
+      "path": "bubba/modeling/lrc/__init__.py",
+      "sha256": "6fbd1f6157d55d56f1e47f015623cb342cfeb13d4c79a6ccc974015e47a01a79"
+    },
+    {
+      "bytes": 1782,
+      "exists": true,
+      "path": "bubba/modeling/lrc/base.py",
+      "sha256": "17220d0d29f1a09a9c62e70eaf9d9cf2f7058ace9ae926b22aebbc4d33270798"
+    },
+    {
+      "bytes": 2287,
+      "exists": true,
+      "path": "bubba/modeling/lrc/gdn.py",
+      "sha256": "02d0073f010b3dadf23ac1cdf5115de3a555f9a1899a97a00f7d67899a423873"
+    },
+    {
+      "bytes": 1247,
+      "exists": true,
+      "path": "bubba/modeling/lrc/lstm.py",
+      "sha256": "deffd74935db16fa084fb60c4e67f7a135ef9a79aaa45718545f0087754eb70e"
+    },
+    {
+      "bytes": 1449,
+      "exists": true,
+      "path": "bubba/modeling/lrc/mamba3.py",
+      "sha256": "1aa016105c467b1f09aac0f42d2416ccbe9e353991ed57bc52f38a199f3b977b"
+    },
+    {
+      "bytes": 785,
+      "exists": true,
+      "path": "bubba/modeling/lrc/registry.py",
+      "sha256": "35287b7e66b199f3f8ea6fe83fdcd80e6ba64369162d8d5ed9757fcb4f58f208"
+    },
+    {
+      "bytes": 1579,
+      "exists": true,
+      "path": "bubba/modeling/lrc/retnet.py",
+      "sha256": "54d96a4de42590788e989b94d1f30ecb8b14636cdad8e7ce7030446c34d2c7c4"
+    },
+    {
+      "bytes": 1719,
+      "exists": true,
+      "path": "bubba/modeling/lrc/rwkv7.py",
+      "sha256": "75c5bf603422f623fef8c952d05e76c9fc26ae4617845b3ea7d427b3108ec0b3"
+    },
+    {
+      "bytes": 2621,
+      "exists": true,
+      "path": "bubba/modeling/moe.py",
+      "sha256": "82e1e7fcccdc3eb0a6409c1ac9ad702fb1c0971d02c42df85a49680a1aa2d38e"
+    },
+    {
+      "bytes": 10998,
+      "exists": true,
+      "path": "bubba/modeling/release.py",
+      "sha256": "0792debdfc0d13cbd869958c95231092e5fcf2d5f381ff91ed9a51e132f3e8af"
+    },
+    {
+      "bytes": 3634,
+      "exists": true,
+      "path": "bubba/modeling/ring.py",
+      "sha256": "e1c75d29fb0ead666ab8e4702db73c61e150f1f6b21d1ccf5d8265fa97ec4869"
+    },
+    {
+      "bytes": 3336,
+      "exists": true,
+      "path": "bubba/modeling/router.py",
+      "sha256": "850b2973cbf61afdbc81354a8aa8e2e507097ffe0d94882e658abebbf9da902b"
+    },
+    {
+      "bytes": 10556,
+      "exists": true,
+      "path": "bubba/tokenizer/__init__.py",
+      "sha256": "3242df62f78f1f455d710e8bbf592c44c84a4d9c1a58e218aa0dc600b11121a1"
+    },
+    {
+      "bytes": 423,
+      "exists": true,
+      "path": "bubba/training/__init__.py",
+      "sha256": "85935cfcc7aa71ff3ccf4abd3307c8323df0050a432531118d60bbac7ac400e8"
+    },
+    {
+      "bytes": 6945,
+      "exists": true,
+      "path": "bubba/training/data.py",
+      "sha256": "74368af570eb393305e7acff9568404a4a03877ac16c6a8c60a801aa0573d5e1"
+    },
+    {
+      "bytes": 3047,
+      "exists": true,
+      "path": "bubba/training/lora.py",
+      "sha256": "77a5638db60857e5dd9a12032457fd40d3e64e1952a5f2ab3d92fc17c2678ab3"
+    },
+    {
+      "bytes": 6657,
+      "exists": true,
+      "path": "bubba/util.py",
+      "sha256": "2be8b0fa5ced7878f5048b952a28662f770845b34a4b297788f3921b138c01b6"
+    },
+    {
+      "bytes": 475315,
+      "exists": true,
+      "path": "data/open/gutenberg/pg113.txt",
+      "sha256": "40709a2894f0816a97dd8a67d3082cfc4dac31e45b45ee55a908d62e1dd18c23"
+    },
+    {
+      "bytes": 399873,
+      "exists": true,
+      "path": "data/open/gutenberg/pg120.txt",
+      "sha256": "5bc08275eacea8640b1aa185c645283bb8c564d7b23df6b03437d229b4fc6ebd"
+    },
+    {
+      "bytes": 607606,
+      "exists": true,
+      "path": "data/open/gutenberg/pg1661.txt",
+      "sha256": "922e2a12ccb43a4c9544c260b2166c6ad2097aeb5957faeee113f173bb857cd0"
+    },
+    {
+      "bytes": 465814,
+      "exists": true,
+      "path": "data/open/gutenberg/pg174.txt",
+      "sha256": "38f36b510417177aa87a6a24c968e3ec63a447b7df36a9c1a7c5a3f2d9e51547"
+    },
+    {
+      "bytes": 667957,
+      "exists": true,
+      "path": "data/open/gutenberg/pg205.txt",
+      "sha256": "2d9a76a2e3e8195c69430516ebd33c4d0757a53ad432ff6186b7b794e6fe99f9"
+    },
+    {
+      "bytes": 182898,
+      "exists": true,
+      "path": "data/open/gutenberg/pg214.txt",
+      "sha256": "dae08e7ad618b825884eefba2f07c75d175a2f4c8817612e855931350a7f2489"
+    },
+    {
+      "bytes": 237074,
+      "exists": true,
+      "path": "data/open/gutenberg/pg219.txt",
+      "sha256": "1bcdf0a1ac611dd6b70a20d100a07085754da4e90a949d6031717b86cd6d020a"
+    },
+    {
+      "bytes": 366624,
+      "exists": true,
+      "path": "data/open/gutenberg/pg36.txt",
+      "sha256": "8417469e3ab664749f7b36ebb85799075818207b0380b54c27d07d592a44117d"
+    },
+    {
+      "bytes": 10797148,
+      "exists": true,
+      "path": "data/open/wikitext2-train.txt",
+      "sha256": "9e9fa1ad55b1c2c95b08e37dd8e653f638fac2c6de904b79e813611eefbc985f"
+    },
+    {
+      "bytes": 264590,
+      "exists": true,
+      "path": "data/smoke/jsonl/sft_train.jsonl",
+      "sha256": "096a70251275ffbadad826d9fc993f8070cdfc4ec1737d6438fbc8f81a3d40c5"
+    },
+    {
+      "bytes": 25340,
+      "exists": true,
+      "path": "data/smoke/jsonl/sft_val.jsonl",
+      "sha256": "b847beda47fbaf46f0290dadf5c03e3294445f91c5abb60bc834caee4ddd10b3"
+    },
+    {
+      "bytes": 493763,
+      "exists": true,
+      "path": "data/smoke/jsonl/train.jsonl",
+      "sha256": "c96d146f23f7eea9ca2b387900f103e58059c55a18625571d05a3f1cbd038251"
+    },
+    {
+      "bytes": 122848,
+      "exists": true,
+      "path": "data/smoke/jsonl/val.jsonl",
+      "sha256": "c9223490a5c7354eb6d9377967b28dc190172ec085312daedef55d3542b6f118"
+    },
+    {
+      "bytes": 878,
+      "exists": true,
+      "path": "pyproject.toml",
+      "sha256": "d596edb2a12ea4094286596bcf1176931531faa27af7e077ea3301f058dc3395"
+    },
+    {
+      "bytes": 20486,
+      "exists": true,
+      "path": "reports/README.md",
+      "sha256": "92f1fc0e5b6b38965d41ac8a4f5ec381ba69ebb338c193cc8a756753d47b9c2a"
+    },
+    {
+      "bytes": 5354,
+      "exists": true,
+      "path": "reports/memory_bench.md",
+      "sha256": "4f7449ec254fb1bd7e2229afb7c363f7391432a571949aca2bdbcc2e587cbf38"
+    },
+    {
+      "bytes": 497,
+      "exists": true,
+      "path": "reports/pass_000001.md",
+      "sha256": "36360859d4307bc39872826a1c2c242ff376e2362f25df09dbf29471b6943613"
+    },
+    {
+      "bytes": 494,
+      "exists": true,
+      "path": "reports/pass_000002.md",
+      "sha256": "5065d0a4e85d0695b5bc8f1a01ee713752599062a4964419b39f34e04f122545"
+    },
+    {
+      "bytes": 497,
+      "exists": true,
+      "path": "reports/pass_000003.md",
+      "sha256": "d99d49d4d8a6b573bae8f8c003c36f72a7a3dfbdfd89a82fabcfeb811254ac93"
+    },
+    {
+      "bytes": 529,
+      "exists": true,
+      "path": "reports/pass_000004.md",
+      "sha256": "adec476f56ea706c25199a325a77b5da0cd4abefcd9c997652d3b10c4a74f9da"
+    },
+    {
+      "bytes": 543,
+      "exists": true,
+      "path": "reports/pass_000005.md",
+      "sha256": "63a3ae254b8c619ac1a6d7e1e2e91105cb6d43f67696831749778f0b087a929c"
+    },
+    {
+      "bytes": 523,
+      "exists": true,
+      "path": "reports/pass_000006.md",
+      "sha256": "d480c83844d889381e88e7833cc16c12fef6cdbb883310ed2113617a447dd9d2"
+    },
+    {
+      "bytes": 509,
+      "exists": true,
+      "path": "reports/pass_000007.md",
+      "sha256": "72d1cbc880b7b8660014eb5d0674349d5278a646b3c1c3b2a31b41c444bd89ff"
+    },
+    {
+      "bytes": 517,
+      "exists": true,
+      "path": "reports/pass_000008.md",
+      "sha256": "601c8a41db54ad59844a01771df946c342c7823178efa9d94f7b604af8df3be7"
+    },
+    {
+      "bytes": 524,
+      "exists": true,
+      "path": "reports/pass_000009.md",
+      "sha256": "15df9e7411ace787e386037aba4bdb6c728372a20059c9fd5a1a86ab8e7e35ed"
+    },
+    {
+      "bytes": 587,
+      "exists": true,
+      "path": "reports/pass_000010.md",
+      "sha256": "672861147616f95dcd4056873bb74cb5291644305973781d32056143523cd9b4"
+    },
+    {
+      "bytes": 4855,
+      "exists": true,
+      "path": "scripts/build_tokenizer_65k.py",
+      "sha256": "05f5e94f74f01ec03b817552d418c7f89a4f60b0ee2248f08fa2eaaba876d919"
+    },
+    {
+      "bytes": 3443,
+      "exists": true,
+      "path": "scripts/compare_hf_pair.py",
+      "sha256": "ac3fb1613579464ec6bbc58cf383f293dd6860ffa5975ec3760bdd9f20cf589a"
+    },
+    {
+      "bytes": 6077,
+      "exists": true,
+      "path": "scripts/export_dataset.py",
+      "sha256": "7c60d33790db7f5d1d33c0fe8fd9eb0f26684dad4b3e89deb41deeb6ad01e20b"
+    },
+    {
+      "bytes": 19286,
+      "exists": true,
+      "path": "scripts/export_hf.py",
+      "sha256": "65a4b9fe73b7911786550a8c91eb7f533905d4eae012852ed6f001541c3a4df3"
+    },
+    {
+      "bytes": 954,
+      "exists": true,
+      "path": "scripts/family_status.py",
+      "sha256": "2ba2710e3134cc52898ab531d030dca1485a1e0dd616d1fd50e596bd8fd05a48"
+    },
+    {
+      "bytes": 2800,
+      "exists": true,
+      "path": "scripts/hf_datasets.py",
+      "sha256": "423258c0538d5088b6a6c3b4aecb1e0cf388127d4b9e33bc54c8a3ca874e90b5"
+    },
+    {
+      "bytes": 15019,
+      "exists": true,
+      "path": "scripts/hf_export_check.py",
+      "sha256": "ef642d8a5e2ecce0391541f2573024933561929088541d69dfa8035328b5c2e9"
+    },
+    {
+      "bytes": 1878,
+      "exists": true,
+      "path": "scripts/kernel_matrix.py",
+      "sha256": "2d81a7a3b15a0fb463667d477013fb7e43bc714a00627ffd15d95e1aeb391957"
+    },
+    {
+      "bytes": 3010,
+      "exists": true,
+      "path": "scripts/prepare_smoke_data.py",
+      "sha256": "83daa352c0261d64fd16b2eb80094961a2f07a8fabe239e4f9bac0eb5d7c7fdb"
+    },
+    {
+      "bytes": 19918,
+      "exists": true,
+      "path": "scripts/seed_memory.py",
+      "sha256": "99be464d5cb508075dbc0fbb1ea25f79341af724fd27076a2d071a2244b49a50"
+    },
+    {
+      "bytes": 7313,
+      "exists": true,
+      "path": "scripts/unsloth_inference_check.py",
+      "sha256": "bf990eee2d443a6c3e7df288ad70274240d45da9bc92d9cf700d4254df372714"
+    },
+    {
+      "bytes": 32601,
+      "exists": true,
+      "path": "tests/test_architecture.py",
+      "sha256": "d644861a3827d9f951b1e9b1f21ff2452f6f7e033833b0dfe25ec0702c66a99a"
+    },
+    {
+      "bytes": 6286,
+      "exists": true,
+      "path": "tests/test_cognition.py",
+      "sha256": "4959f954219c19e5ff6e852bf4ad6a261dabca581faafd85f978d53c05cfbc98"
+    },
+    {
+      "bytes": 1564,
+      "exists": true,
+      "path": "tests/test_config.py",
+      "sha256": "0770f0919e4f98603ccdb6f9224a864dc789f806e6772ee0286f822d5fa84e33"
+    },
+    {
+      "bytes": 770,
+      "exists": true,
+      "path": "tests/test_hf_datasets.py",
+      "sha256": "8ac43b76a04d7f35b4fd19b00a50ddf929ba996566f98f947585d309dd58729a"
+    },
+    {
+      "bytes": 14482,
+      "exists": true,
+      "path": "tests/test_memory.py",
+      "sha256": "2d4cf02bec0f400bb72cdb45a19d4a08eb8fa50ad4ca223e74464b407041e19d"
+    },
+    {
+      "bytes": 3441,
+      "exists": true,
+      "path": "tests/test_tokenizer.py",
+      "sha256": "e166fa3a6b60b8cb4ffac61439c33d85f71d016aa6ada767b59863bbf296c67c"
+    },
+    {
+      "bytes": 1748,
+      "exists": true,
+      "path": "vault/00-Index/Project Index.md",
+      "sha256": "f932f1dc1268a6a17f476335dffe10a8a1458605c850903c391abbf6cf2db32d"
+    },
+    {
+      "bytes": 1741,
+      "exists": true,
+      "path": "vault/01-Memory/mem-154m-hybrid-smoke-closed-control-vs-all-11-g-60f96fba.md",
+      "sha256": "fd8a2e7e25962846711ea03258afc16a2ad70aa6309cf696d7816951dd8d8899"
+    },
+    {
+      "bytes": 1404,
+      "exists": true,
+      "path": "vault/01-Memory/mem-154m-trains-locally-1.785b-uses-offloaded-ad-7ca79a70.md",
+      "sha256": "18f86694f9d38d25be1964f098136744bd0b2498195d55d720158b6a61ae1293"
+    },
+    {
+      "bytes": 1366,
+      "exists": true,
+      "path": "vault/01-Memory/mem-256k-long-context-uses-paged-kv-and-ring-att-e16b5947.md",
+      "sha256": "cf95f812c5b145201471b26734f9ab0f01d8464ad469caa089c8ca41f8318f74"
+    },
+    {
+      "bytes": 1093,
+      "exists": true,
+      "path": "vault/01-Memory/mem-added-configs-hf_datasets.json-with-29-huggi-e8313f00.md",
+      "sha256": "e4091a8a2ca563c075d3f5c725a723faab4224193ab6228d540dc27d6de858e1"
+    },
+    {
+      "bytes": 1259,
+      "exists": true,
+      "path": "vault/01-Memory/mem-bubba-ai-is-a-clean-room-model-project-on-e-3a2ded54.md",
+      "sha256": "56eefbf52fe2b382c92050f046cae412819cc0a0d2a43402c3097cb1e6861c6a"
+    },
+    {
+      "bytes": 1730,
+      "exists": true,
+      "path": "vault/01-Memory/mem-causality-and-streaming-contracts-of-the-gat-1b6016d4.md",
+      "sha256": "5342bbadd463de4dff93009466db6db5b92b5b5f134ea9386cac27b1584e1a60"
+    },
+    {
+      "bytes": 1294,
+      "exists": true,
+      "path": "vault/01-Memory/mem-contradictions-are-retained-and-explicitly-r-1566ef39.md",
+      "sha256": "8064f7ff65801c9c21f656ff2eff69ce2a667f1b83b1dfa472cba4e07b026bd4"
+    },
+    {
+      "bytes": 1255,
+      "exists": true,
+      "path": "vault/01-Memory/mem-corpus-policy-non-gated-license-audited-mani-e48c56e8.md",
+      "sha256": "b977f1a9b58b5a1acd6b0c99503b29e3054c833b25d8954cb04eb8d9ff4d199a"
+    },
+    {
+      "bytes": 2372,
+      "exists": true,
+      "path": "vault/01-Memory/mem-corrected-paired-hybrid-experiment-open-vs-c-08212315.md",
+      "sha256": "731df99e2c25ce4bd58f18eac5b2b6ead825c974d69831a15770dbbcb5ef860d"
+    },
+    {
+      "bytes": 1281,
+      "exists": true,
+      "path": "vault/01-Memory/mem-correction-the-960-step-closed-control-repor-fee074b7.md",
+      "sha256": "5407c1d4c86e7adac508289ec41cb481ed39da7819b648ebb1b23fa36877ab56"
+    },
+    {
+      "bytes": 1258,
+      "exists": true,
+      "path": "vault/01-Memory/mem-development-model-154m-parameters-12-layers-0388aaef.md",
+      "sha256": "08bc204955e759942534547e26a4bbd833494a94190d32f9f07c3099100bc3ac"
+    },
+    {
+      "bytes": 1204,
+      "exists": true,
+      "path": "vault/01-Memory/mem-engram-short-sequence-fix-03672ee5.md",
+      "sha256": "7222ba1d113be1b764abdf7e27b3d14dff130f429ed885b4c6878d10e8e56aad"
+    },
+    {
+      "bytes": 1438,
+      "exists": true,
+      "path": "vault/01-Memory/mem-evidence-packs-are-cited-budgeted-and-defuse-7fa14ec6.md",
+      "sha256": "ba92188bb2841541996cda4ffa945e3b85b4679cdbc2fcc3c0bd1bd8273e2958"
+    },
+    {
+      "bytes": 1285,
+      "exists": true,
+      "path": "vault/01-Memory/mem-exported-two-untrained-1.785b-256k-hugging-f-a222500a.md",
+      "sha256": "4d88edad76a73f109a293077717a29f7f2e01f4d52007a3dc31e551ea89a3212"
+    },
+    {
+      "bytes": 1032,
+      "exists": true,
+      "path": "vault/01-Memory/mem-family-status-report-run-19-families-moe-and-680f7813.md",
+      "sha256": "814ea87d43a55956e8eeb6ec511b849db0f066655ae5fa8a31621f62258161da"
+    },
+    {
+      "bytes": 1296,
+      "exists": true,
+      "path": "vault/01-Memory/mem-final-1.785b-256k-pair-7bcb364a.md",
+      "sha256": "d142c1bad40b03060fa071f7548f75701235f6d1daf70c5894b4349127e7f643"
+    },
+    {
+      "bytes": 1814,
+      "exists": true,
+      "path": "vault/01-Memory/mem-gate-lifecycle-idempotent-open-non-destructi-14a09342.md",
+      "sha256": "499fe34eda0ebe17a91a28b1e800354cb8109c8aec3b46b1d203636f4502dede"
+    },
+    {
+      "bytes": 1287,
+      "exists": true,
+      "path": "vault/01-Memory/mem-j-space-requires-causal-interventions-not-co-64318436.md",
+      "sha256": "9f13e33691464de843df187bc30e742e7e6755e2ef76a1c4f7219338046780cf"
+    },
+    {
+      "bytes": 1186,
+      "exists": true,
+      "path": "vault/01-Memory/mem-jsonl-dataset-refreshed-c2c43eda.md",
+      "sha256": "5b307aaa9446cd79b36c502cd22052123818e29c289a320f818b3f165ec6e463"
+    },
+    {
+      "bytes": 998,
+      "exists": true,
+      "path": "vault/01-Memory/mem-kernel-matrix-run-gdn-mamba3-rwkv7-retnet-an-ffd7a8d4.md",
+      "sha256": "085b7a1cd1788de3a819289975d51ac2bda600a8321e73f5cfebd64d175a8b1b"
+    },
+    {
+      "bytes": 1466,
+      "exists": true,
+      "path": "vault/01-Memory/mem-local-1.785b-pretraining-is-not-feasible-shi-c78180d4.md",
+      "sha256": "2fac114d89b1d38abf2432fa069e62733357046a2453507f41ad69eeb0c62eaf"
+    },
+    {
+      "bytes": 1444,
+      "exists": true,
+      "path": "vault/01-Memory/mem-machine-memory-six-stores-updated-every-pass-f7166163.md",
+      "sha256": "c1d671754f4509f3c9de030b7866980daff072918234a5311754ac3216dbaf86"
+    },
+    {
+      "bytes": 1866,
+      "exists": true,
+      "path": "vault/01-Memory/mem-measured-hybrid-architecture-counts-and-gate-69435813.md",
+      "sha256": "5b2e3b9e4d165f9698ed854e66f043fcdfb3e8d5e253d9d9d0db2793ed4c0cc2"
+    },
+    {
+      "bytes": 1318,
+      "exists": true,
+      "path": "vault/01-Memory/mem-measured-memory-benchmark-28-28-checks-p95-3-da2c2677.md",
+      "sha256": "a2eb9e67be7af6849a3101241d0ca3a3e705224f98952151bde53f9e4ea56885"
+    },
+    {
+      "bytes": 1346,
+      "exists": true,
+      "path": "vault/01-Memory/mem-memory-surfaces-python-cli-mcp-and-daemon-f8d8e478.md",
+      "sha256": "2f880a812285c9a3d9e8d8f9266ee832d08471164440b9d58048c48f65036be2"
+    },
+    {
+      "bytes": 1157,
+      "exists": true,
+      "path": "vault/01-Memory/mem-no-training-entry-point-remains-c23823bb.md",
+      "sha256": "ca1829dad8f3acf6f4cbbb3eb8a4fc2ba4821cfba2c29dc7960aa056ba095186"
+    },
+    {
+      "bytes": 1236,
+      "exists": true,
+      "path": "vault/01-Memory/mem-obsidian-syntax-constraints-for-generated-no-ca013a24.md",
+      "sha256": "dc8c0a9846c3e7627f29d6589d64ff1838c9a4b27cdc26b805bbac57ecf85b6c"
+    },
+    {
+      "bytes": 1694,
+      "exists": true,
+      "path": "vault/01-Memory/mem-per-family-attribution-moe-is-compute-neutra-5fffaccf.md",
+      "sha256": "861c7d966ec356981245b35fafa5e97149c03080dbe3ce26753e9fbb00ce3fa6"
+    },
+    {
+      "bytes": 1334,
+      "exists": true,
+      "path": "vault/01-Memory/mem-plain-hf-checks-include-generation-58acdbdf.md",
+      "sha256": "9074060a3eabb4e7b20626a512d651b0e7b5e00ec2830042eef5067dd5a4697e"
+    },
+    {
+      "bytes": 1389,
+      "exists": true,
+      "path": "vault/01-Memory/mem-provenance-and-deletion-rules-for-memory-f861c9a1.md",
+      "sha256": "be408ebc0245dd20181cbc442b48e86ad6c7e5fe1eb8bbe6ae589442766817f4"
+    },
+    {
+      "bytes": 1328,
+      "exists": true,
+      "path": "vault/01-Memory/mem-release-gates-require-artifacts-not-assertio-68ec8e6b.md",
+      "sha256": "46be680ef44719593976411c5d574e4f015da87d924ad82a5d51778ce97258e7"
+    },
+    {
+      "bytes": 1325,
+      "exists": true,
+      "path": "vault/01-Memory/mem-release-geometry-1.785b-parameters-36-layers-4fa3b4cc.md",
+      "sha256": "965ee0672d0b557bc7bb272b1e62d7e5e3410600e01cacfeaa66fc6107da0370"
+    },
+    {
+      "bytes": 1332,
+      "exists": true,
+      "path": "vault/01-Memory/mem-serving-surfaces-and-the-missing-checkpoint-61f12d60.md",
+      "sha256": "964d2a5ee67cbb17a1016cc9fd662ea51d6ad73fd4227a2721fe8277872bffc7"
+    },
+    {
+      "bytes": 1148,
+      "exists": true,
+      "path": "vault/01-Memory/mem-session-agent-summary-1-new-records.-correct-8943e83e.md",
+      "sha256": "0ee798395e8bc2493094bb4ef0eb48c8be01f7ab2b02b69f9ebf230140080487"
+    },
+    {
+      "bytes": 1411,
+      "exists": true,
+      "path": "vault/01-Memory/mem-session-agent-summary-2-new-records.-correct-0726f30f.md",
+      "sha256": "78f9e10ddbf1d55ddcff27b1303dfc95e18fb5454f318d3959e3ac0ef9ba9f81"
+    },
+    {
+      "bytes": 1411,
+      "exists": true,
+      "path": "vault/01-Memory/mem-session-agent-summary-2-new-records.-hybrid-023f68e0.md",
+      "sha256": "be18c0331aae9c132a0f9718295b61a7327545ae2b468a2fa3299d2abec83f73"
+    },
+    {
+      "bytes": 1409,
+      "exists": true,
+      "path": "vault/01-Memory/mem-session-agent-summary-2-new-records.-per-fam-3769b4af.md",
+      "sha256": "1302919e171b91172b0284bfd4fee6dc4ec2961fb4c514f63027fc6adeeb7847"
+    },
+    {
+      "bytes": 3732,
+      "exists": true,
+      "path": "vault/01-Memory/mem-session-agent-summary-22-new-records.-bubba-a5add85f.md",
+      "sha256": "ac13b493f668c7a010d5a6eb3ed7e2213a8fab261e068a94d67f1ae715f3f7fe"
+    },
+    {
+      "bytes": 1494,
+      "exists": true,
+      "path": "vault/01-Memory/mem-session-agent-summary-3-new-records.-added-c-5efd4a37.md",
+      "sha256": "8b7a9c59e39f1b58ff421cccb1a5bed953e0021aa06f0abb1d6912590833564d"
+    },
+    {
+      "bytes": 1670,
+      "exists": true,
+      "path": "vault/01-Memory/mem-session-agent-summary-3-new-records.-exporte-b441ea32.md",
+      "sha256": "20685d71484d6b12384e021d9d0de48466a8b58398997eeaae5d981388fdc4f5"
+    },
+    {
+      "bytes": 2461,
+      "exists": true,
+      "path": "vault/01-Memory/mem-session-agent-summary-6-new-records.-final-p-e6a14030.md",
+      "sha256": "a2bacb1ab260ca8cbb22c952a0ef4453c035ef58318dda69dded4c11c918bcd8"
+    },
+    {
+      "bytes": 1313,
+      "exists": true,
+      "path": "vault/01-Memory/mem-the-project-memory-is-durable-and-updated-ev-b1dd4f4a.md",
+      "sha256": "04fbeb937c65cd1c3054c7108ba9502b9f5ed04567fd4eb9cf260c3029b41542"
+    },
+    {
+      "bytes": 1384,
+      "exists": true,
+      "path": "vault/01-Memory/mem-typed-temporal-graph-and-graphrag-retrieval-06fdd792.md",
+      "sha256": "467f95ebf2348d0c80d460270951a989b315e925f11782534eb3875e5ead2a8e"
+    },
+    {
+      "bytes": 1398,
+      "exists": true,
+      "path": "vault/01-Memory/mem-ultra-hybrid-decoder-and-864-plan-router-e755aabc.md",
+      "sha256": "3b94cb38a6717fe1e2910df6ae6f8d8dcbecd4b52f5297a16ca699c2447dc9f4"
+    },
+    {
+      "bytes": 1165,
+      "exists": true,
+      "path": "vault/01-Memory/mem-unsloth-16k-bounded-both-models-cea2a329.md",
+      "sha256": "144106ea99fac3458e28f15eaf914985c787e25e60d143f60a2a02f20a716aa1"
+    },
+    {
+      "bytes": 1242,
+      "exists": true,
+      "path": "vault/01-Memory/mem-validated-every-jsonl-record-line-by-line-ag-1a845508.md",
+      "sha256": "8707e1cc6c5bc14debd4786a588901961dbf50dca5a4c0a5ba1178cd9f344bcc"
+    },
+    {
+      "bytes": 1502,
+      "exists": true,
+      "path": "vault/01-Memory/mem-vault-layout-and-editable-memory-note-round-d241acaa.md",
+      "sha256": "c32d20c86dffc39c20c1bfe11e474d45a385fff57dbc785aec0f30324400a546"
+    },
+    {
+      "bytes": 1453,
+      "exists": true,
+      "path": "vault/01-Memory/mem-verified-both-1.785b-256k-exports-with-plain-c436a285.md",
+      "sha256": "7f81047eb19717cc9a633eb408fabc0efdd20139249b3d36a2624a1c6567ff89"
+    },
+    {
+      "bytes": 1536,
+      "exists": true,
+      "path": "vault/01-Memory/mem-what-a-memory-consolidation-pass-does-a32cfa3f.md",
+      "sha256": "6d414b9ba68024c07687578326936e6dd7aa2b35216bbc1a082c74f2f9ad2a94"
+    },
+    {
+      "bytes": 582,
+      "exists": true,
+      "path": "vault/02-Entities/entity-1785200640-e04c75da.md",
+      "sha256": "e6641228b22c4cc3f299ce79ae9120835840e26d7ea3c1e760726e743eff7d18"
+    },
+    {
+      "bytes": 366,
+      "exists": true,
+      "path": "vault/02-Entities/entity-256k-curriculum-3025b755.md",
+      "sha256": "9bc06257d456cfa3a16f573b0f2dd496fe05089337c7b7482918f0aeff5b9f06"
+    },
+    {
+      "bytes": 374,
+      "exists": true,
+      "path": "vault/02-Entities/entity-32-gb-host-memory-63710742.md",
+      "sha256": "5b13dd68aa13ef47298cab73033accf8aa7023433a2764f00ed8bec93cc20890"
+    },
+    {
+      "bytes": 576,
+      "exists": true,
+      "path": "vault/02-Entities/entity-65536-token-bpe-tokenizer-91f672a3.md",
+      "sha256": "720ac2c79e2ab5726b94ba5a23051a69813224f10db87cf1693ce232c0d7d623"
+    },
+    {
+      "bytes": 1281,
+      "exists": true,
+      "path": "vault/02-Entities/entity-bubba-ai-9251811b.md",
+      "sha256": "7d677abbaa3607634c96aa53df59bc8eff73f2c3ffa025957af5b27dac449852"
+    },
+    {
+      "bytes": 1671,
+      "exists": true,
+      "path": "vault/02-Entities/entity-bubba-core-1.785b-9e8e91b3.md",
+      "sha256": "5e3eb743b1e59761726546d0ab77ec866266b02b98176d372edd9b484dda798b"
+    },
+    {
+      "bytes": 742,
+      "exists": true,
+      "path": "vault/02-Entities/entity-bubba-core-154m-676d09ae.md",
+      "sha256": "fe35e7b8a5e6706ff749197abad7df1a477d54bf2fcc5b4e49d5c6fc53a49ffa"
+    },
+    {
+      "bytes": 572,
+      "exists": true,
+      "path": "vault/02-Entities/entity-causal-intervention-bfeec07d.md",
+      "sha256": "70a48b4591e074d4ff691bbccd30c41b238d2a72f32eec2bf90d5b74ecef0ccc"
+    },
+    {
+      "bytes": 615,
+      "exists": true,
+      "path": "vault/02-Entities/entity-consolidation-pass-d4aee38d.md",
+      "sha256": "ade9eac1ee5718701b0ba3300eaab12bc287ac6f463b3ef352cc6ceea036c363"
+    },
+    {
+      "bytes": 582,
+      "exists": true,
+      "path": "vault/02-Entities/entity-contradiction-review-773b1146.md",
+      "sha256": "cde3e913564a2da4f15ba7b348c7290f4aa3e6e20766a46fbb5961ff746d8f7a"
+    },
+    {
+      "bytes": 568,
+      "exists": true,
+      "path": "vault/02-Entities/entity-corpus-manifest-8212a89c.md",
+      "sha256": "d0505dd5433239015f7c32c04835808209c8c27da7ed54bbf60ab5f1d8d88c2e"
+    },
+    {
+      "bytes": 656,
+      "exists": true,
+      "path": "vault/02-Entities/entity-evidence-pack-a13447f6.md",
+      "sha256": "31144b23ab469c5e5b6672e1b9d64b7828517113b422daa4aeb2dbd2127c04a8"
+    },
+    {
+      "bytes": 543,
+      "exists": true,
+      "path": "vault/02-Entities/entity-fts5-4ea0198e.md",
+      "sha256": "78150f03952cbc904f46508238ff7ba403c59c7ddb89c6bce88e32c48b4cfa9b"
+    },
+    {
+      "bytes": 574,
+      "exists": true,
+      "path": "vault/02-Entities/entity-gguf-export-80141994.md",
+      "sha256": "612f9881c41fa622b68c3945eaf53da02f2cc3ba92f9863f92b8a85a12ad4565"
+    },
+    {
+      "bytes": 553,
+      "exists": true,
+      "path": "vault/02-Entities/entity-graphrag-167a1d5b.md",
+      "sha256": "1b89313146455c87c43e1a609bb590336b4a65f9a4a27ee666d5736273b53e3a"
+    },
+    {
+      "bytes": 580,
+      "exists": true,
+      "path": "vault/02-Entities/entity-j-space-ca7b624f.md",
+      "sha256": "0e8c61c847eb027c56fd5fa81d17aec7248271da304c0d72bf217974942fd994"
+    },
+    {
+      "bytes": 626,
+      "exists": true,
+      "path": "vault/02-Entities/entity-knowledge-graph-1ca95abc.md",
+      "sha256": "f373beebd34549ed75a74c4b6853675ed9b507e90b03469dbf3c0e264c27c44f"
+    },
+    {
+      "bytes": 576,
+      "exists": true,
+      "path": "vault/02-Entities/entity-knowledge.canvas-2c93ceaf.md",
+      "sha256": "8c7b79a593de40734577e78cebb3ac32e8ffb857c061c20ff6b86c86fa119e9a"
+    },
+    {
+      "bytes": 565,
+      "exists": true,
+      "path": "vault/02-Entities/entity-kv-cache-2cb7b563.md",
+      "sha256": "5496fd9fa223c79554d306bfd9354a33e3da2886b320a7608cb9b454f25243ac"
+    },
+    {
+      "bytes": 553,
+      "exists": true,
+      "path": "vault/02-Entities/entity-mcp-c061b51c.md",
+      "sha256": "8368022eac797380c3ab937811c0a960417f773ceaa336335b5402313c93f968"
+    },
+    {
+      "bytes": 565,
+      "exists": true,
+      "path": "vault/02-Entities/entity-memory-daemon-cc261d7f.md",
+      "sha256": "1f7d303aa1bc3a149756a073224ba312d8c56dd6c682eeed85ecc2576f03babc"
+    },
+    {
+      "bytes": 2021,
+      "exists": true,
+      "path": "vault/02-Entities/entity-memory-fabric-a046f197.md",
+      "sha256": "9e0520d5229caaa3dc369ae0f5fa130c37a0a3d60721c720dc6b627386ff6fbf"
+    },
+    {
+      "bytes": 551,
+      "exists": true,
+      "path": "vault/02-Entities/entity-memory-pass-8a7ba5ba.md",
+      "sha256": "41e8cba661e0117161076f02a66f2346281f0e5e82f09cab3e808a6f6851f332"
+    },
+    {
+      "bytes": 566,
+      "exists": true,
+      "path": "vault/02-Entities/entity-memory.base-90527bcc.md",
+      "sha256": "8765d382791d3295b724fe49d9a33028dd32b24c2d810294920a6bf8072db172"
+    },
+    {
+      "bytes": 563,
+      "exists": true,
+      "path": "vault/02-Entities/entity-memoryfabric-876dd899.md",
+      "sha256": "5c9b6d0bfe5839d470998f2685f4a44f8605aedef3cf6aecc2d354eb3ef1fa23"
+    },
+    {
+      "bytes": 572,
+      "exists": true,
+      "path": "vault/02-Entities/entity-module-router-68da5698.md",
+      "sha256": "81e25bc12f9cc56ef2aebec534c4ccc86e3cbb2057c3b0e9f0fa6788fd5a4558"
+    },
+    {
+      "bytes": 567,
+      "exists": true,
+      "path": "vault/02-Entities/entity-obsidian-f485e657.md",
+      "sha256": "08fad223b1f56d4d203ac02116cfd7df685c02484d1d0c159db08f3f55044a86"
+    },
+    {
+      "bytes": 708,
+      "exists": true,
+      "path": "vault/02-Entities/entity-obsidian-vault-cc8b3a83.md",
+      "sha256": "5a6f0f45bad8660682cafc657f12f1f22903c42b9c6b961a410f77d7b64bda44"
+    },
+    {
+      "bytes": 653,
+      "exists": true,
+      "path": "vault/02-Entities/entity-offloaded-adamw-a63cd29c.md",
+      "sha256": "38644a62970ca294a866d35843e6e791633a68a182b29dfee1649b18f1c3cece"
+    },
+    {
+      "bytes": 602,
+      "exists": true,
+      "path": "vault/02-Entities/entity-openai-compatible-api-5130950d.md",
+      "sha256": "188b1c8f23428fba800334fdd1ff9756aaa1be643327adcd9a6aeb71bfa2e003"
+    },
+    {
+      "bytes": 581,
+      "exists": true,
+      "path": "vault/02-Entities/entity-paged-kv-cache-06d23175.md",
+      "sha256": "ff89b99b5e030fc6f03218b0f06a5d58cb4e1853e2d8756ca1fd54515649abe1"
+    },
+    {
+      "bytes": 644,
+      "exists": true,
+      "path": "vault/02-Entities/entity-raw-evidence-store-7e594332.md",
+      "sha256": "2bc83bc5d00c80e66721dda1a945dabce031a9f34cd6a55d7a3903988fd8dab4"
+    },
+    {
+      "bytes": 583,
+      "exists": true,
+      "path": "vault/02-Entities/entity-reciprocal-rank-fusion-79936208.md",
+      "sha256": "bd49f6f2e9523cfd81dee2cf6b5f128158cad30a8d9c70af5edbcfdde2203b04"
+    },
+    {
+      "bytes": 554,
+      "exists": true,
+      "path": "vault/02-Entities/entity-release-gates-004e409e.md",
+      "sha256": "36486b8099efc573aff35d8f6042778c42fef2908778e52684cb88ffe890bc6a"
+    },
+    {
+      "bytes": 581,
+      "exists": true,
+      "path": "vault/02-Entities/entity-ring-attention-25182543.md",
+      "sha256": "e3b406f791b4fab09ea792b60ff0e6c593590d12440a58a34abf011f9d815c59"
+    },
+    {
+      "bytes": 612,
+      "exists": true,
+      "path": "vault/02-Entities/entity-sqlite-fe1bb973.md",
+      "sha256": "267609b07c7fbedfa1a319c54ef5288887adffb49221435dda056cb22394acb5"
+    },
+    {
+      "bytes": 571,
+      "exists": true,
+      "path": "vault/02-Entities/entity-tombstone-e15db8bb.md",
+      "sha256": "e6ccc39710ac0496796600917a3a73e96c358becdf6239861b5bd5ec07caef1a"
+    },
+    {
+      "bytes": 591,
+      "exists": true,
+      "path": "vault/02-Entities/entity-training-runbook-c2c37873.md",
+      "sha256": "6a0b65c06c2a2d257cf00bff95912801197fe6d615ea0267920dcdcf60a00034"
+    },
+    {
+      "bytes": 569,
+      "exists": true,
+      "path": "vault/02-Entities/entity-training-stack-de8371e8.md",
+      "sha256": "d702ca9487ee6fab098133e8df9f2384c6ba84b7a5a08c8a17bc2c342fb6f540"
+    },
+    {
+      "bytes": 641,
+      "exists": true,
+      "path": "vault/02-Entities/entity-ultra-hybrid-decoder-95954f4a.md",
+      "sha256": "59193aabf4927e9dbb036da9d9945762bc544a7afcd97fea862fa4c19d2d9e4c"
+    },
+    {
+      "bytes": 562,
+      "exists": true,
+      "path": "vault/02-Entities/entity-vault-mirror-24715a2e.md",
+      "sha256": "cb8fe3625a0abe5cd89b52d3df1581880940e7af63ff79f6d60be9072311695e"
+    },
+    {
+      "bytes": 6371,
+      "exists": true,
+      "path": "vault/03-Sessions/ses-agent-91ef817f.md",
+      "sha256": "c4252d087cce1a2fcc098de0b8387bda9315feab160363439aa83d6218e8801d"
+    },
+    {
+      "bytes": 583,
+      "exists": true,
+      "path": "vault/04-Passes/pass-000001.md",
+      "sha256": "08626c4ac01b9a7699a33ae36a326e9bd658c452d2bb2d3730f93f13c62f84b6"
+    },
+    {
+      "bytes": 582,
+      "exists": true,
+      "path": "vault/04-Passes/pass-000002.md",
+      "sha256": "07786b63655ca422af73aeb80d416d8b2bc8ecd095f88f49df9852bc40312a49"
+    },
+    {
+      "bytes": 583,
+      "exists": true,
+      "path": "vault/04-Passes/pass-000003.md",
+      "sha256": "4b5a7f30b8511cad4829acdb8c698a47ee83a971c2d9eb371365f05ec5693911"
+    },
+    {
+      "bytes": 582,
+      "exists": true,
+      "path": "vault/04-Passes/pass-000004.md",
+      "sha256": "ccc8c77699255d517e0c2e351ba32f75057558391b0b296bb01140203de2b948"
+    },
+    {
+      "bytes": 582,
+      "exists": true,
+      "path": "vault/04-Passes/pass-000005.md",
+      "sha256": "d118d3d4ed7b482d1bdf032325366e3cad573d25122bb21170b2bcf84a0ac0a6"
+    },
+    {
+      "bytes": 582,
+      "exists": true,
+      "path": "vault/04-Passes/pass-000006.md",
+      "sha256": "ca40e546033d0285124d5515a033c0d691c66f4c61a7e6ddd9f635c10359d9cc"
+    },
+    {
+      "bytes": 582,
+      "exists": true,
+      "path": "vault/04-Passes/pass-000007.md",
+      "sha256": "2f9e63f8ffa3977a27361915b434928a89009f5bca8a20fa19809e9860233262"
+    },
+    {
+      "bytes": 582,
+      "exists": true,
+      "path": "vault/04-Passes/pass-000008.md",
+      "sha256": "4a28b01b7a404cc1c3d2185779c11440ceca701e52b1f8bbd1b0ae6fcce9751f"
+    },
+    {
+      "bytes": 582,
+      "exists": true,
+      "path": "vault/04-Passes/pass-000009.md",
+      "sha256": "12a1d13801f2901f77d7e94f76fff17d5abcdfe60451f3a9839644d76903bff6"
+    },
+    {
+      "bytes": 585,
+      "exists": true,
+      "path": "vault/04-Passes/pass-000010.md",
+      "sha256": "c06b5d15314fee059ca57a2e71764dbe5046f78f3d1ecd2baed7f8278296fc3e"
+    },
+    {
+      "bytes": 60130,
+      "exists": true,
+      "path": "vault/05-Project/blueprint.md",
+      "sha256": "dda036ab3d8bda7b9122c384bf3fca360f8943492d4ce454bfc9e20015320d5c"
+    }
+  ],
+  "tokenizer_hash": "13161d88754aa796156740f579128a61331bb177f28e1f61c76e274823fdfc33"
+}

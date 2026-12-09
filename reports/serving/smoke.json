@@ -1,0 +1,70 @@
+{
+  "claim": "inference-only serving layer accepted a real HTTP completion",
+  "command": "python -c \"from bubba.serving.smoke import run_smoke; run_smoke('<repo-root>\\\\exports\\\\bubba-1_785b-256k-non-moe', 'reports\\\\serving\\\\smoke.json')\"",
+  "config_sha256": "4096e836ba62fc558bc12eddafd405cc4916e64504ba83b283b75854563587c8",
+  "control": "single deterministic completion; no serving control",
+  "device": "cuda",
+  "health": {
+    "default_max_len": 32768,
+    "max_model_len": 262144,
+    "model": "bubba-1_785b-256k-non-moe",
+    "status": "ok",
+    "training": false,
+    "weights_written": false
+  },
+  "http_status": 200,
+  "limitations": [
+    "One deterministic completion on one prompt; this is a serving smoke, not a benchmark.",
+    "No full 262,144-token prompt is run on the 12 GB RTX 3060.",
+    "The report hashes the weights before and after serving to prove no write."
+  ],
+  "model": "<repo-root>\\exports\\bubba-1_785b-256k-non-moe",
+  "model_id": "bubba-1_785b-256k-non-moe",
+  "optimizer": false,
+  "request": {
+    "max_tokens": 1,
+    "prompt": "The Bubba decoder is",
+    "temperature": 0
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "text": " ZeRO"
+      }
+    ],
+    "created": 1796607765,
+    "id": "cmpl_1796607765866",
+    "model": "bubba-1_785b-256k-non-moe",
+    "object": "text_completion",
+    "serving": {
+      "kv_cache_dtype": "auto",
+      "max_model_len": 262144,
+      "training": false,
+      "use_cache": false,
+      "weights_written": false
+    },
+    "timings": {
+      "cached_tokens": 0,
+      "decode_ms": 0.0,
+      "peak_memory_bytes": 3727990272,
+      "prefill_ms": 1609.992,
+      "total_ms": 1653.964
+    },
+    "usage": {
+      "completion_tokens": 1,
+      "prompt_tokens": 4,
+      "total_tokens": 5
+    }
+  },
+  "result": "http_200",
+  "samples": 1,
+  "saved": false,
+  "status": "ok",
+  "training": false,
+  "wall_seconds": 32.464,
+  "weights_sha256": "1f1954b7fa817020fea257845b398bfd54342c395b48f2f42f79666f41f0e32c",
+  "weights_unchanged": true,
+  "weights_written": false
+}

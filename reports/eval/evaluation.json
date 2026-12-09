@@ -1,0 +1,961 @@
+{
+  "claim": "held-out loss/perplexity and in-memory sidecar ablations for both 256K exports",
+  "control": "same checkpoint with each sidecar disabled in memory",
+  "created_at": "2026-12-07T01:20:32Z",
+  "device": "cuda",
+  "heldout": "data/eval/wikitext2-valid.txt",
+  "limitations": [
+    "random initialization: losses measure the harness and architecture, not capability",
+    "no benchmark suites were run because there is no trained checkpoint or licensed data",
+    "ablation changes only in-memory gates; weights are never written"
+  ],
+  "result": "measured",
+  "results": [
+    {
+      "ablation": {
+        "baseline": {
+          "loss": 11.428341,
+          "perplexity": 91889.395675,
+          "seconds": 2.068,
+          "tokens": 512,
+          "windows": 4
+        },
+        "restored_disabled": [],
+        "restored_enabled": true,
+        "sidecars": [
+          {
+            "ablated_loss": 11.429332,
+            "baseline_loss": 11.428341,
+            "delta_loss": 0.000991,
+            "sidecar": "engram",
+            "status": "measured"
+          },
+          {
+            "ablated_loss": 11.428944,
+            "baseline_loss": 11.428341,
+            "delta_loss": 0.000603,
+            "sidecar": "hypernetwork",
+            "status": "measured"
+          },
+          {
+            "ablated_loss": 11.42916,
+            "baseline_loss": 11.428341,
+            "delta_loss": 0.000819,
+            "sidecar": "looped_depth",
+            "status": "measured"
+          },
+          {
+            "ablated_loss": 11.427905,
+            "baseline_loss": 11.428341,
+            "delta_loss": -0.000436,
+            "sidecar": "cross_attention",
+            "status": "measured"
+          },
+          {
+            "ablated_loss": 11.428363,
+            "baseline_loss": 11.428341,
+            "delta_loss": 2.2e-05,
+            "sidecar": "concept",
+            "status": "measured"
+          },
+          {
+            "ablated_loss": 11.429581,
+            "baseline_loss": 11.428341,
+            "delta_loss": 0.00124,
+            "sidecar": "diffusion",
+            "status": "measured"
+          },
+          {
+            "ablated_loss": 11.428183,
+            "baseline_loss": 11.428341,
+            "delta_loss": -0.000158,
+            "sidecar": "jepa",
+            "status": "measured"
+          },
+          {
+            "ablated_loss": 11.427275,
+            "baseline_loss": 11.428341,
+            "delta_loss": -0.001066,
+            "sidecar": "liquid",
+            "status": "measured"
+          },
+          {
+            "ablated_loss": 11.429971,
+            "baseline_loss": 11.428341,
+            "delta_loss": 0.00163,
+            "sidecar": "recurrent",
+            "status": "measured"
+          }
+        ]
+      },
+      "benchmark_coverage": {
+        "arc_challenge": "blocked: no trained checkpoint / licensed benchmark data",
+        "arc_easy": "blocked: no trained checkpoint / licensed benchmark data",
+        "gsm8k": "blocked: no trained checkpoint / licensed benchmark data",
+        "heldout_loss_perplexity": "measured",
+        "hellaswag": "blocked: no trained checkpoint / licensed benchmark data",
+        "humaneval_mbpp": "blocked: no trained checkpoint / licensed benchmark data",
+        "mmlu_subset": "blocked: no trained checkpoint / licensed benchmark data",
+        "triviaqa_nq": "blocked: no trained checkpoint / licensed benchmark data"
+      },
+      "command": "<repo-root>\\.venv\\Scripts\\python.exe <repo-root>\\scripts\\run_evaluation.py --models exports/bubba-1_785b-256k-non-moe exports/bubba-1_785b-256k-with-moe --heldout data/eval/wikitext2-valid.txt --seq-len 128 --max-windows 4 --device cuda",
+      "context_tested": 128,
+      "control": "same checkpoint with each sidecar disabled in memory",
+      "created_at": "2026-12-07T01:19:58Z",
+      "data_sha256": "f0737ed31fc1329026e95cb8b98e19c2a182c39c240ab909dc31abf2f8af58e8",
+      "device": "cuda",
+      "families": [
+        {
+          "ablation": "not-a-sidecar",
+          "family": "dense_decoder",
+          "id": 1,
+          "implementation": "core",
+          "kind": "core",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": null,
+          "training": "reference"
+        },
+        {
+          "ablation": "not-a-sidecar",
+          "family": "encoder_only",
+          "id": 2,
+          "implementation": "mode",
+          "kind": "mode",
+          "presence": "config-selectable",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": null,
+          "training": "active"
+        },
+        {
+          "ablated_loss": 11.427905,
+          "ablation": "measured",
+          "baseline_loss": 11.428341,
+          "delta_loss": -0.000436,
+          "family": "encoder_decoder",
+          "id": 3,
+          "implementation": "sidecar",
+          "kind": "mode",
+          "measured_sidecar": "cross_attention",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": "cross_attention",
+          "status": "measured",
+          "training": "active"
+        },
+        {
+          "ablation": "not-a-sidecar",
+          "family": "sparse_attention",
+          "id": 4,
+          "implementation": "mode",
+          "kind": "mode",
+          "presence": "config-selectable",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": null,
+          "training": "active"
+        },
+        {
+          "ablation": "not-present",
+          "family": "moe",
+          "id": 5,
+          "implementation": "sidecar",
+          "kind": "sidecar",
+          "presence": "not-instantiated",
+          "present_in_export": false,
+          "shared_sidecar": false,
+          "sidecar": "moe",
+          "training": "user_trained"
+        },
+        {
+          "ablation": "not-present",
+          "family": "latent_moe",
+          "id": 6,
+          "implementation": "sidecar",
+          "kind": "sidecar",
+          "presence": "not-instantiated",
+          "present_in_export": false,
+          "shared_sidecar": false,
+          "sidecar": "latent_moe",
+          "training": "user_trained"
+        },
+        {
+          "ablated_loss": 11.429332,
+          "ablation": "measured",
+          "baseline_loss": 11.428341,
+          "delta_loss": 0.000991,
+          "family": "engram",
+          "id": 7,
+          "implementation": "sidecar",
+          "kind": "sidecar",
+          "measured_sidecar": "engram",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": "engram",
+          "status": "measured",
+          "training": "active"
+        },
+        {
+          "ablated_loss": 11.429971,
+          "ablation": "measured",
+          "baseline_loss": 11.428341,
+          "delta_loss": 0.00163,
+          "family": "mamba3",
+          "id": 8,
+          "implementation": "sidecar",
+          "kind": "kernel",
+          "measured_sidecar": "recurrent",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": true,
+          "sidecar": "recurrent",
+          "status": "measured",
+          "training": "active"
+        },
+        {
+          "ablated_loss": 11.429971,
+          "ablation": "measured",
+          "baseline_loss": 11.428341,
+          "delta_loss": 0.00163,
+          "family": "rwkv7",
+          "id": 9,
+          "implementation": "sidecar",
+          "kind": "kernel",
+          "measured_sidecar": "recurrent",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": true,
+          "sidecar": "recurrent",
+          "status": "measured",
+          "training": "active"
+        },
+        {
+          "ablated_loss": 11.429971,
+          "ablation": "measured",
+          "baseline_loss": 11.428341,
+          "delta_loss": 0.00163,
+          "family": "retnet",
+          "id": 10,
+          "implementation": "sidecar",
+          "kind": "kernel",
+          "measured_sidecar": "recurrent",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": true,
+          "sidecar": "recurrent",
+          "status": "measured",
+          "training": "active"
+        },
+        {
+          "ablated_loss": 11.429971,
+          "ablation": "measured",
+          "baseline_loss": 11.428341,
+          "delta_loss": 0.00163,
+          "family": "gated_deltanet",
+          "id": 11,
+          "implementation": "sidecar",
+          "kind": "kernel",
+          "measured_sidecar": "recurrent",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": true,
+          "sidecar": "recurrent",
+          "status": "measured",
+          "training": "active"
+        },
+        {
+          "ablation": "not-a-sidecar",
+          "family": "hybrid_layout",
+          "id": 12,
+          "implementation": "layout",
+          "kind": "layout",
+          "presence": "config-selectable",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": null,
+          "training": "active"
+        },
+        {
+          "ablated_loss": 11.429971,
+          "ablation": "measured",
+          "baseline_loss": 11.428341,
+          "delta_loss": 0.00163,
+          "family": "lstm",
+          "id": 13,
+          "implementation": "sidecar",
+          "kind": "kernel",
+          "measured_sidecar": "recurrent",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": true,
+          "sidecar": "recurrent",
+          "status": "measured",
+          "training": "control"
+        },
+        {
+          "ablation": "not-a-sidecar",
+          "family": "hnet",
+          "id": 14,
+          "implementation": "frontend",
+          "kind": "frontend",
+          "presence": "config-selectable",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": null,
+          "training": "active"
+        },
+        {
+          "ablation": "not-a-sidecar",
+          "family": "looped",
+          "id": 15,
+          "implementation": "execution",
+          "kind": "execution",
+          "presence": "config-selectable",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": null,
+          "training": "active"
+        },
+        {
+          "ablated_loss": 11.429581,
+          "ablation": "measured",
+          "baseline_loss": 11.428341,
+          "delta_loss": 0.00124,
+          "family": "diffusion",
+          "id": 16,
+          "implementation": "sidecar",
+          "kind": "sidecar",
+          "measured_sidecar": "diffusion",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": "diffusion",
+          "status": "measured",
+          "training": "active"
+        },
+        {
+          "ablated_loss": 11.428363,
+          "ablation": "measured",
+          "baseline_loss": 11.428341,
+          "delta_loss": 2.2e-05,
+          "family": "concept",
+          "id": 17,
+          "implementation": "sidecar",
+          "kind": "sidecar",
+          "measured_sidecar": "concept",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": "concept",
+          "status": "measured",
+          "training": "active"
+        },
+        {
+          "ablated_loss": 11.427275,
+          "ablation": "measured",
+          "baseline_loss": 11.428341,
+          "delta_loss": -0.001066,
+          "family": "liquid",
+          "id": 18,
+          "implementation": "sidecar",
+          "kind": "sidecar",
+          "measured_sidecar": "liquid",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": "liquid",
+          "status": "measured",
+          "training": "active"
+        },
+        {
+          "ablated_loss": 11.428183,
+          "ablation": "measured",
+          "baseline_loss": 11.428341,
+          "delta_loss": -0.000158,
+          "family": "jepa",
+          "id": 19,
+          "implementation": "sidecar",
+          "kind": "sidecar",
+          "measured_sidecar": "jepa",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": "jepa",
+          "status": "measured",
+          "training": "active"
+        }
+      ],
+      "heldout": "data\\eval\\wikitext2-valid.txt",
+      "limitations": [
+        "weights are random initialization; scores measure the harness, not capability",
+        "held-out text is WikiText-2 valid, tokenized by the bundled 65,536 BPE",
+        "ablation changes in-memory gate state only; no weight or file is written",
+        "no 262,144-token forward is attempted; context_tested records the real length"
+      ],
+      "max_context": 262144,
+      "metrics": {
+        "loss": 11.428341,
+        "perplexity": 91889.395675,
+        "seconds": 2.068,
+        "tokens": 512,
+        "windows": 4
+      },
+      "model": "exports\\bubba-1_785b-256k-non-moe",
+      "result": "measured",
+      "samples": 4,
+      "sidecar_state": {
+        "disabled": [],
+        "enabled": true,
+        "gates": {
+          "concept": [
+            1.0
+          ],
+          "cross_attention": [
+            1.0
+          ],
+          "diffusion": [
+            1.0
+          ],
+          "engram": [
+            1.0,
+            1.0
+          ],
+          "hypernetwork": [
+            1.0,
+            1.0
+          ],
+          "jepa": [
+            1.0
+          ],
+          "liquid": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "looped_depth": [
+            1.0,
+            1.0
+          ],
+          "recurrent": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "names": [
+          "engram",
+          "hypernetwork",
+          "looped_depth",
+          "cross_attention",
+          "concept",
+          "diffusion",
+          "jepa",
+          "liquid",
+          "recurrent"
+        ],
+        "open_count": 9
+      },
+      "tensor_sha256": "1f1954b7fa817020fea257845b398bfd54342c395b48f2f42f79666f41f0e32c",
+      "tokenizer_sha256": "13161d88754aa796156740f579128a61331bb177f28e1f61c76e274823fdfc33",
+      "windows": 4
+    },
+    {
+      "ablation": {
+        "baseline": {
+          "loss": 11.427227,
+          "perplexity": 91787.075951,
+          "seconds": 1.849,
+          "tokens": 512,
+          "windows": 4
+        },
+        "restored_disabled": [],
+        "restored_enabled": true,
+        "sidecars": [
+          {
+            "ablated_loss": 11.428097,
+            "baseline_loss": 11.427227,
+            "delta_loss": 0.00087,
+            "sidecar": "moe",
+            "status": "measured"
+          },
+          {
+            "ablated_loss": 11.428954,
+            "baseline_loss": 11.427227,
+            "delta_loss": 0.001727,
+            "sidecar": "latent_moe",
+            "status": "measured"
+          },
+          {
+            "ablated_loss": 11.427835,
+            "baseline_loss": 11.427227,
+            "delta_loss": 0.000608,
+            "sidecar": "engram",
+            "status": "measured"
+          },
+          {
+            "ablated_loss": 11.427634,
+            "baseline_loss": 11.427227,
+            "delta_loss": 0.000407,
+            "sidecar": "hypernetwork",
+            "status": "measured"
+          },
+          {
+            "ablated_loss": 11.428335,
+            "baseline_loss": 11.427227,
+            "delta_loss": 0.001108,
+            "sidecar": "looped_depth",
+            "status": "measured"
+          },
+          {
+            "ablated_loss": 11.426556,
+            "baseline_loss": 11.427227,
+            "delta_loss": -0.000671,
+            "sidecar": "cross_attention",
+            "status": "measured"
+          },
+          {
+            "ablated_loss": 11.427172,
+            "baseline_loss": 11.427227,
+            "delta_loss": -5.5e-05,
+            "sidecar": "concept",
+            "status": "measured"
+          },
+          {
+            "ablated_loss": 11.428513,
+            "baseline_loss": 11.427227,
+            "delta_loss": 0.001286,
+            "sidecar": "diffusion",
+            "status": "measured"
+          },
+          {
+            "ablated_loss": 11.427337,
+            "baseline_loss": 11.427227,
+            "delta_loss": 0.00011,
+            "sidecar": "jepa",
+            "status": "measured"
+          },
+          {
+            "ablated_loss": 11.426679,
+            "baseline_loss": 11.427227,
+            "delta_loss": -0.000548,
+            "sidecar": "liquid",
+            "status": "measured"
+          },
+          {
+            "ablated_loss": 11.42827,
+            "baseline_loss": 11.427227,
+            "delta_loss": 0.001043,
+            "sidecar": "recurrent",
+            "status": "measured"
+          }
+        ]
+      },
+      "benchmark_coverage": {
+        "arc_challenge": "blocked: no trained checkpoint / licensed benchmark data",
+        "arc_easy": "blocked: no trained checkpoint / licensed benchmark data",
+        "gsm8k": "blocked: no trained checkpoint / licensed benchmark data",
+        "heldout_loss_perplexity": "measured",
+        "hellaswag": "blocked: no trained checkpoint / licensed benchmark data",
+        "humaneval_mbpp": "blocked: no trained checkpoint / licensed benchmark data",
+        "mmlu_subset": "blocked: no trained checkpoint / licensed benchmark data",
+        "triviaqa_nq": "blocked: no trained checkpoint / licensed benchmark data"
+      },
+      "command": "<repo-root>\\.venv\\Scripts\\python.exe <repo-root>\\scripts\\run_evaluation.py --models exports/bubba-1_785b-256k-non-moe exports/bubba-1_785b-256k-with-moe --heldout data/eval/wikitext2-valid.txt --seq-len 128 --max-windows 4 --device cuda",
+      "context_tested": 128,
+      "control": "same checkpoint with each sidecar disabled in memory",
+      "created_at": "2026-12-07T01:20:32Z",
+      "data_sha256": "f0737ed31fc1329026e95cb8b98e19c2a182c39c240ab909dc31abf2f8af58e8",
+      "device": "cuda",
+      "families": [
+        {
+          "ablation": "not-a-sidecar",
+          "family": "dense_decoder",
+          "id": 1,
+          "implementation": "core",
+          "kind": "core",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": null,
+          "training": "reference"
+        },
+        {
+          "ablation": "not-a-sidecar",
+          "family": "encoder_only",
+          "id": 2,
+          "implementation": "mode",
+          "kind": "mode",
+          "presence": "config-selectable",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": null,
+          "training": "active"
+        },
+        {
+          "ablated_loss": 11.426556,
+          "ablation": "measured",
+          "baseline_loss": 11.427227,
+          "delta_loss": -0.000671,
+          "family": "encoder_decoder",
+          "id": 3,
+          "implementation": "sidecar",
+          "kind": "mode",
+          "measured_sidecar": "cross_attention",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": "cross_attention",
+          "status": "measured",
+          "training": "active"
+        },
+        {
+          "ablation": "not-a-sidecar",
+          "family": "sparse_attention",
+          "id": 4,
+          "implementation": "mode",
+          "kind": "mode",
+          "presence": "config-selectable",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": null,
+          "training": "active"
+        },
+        {
+          "ablated_loss": 11.428097,
+          "ablation": "measured",
+          "baseline_loss": 11.427227,
+          "delta_loss": 0.00087,
+          "family": "moe",
+          "id": 5,
+          "implementation": "sidecar",
+          "kind": "sidecar",
+          "measured_sidecar": "moe",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": "moe",
+          "status": "measured",
+          "training": "user_trained"
+        },
+        {
+          "ablated_loss": 11.428954,
+          "ablation": "measured",
+          "baseline_loss": 11.427227,
+          "delta_loss": 0.001727,
+          "family": "latent_moe",
+          "id": 6,
+          "implementation": "sidecar",
+          "kind": "sidecar",
+          "measured_sidecar": "latent_moe",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": "latent_moe",
+          "status": "measured",
+          "training": "user_trained"
+        },
+        {
+          "ablated_loss": 11.427835,
+          "ablation": "measured",
+          "baseline_loss": 11.427227,
+          "delta_loss": 0.000608,
+          "family": "engram",
+          "id": 7,
+          "implementation": "sidecar",
+          "kind": "sidecar",
+          "measured_sidecar": "engram",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": "engram",
+          "status": "measured",
+          "training": "active"
+        },
+        {
+          "ablated_loss": 11.42827,
+          "ablation": "measured",
+          "baseline_loss": 11.427227,
+          "delta_loss": 0.001043,
+          "family": "mamba3",
+          "id": 8,
+          "implementation": "sidecar",
+          "kind": "kernel",
+          "measured_sidecar": "recurrent",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": true,
+          "sidecar": "recurrent",
+          "status": "measured",
+          "training": "active"
+        },
+        {
+          "ablated_loss": 11.42827,
+          "ablation": "measured",
+          "baseline_loss": 11.427227,
+          "delta_loss": 0.001043,
+          "family": "rwkv7",
+          "id": 9,
+          "implementation": "sidecar",
+          "kind": "kernel",
+          "measured_sidecar": "recurrent",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": true,
+          "sidecar": "recurrent",
+          "status": "measured",
+          "training": "active"
+        },
+        {
+          "ablated_loss": 11.42827,
+          "ablation": "measured",
+          "baseline_loss": 11.427227,
+          "delta_loss": 0.001043,
+          "family": "retnet",
+          "id": 10,
+          "implementation": "sidecar",
+          "kind": "kernel",
+          "measured_sidecar": "recurrent",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": true,
+          "sidecar": "recurrent",
+          "status": "measured",
+          "training": "active"
+        },
+        {
+          "ablated_loss": 11.42827,
+          "ablation": "measured",
+          "baseline_loss": 11.427227,
+          "delta_loss": 0.001043,
+          "family": "gated_deltanet",
+          "id": 11,
+          "implementation": "sidecar",
+          "kind": "kernel",
+          "measured_sidecar": "recurrent",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": true,
+          "sidecar": "recurrent",
+          "status": "measured",
+          "training": "active"
+        },
+        {
+          "ablation": "not-a-sidecar",
+          "family": "hybrid_layout",
+          "id": 12,
+          "implementation": "layout",
+          "kind": "layout",
+          "presence": "config-selectable",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": null,
+          "training": "active"
+        },
+        {
+          "ablated_loss": 11.42827,
+          "ablation": "measured",
+          "baseline_loss": 11.427227,
+          "delta_loss": 0.001043,
+          "family": "lstm",
+          "id": 13,
+          "implementation": "sidecar",
+          "kind": "kernel",
+          "measured_sidecar": "recurrent",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": true,
+          "sidecar": "recurrent",
+          "status": "measured",
+          "training": "control"
+        },
+        {
+          "ablation": "not-a-sidecar",
+          "family": "hnet",
+          "id": 14,
+          "implementation": "frontend",
+          "kind": "frontend",
+          "presence": "config-selectable",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": null,
+          "training": "active"
+        },
+        {
+          "ablation": "not-a-sidecar",
+          "family": "looped",
+          "id": 15,
+          "implementation": "execution",
+          "kind": "execution",
+          "presence": "config-selectable",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": null,
+          "training": "active"
+        },
+        {
+          "ablated_loss": 11.428513,
+          "ablation": "measured",
+          "baseline_loss": 11.427227,
+          "delta_loss": 0.001286,
+          "family": "diffusion",
+          "id": 16,
+          "implementation": "sidecar",
+          "kind": "sidecar",
+          "measured_sidecar": "diffusion",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": "diffusion",
+          "status": "measured",
+          "training": "active"
+        },
+        {
+          "ablated_loss": 11.427172,
+          "ablation": "measured",
+          "baseline_loss": 11.427227,
+          "delta_loss": -5.5e-05,
+          "family": "concept",
+          "id": 17,
+          "implementation": "sidecar",
+          "kind": "sidecar",
+          "measured_sidecar": "concept",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": "concept",
+          "status": "measured",
+          "training": "active"
+        },
+        {
+          "ablated_loss": 11.426679,
+          "ablation": "measured",
+          "baseline_loss": 11.427227,
+          "delta_loss": -0.000548,
+          "family": "liquid",
+          "id": 18,
+          "implementation": "sidecar",
+          "kind": "sidecar",
+          "measured_sidecar": "liquid",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": "liquid",
+          "status": "measured",
+          "training": "active"
+        },
+        {
+          "ablated_loss": 11.427337,
+          "ablation": "measured",
+          "baseline_loss": 11.427227,
+          "delta_loss": 0.00011,
+          "family": "jepa",
+          "id": 19,
+          "implementation": "sidecar",
+          "kind": "sidecar",
+          "measured_sidecar": "jepa",
+          "presence": "present",
+          "present_in_export": true,
+          "shared_sidecar": false,
+          "sidecar": "jepa",
+          "status": "measured",
+          "training": "active"
+        }
+      ],
+      "heldout": "data\\eval\\wikitext2-valid.txt",
+      "limitations": [
+        "weights are random initialization; scores measure the harness, not capability",
+        "held-out text is WikiText-2 valid, tokenized by the bundled 65,536 BPE",
+        "ablation changes in-memory gate state only; no weight or file is written",
+        "no 262,144-token forward is attempted; context_tested records the real length"
+      ],
+      "max_context": 262144,
+      "metrics": {
+        "loss": 11.427227,
+        "perplexity": 91787.075951,
+        "seconds": 1.849,
+        "tokens": 512,
+        "windows": 4
+      },
+      "model": "exports\\bubba-1_785b-256k-with-moe",
+      "result": "measured",
+      "samples": 4,
+      "sidecar_state": {
+        "disabled": [],
+        "enabled": true,
+        "gates": {
+          "concept": [
+            1.0
+          ],
+          "cross_attention": [
+            1.0
+          ],
+          "diffusion": [
+            1.0
+          ],
+          "engram": [
+            1.0,
+            1.0
+          ],
+          "hypernetwork": [
+            1.0,
+            1.0
+          ],
+          "jepa": [
+            1.0
+          ],
+          "latent_moe": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "liquid": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "looped_depth": [
+            1.0,
+            1.0
+          ],
+          "moe": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "recurrent": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "names": [
+          "moe",
+          "latent_moe",
+          "engram",
+          "hypernetwork",
+          "looped_depth",
+          "cross_attention",
+          "concept",
+          "diffusion",
+          "jepa",
+          "liquid",
+          "recurrent"
+        ],
+        "open_count": 11
+      },
+      "tensor_sha256": "d836edf246b3ee6e008cd0f707491f8a8e2aa603717532014e35b1d92dfa7d96",
+      "tokenizer_sha256": "13161d88754aa796156740f579128a61331bb177f28e1f61c76e274823fdfc33",
+      "windows": 4
+    }
+  ],
+  "samples": 8
+}

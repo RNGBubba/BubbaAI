@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "updated": "2026-12-06",
+  "note": "Unsloth Desktop downloads these by HF dataset id; nothing is fetched by this repository. Licenses are the card's current tag; 'verify' means the card has no clear license tag.",
+  "datasets": [
+    {"id": "HuggingFaceFW/fineweb-edu", "subset": "sample-100BT", "category": "pretraining", "size": "100B-token sample of 1.3T", "license": "ODC-By 1.0", "format": "text", "field": "text", "why": "high-quality educational web; the main English pretraining base"},
+    {"id": "HuggingFaceFW/fineweb-edu", "subset": "sample-10BT", "category": "smoke", "size": "10B tokens", "license": "ODC-By 1.0", "format": "text", "field": "text", "why": "smaller starter slice for the first real run"},
+    {"id": "HuggingFaceFW/fineweb-2", "subset": "eng_Latn", "category": "multilingual", "size": "3T+ words across 1,870 languages", "license": "ODC-By 1.0", "format": "text", "field": "text", "why": "multilingual web; add 10-20% to avoid an English-only model"},
+    {"id": "mlfoundations/dclm-baseline-1.0", "category": "pretraining", "size": "~4T tokens", "license": "CC-BY-4.0", "format": "text", "field": "text", "why": "strong curated web baseline; use a shard, not the whole corpus"},
+    {"id": "allenai/dolma", "category": "pretraining", "size": "3T tokens", "license": "ODC-By 1.0", "format": "text", "field": "text", "why": "diverse web, papers, code and books; OLMo recipe"},
+    {"id": "cerebras/SlimPajama-627B", "category": "pretraining", "size": "627B tokens", "license": "mixed; no top-level tag - verify subsets", "format": "text", "field": "text", "why": "deduplicated RedPajama-style mix; check each subset license"},
+    {"id": "allenai/c4", "subset": "en", "category": "pretraining", "size": "~177B tokens", "license": "ODC-By 1.0", "format": "text", "field": "text", "why": "clean English web baseline; good for ablations"},
+    {"id": "Skylion007/openwebtext", "subset": "default", "category": "pretraining", "size": "~9B tokens", "license": "CC0-1.0", "format": "text", "field": "text", "why": "small, permissive web corpus; smoke and early annealing"},
+    {"id": "wikimedia/wikipedia", "subset": "20231101.en", "category": "pretraining", "size": "~6.8M articles", "license": "CC-BY-SA-3.0 / GFDL", "format": "text", "field": "text", "why": "encyclopedic facts; a few percent of the mix"},
+    {"id": "HuggingFaceTB/cosmopedia", "subset": "web_samples_v2", "category": "synthetic", "size": "~30B tokens (synthetic textbooks)", "license": "Apache-2.0", "format": "text", "field": "text", "why": "textbook-style explanations; strong for a small model"},
+    {"id": "HuggingFaceTB/finemath", "subset": "finemath-4plus", "category": "math", "size": "~50B tokens", "license": "ODC-By 1.0", "format": "text", "field": "text", "why": "math-heavy web; add for quantitative reasoning"},
+    {"id": "uonlp/CulturaX", "subset": "en", "category": "multilingual", "size": "6.3T tokens (all languages)", "license": "no top-level tag; gated - verify", "format": "text", "field": "text", "why": "large multilingual corpus; use only if its terms fit your release"},
+    {"id": "bigcode/the-stack-v2", "category": "code", "size": "5.45B files (gated)", "license": "per-file; gated access", "format": "text", "field": "content", "why": "code pretraining; filter to permissive repositories"},
+    {"id": "codeparrot/github-code", "category": "code", "size": "~1TB (gated)", "license": "per-file; no top-level tag", "format": "text", "field": "code", "why": "alternative code corpus; check licenses before release"},
+    {"id": "roneneldan/TinyStories", "category": "smoke", "size": "~2M short stories", "license": "CDLA-Sharing-1.0", "format": "text", "field": "text", "why": "fast loss-curve smoke test; not a quality corpus"},
+    {"id": "HuggingFaceTB/smoltalk", "subset": "all", "category": "instruction", "size": "1.1M conversations", "license": "no top-level tag - verify", "format": "messages", "field": "messages", "why": "broad SFT; SmolLM2 recipe"},
+    {"id": "allenai/tulu-3-sft-mixture", "category": "instruction", "size": "939k conversations", "license": "ODC-By; some subsets non-commercial", "format": "messages", "field": "messages", "why": "strong open SFT mixture; check subset licenses"},
+    {"id": "teknium/OpenHermes-2.5", "category": "instruction", "size": "~1M conversations", "license": "no top-level tag - verify", "format": "messages", "field": "conversations", "why": "classic general SFT mix; verify provenance"},
+    {"id": "HuggingFaceH4/ultrachat_200k", "category": "instruction", "size": "200k conversations", "license": "MIT", "format": "messages", "field": "messages", "why": "multi-turn chat; good diversity"},
+    {"id": "OpenAssistant/oasst2", "category": "instruction", "size": "100k-1M messages", "license": "Apache-2.0", "format": "messages", "field": "messages", "why": "human-written conversation trees"},
+    {"id": "databricks/databricks-dolly-15k", "category": "instruction", "size": "15k instructions", "license": "CC-BY-SA-3.0", "format": "messages", "field": "messages", "why": "small, human-written seed set"},
+    {"id": "BAAI/Infinity-Instruct", "category": "instruction", "size": "7.5M instructions", "license": "CC-BY-SA-4.0; gated", "format": "messages", "field": "messages", "why": "large-scale general SFT; use a slice"},
+    {"id": "nvidia/OpenMathInstruct-2", "category": "math", "size": "14M question-solution pairs", "license": "CC-BY-4.0", "format": "messages", "field": "problem", "why": "math reasoning SFT; pair with solution field"},
+    {"id": "open-r1/OpenR1-Math-220k", "category": "math", "size": "220k problems", "license": "Apache-2.0", "format": "messages", "field": "messages", "why": "reasoning traces for math; good for distillation-style SFT"},
+    {"id": "nvidia/OpenCodeReasoning", "category": "code", "size": "100k-1M examples", "license": "CC-BY-4.0", "format": "messages", "field": "messages", "why": "code reasoning and generation SFT"},
+    {"id": "Salesforce/xlam-function-calling-60k", "category": "tool_use", "size": "60k examples", "license": "CC-BY-4.0; gated", "format": "messages", "field": "messages", "why": "function calling and tool use"},
+    {"id": "glaiveai/glaive-function-calling-v2", "category": "tool_use", "size": "100k-1M examples", "license": "Apache-2.0", "format": "messages", "field": "messages", "why": "tool-call SFT alternative"},
+    {"id": "allenai/llama-3.1-tulu-3-8b-preference-mixture", "category": "preference", "size": "273k preference pairs", "license": "ODC-By; mixed subsets", "format": "preference", "field": "chosen/rejected", "why": "DPO/GRPO preference stage"},
+    {"id": "HuggingFaceH4/ultrafeedback_binarized", "category": "preference", "size": "~64k pairs", "license": "MIT", "format": "preference", "field": "chosen/rejected", "why": "preference tuning alternative"}
+  ],
+  "stages": {
+    "smoke": ["roneneldan/TinyStories", "HuggingFaceFW/fineweb-edu#sample-10BT"],
+    "pretrain_1.785b": ["HuggingFaceFW/fineweb-edu#sample-100BT", "mlfoundations/dclm-baseline-1.0", "allenai/dolma", "HuggingFaceTB/cosmopedia", "HuggingFaceTB/finemath", "bigcode/the-stack-v2"],
+    "anneal": ["HuggingFaceFW/fineweb-edu", "wikimedia/wikipedia", "HuggingFaceTB/finemath", "HuggingFaceTB/cosmopedia"],
+    "sft": ["HuggingFaceTB/smoltalk", "allenai/tulu-3-sft-mixture", "HuggingFaceH4/ultrachat_200k", "nvidia/OpenMathInstruct-2", "databricks/databricks-dolly-15k", "OpenAssistant/oasst2", "glaiveai/glaive-function-calling-v2"],
+    "preference": ["allenai/llama-3.1-tulu-3-8b-preference-mixture", "HuggingFaceH4/ultrafeedback_binarized"]
+  }
+}

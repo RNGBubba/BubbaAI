@@ -1,0 +1,46 @@
+{
+  "finished_at": "2026-12-06T04:29:43Z",
+  "integrity": {
+    "checks": {
+      "duplicate_hashes": true,
+      "evidence_packs": true,
+      "injection_guard": true,
+      "provenance": true,
+      "raw_integrity": true
+    },
+    "contradictions_open": 0,
+    "ok": true
+  },
+  "pass": 7,
+  "reason": "final audit corrections recorded",
+  "started_at": "2026-12-06T04:29:42Z",
+  "stats": {
+    "assertions_synced": 3,
+    "contradiction_ids": [],
+    "contradictions": 0,
+    "duplicates_skipped": 0,
+    "embeddings_refreshed": 1,
+    "errors": [],
+    "importance_updated": 34,
+    "ingested": 0,
+    "merge_pairs": [],
+    "merged": 0,
+    "sessions_summarized": 1,
+    "vault": {
+      "changed": 5,
+      "imported": 0,
+      "notes": 84,
+      "pass": 7,
+      "path": "<repo-root>\\vault"
+    },
+    "working_promoted": 0
+  },
+  "status": "ok",
+  "vault": {
+    "changed": 5,
+    "imported": 0,
+    "notes": 84,
+    "pass": 7,
+    "path": "<repo-root>\\vault"
+  }
+}

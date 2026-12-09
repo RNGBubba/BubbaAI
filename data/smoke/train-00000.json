@@ -1,0 +1,11 @@
+{
+  "count": 88417,
+  "created_at": "2026-12-06T02:56:36Z",
+  "documents": 59,
+  "dtype": "uint16",
+  "path": "train-00000.bin",
+  "seed": 0,
+  "sha256": "81b9621574892dd8e404229e87074e8d9c179db4ba619678dfb693a15f7c22aa",
+  "split": "train",
+  "tokenizer_hash": "4fc34139d49bb717f714f803d184bd6db21067a0e374220d5b1e6332d0957b01"
+}

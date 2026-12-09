@@ -1,0 +1,609 @@
+{
+  "code_revision": "f105f79291dd52290bf9e840f6e2a450d054f4862739edfeca41bdaaceda7cb3",
+  "code_revision_detail": {
+    "entries": [
+      {
+        "path": "bubba/__init__.py",
+        "sha256": "c5eb5f5ab28a4d3272f85f2c82876b4fbd44a0ce4b2cfa138211e1b2e9f973f5"
+      },
+      {
+        "path": "bubba/__main__.py",
+        "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+      },
+      {
+        "path": "bubba/budgets.py",
+        "sha256": "e430635a835847d9bc564fa9e82cb0c49337e2e6783f7b6a1309f984492ca5b3"
+      },
+      {
+        "path": "bubba/cli.py",
+        "sha256": "03c217e0c1f1328bf18dc31b796ab8df308208983eba7fe5b801de8590350a9e"
+      },
+      {
+        "path": "bubba/cognition/__init__.py",
+        "sha256": "483322fc23f111b9bb26758ea05cdb40171bf4e72c9df982da8b0981dbccc3f2"
+      },
+      {
+        "path": "bubba/cognition/cognitive_router.py",
+        "sha256": "f536fa76930d71e90ab333fd113badde316870ac3cfb3b99079d01130d351347"
+      },
+      {
+        "path": "bubba/cognition/compression.py",
+        "sha256": "01caa5644ff41f93346eaf62b99c7b85e1e413b9ffdf4df23865a5de36ddf11c"
+      },
+      {
+        "path": "bubba/cognition/gnn.py",
+        "sha256": "e374d47258f370ea718a41cec953fa972c2ab6a7a2894087c237f8f75576df39"
+      },
+      {
+        "path": "bubba/cognition/jspace/__init__.py",
+        "sha256": "0207b31a29b14f1e4833228dec3022e983ca4366b39d87343bf9fff37333a0f8"
+      },
+      {
+        "path": "bubba/cognition/jspace/hooks.py",
+        "sha256": "ae3bcf56aa27033061c4a079ab049b5c6934082e9eeef4246898015a49b8279a"
+      },
+      {
+        "path": "bubba/cognition/jspace/interventions.py",
+        "sha256": "049af60262bb4d1258ad08ab8bdd4c17f4cb81d223677357d63f12063defd876"
+      },
+      {
+        "path": "bubba/cognition/jspace/jacobian.py",
+        "sha256": "297ea1a1a979a691403efa7be9c42317e6dfb5eeca9fd252dfde64502f209278"
+      },
+      {
+        "path": "bubba/cognition/jspace/lens.py",
+        "sha256": "5287e332df62e648b0be1ad2b288d6773f880dcbbdfa1eff7e1de7bade59bf49"
+      },
+      {
+        "path": "bubba/cognition/memory/__init__.py",
+        "sha256": "dac6ae6a3ea601dc59488327e2704bb204e360e4820944462f539f0ba260a0d8"
+      },
+      {
+        "path": "bubba/cognition/memory/api.py",
+        "sha256": "b06a0fec22249f3705a77342d4ff159a49ad3f226e03489fc7253648722ac979"
+      },
+      {
+        "path": "bubba/cognition/memory/bench.py",
+        "sha256": "e223df312a8b03505d7fb322c17ce2872a59539b8522d9a71fef281227354c18"
+      },
+      {
+        "path": "bubba/cognition/memory/cli.py",
+        "sha256": "630b2747b05ec7fe5666d4588d831a0d9948e8a8765bbe69a634dacd9151140b"
+      },
+      {
+        "path": "bubba/cognition/memory/config.py",
+        "sha256": "13d1e09fbe912a3d15a08b0b135845b05c5fdea1f33f1baf99c43cfad2971400"
+      },
+      {
+        "path": "bubba/cognition/memory/consolidation.py",
+        "sha256": "b06aa46fba043154edf8d9d6433e2478fa9dd0a33953dda74f8d58e9654648e6"
+      },
+      {
+        "path": "bubba/cognition/memory/contradictions.py",
+        "sha256": "4de80235ff4742aab216dc7e40bd15c2cd5f57cf552142c8a3d0299ab2f50128"
+      },
+      {
+        "path": "bubba/cognition/memory/daemon.py",
+        "sha256": "3de9d43d0b99752318968b682dbc872aa2455e58c441b44a9dab00499d196e76"
+      },
+      {
+        "path": "bubba/cognition/memory/db.py",
+        "sha256": "eac6035d62d166ea6af4a71a93ec5125ff5bf3e5a6ebb9494286d7b96133fb29"
+      },
+      {
+        "path": "bubba/cognition/memory/dedupe.py",
+        "sha256": "13a1e89e7fabfb7fea979f9b9aff016f62713573297fa9656c4a1f2f19ccf69e"
+      },
+      {
+        "path": "bubba/cognition/memory/embeddings.py",
+        "sha256": "5e7cba3393fd547450db889812d94114a3dc02102e997905ee466b77be949902"
+      },
+      {
+        "path": "bubba/cognition/memory/graph.py",
+        "sha256": "6de3c6cb6ae775dcccb361a8041e360a7dd30d6e17b36fcd0520d6ffb39a0a2f"
+      },
+      {
+        "path": "bubba/cognition/memory/graphrag.py",
+        "sha256": "e7dac0a2487bb203952b9f5ef4c68607f3b47adf5ab9db8bce6735c810d379d1"
+      },
+      {
+        "path": "bubba/cognition/memory/integrity.py",
+        "sha256": "4651eda7477dbaf215a6ab0883e98846a6df915a8e99fbb6251ef1a8dd9780f9"
+      },
+      {
+        "path": "bubba/cognition/memory/lexical.py",
+        "sha256": "06a4157c23465e5a235d8619e0f30439584ecfef5ea9abd17608e3c84d807c46"
+      },
+      {
+        "path": "bubba/cognition/memory/mcp_server.py",
+        "sha256": "be93a8a1d1e256a0fc212b84e0a75f02e0f019ee3777fb43eaa18c74f627c266"
+      },
+      {
+        "path": "bubba/cognition/memory/raw_store.py",
+        "sha256": "f2d243a6302b6d0a44a059d8bb20c1f0b4fb95c2532e9ca7d1636f03de462c00"
+      },
+      {
+        "path": "bubba/cognition/memory/records.py",
+        "sha256": "43cba3cdd3db4319ad334a5fa946cb4a83efadcc3baa66805f9d03e881b28db1"
+      },
+      {
+        "path": "bubba/cognition/memory/retrieval.py",
+        "sha256": "867303ed5a77549ca5ecc600b3971443931d6bdd183d4698d212eb489d3fb14a"
+      },
+      {
+        "path": "bubba/cognition/memory/vault_mirror.py",
+        "sha256": "a98e68a4e019b712d77fbcfcfa23b3946371395cdbb5e79e724defa3c0b15cec"
+      },
+      {
+        "path": "bubba/cognition/runtime.py",
+        "sha256": "e573100ae3ef0a276e1d94437aed3376d7ea7f61bdc48b3009b8886446469a44"
+      },
+      {
+        "path": "bubba/cognition/workspace.py",
+        "sha256": "cae486d244aaf4c2d1affc177b90a585666a2d02e5e109a1faaee63a3243d996"
+      },
+      {
+        "path": "bubba/config.py",
+        "sha256": "c293bec891d563472b76e1c694bf4f2d139d3dd0bd1499cdaae97f7318bbf607"
+      },
+      {
+        "path": "bubba/data_pipeline/__init__.py",
+        "sha256": "ae5b1662629dd119491ce07db4d4ecdf63861db3796243d00ef9e032c075e8d1"
+      },
+      {
+        "path": "bubba/data_pipeline/__main__.py",
+        "sha256": "7a7beaaa82a6df0b77f113ee66bd9538f96a5a3e21edbe23afc42e43b494cc0c"
+      },
+      {
+        "path": "bubba/data_pipeline/pipeline.py",
+        "sha256": "1b47b9bd3c84f78dc7d944e1807158336e34232f41b9ebac7ac320da49f3b3dc"
+      },
+      {
+        "path": "bubba/evaluation/__init__.py",
+        "sha256": "eb5a213b63a2392ca984acec9fcda15e9a01e087f68890978e3c01b9bdad3524"
+      },
+      {
+        "path": "bubba/evaluation/harness.py",
+        "sha256": "4c2cbb9dda04971a7b9ad2ee958f3bc38df0f05cb4f9325773bd4f6e43a56a6d"
+      },
+      {
+        "path": "bubba/minhash.py",
+        "sha256": "f693ea01f896093c393a662438e7f8fece2f0599d257b14fde8d65ffc548cec1"
+      },
+      {
+        "path": "bubba/modeling/__init__.py",
+        "sha256": "e77a5b9495c8b3fa37ffe1893baa1b136ffeefcc902b8a32e8c02ab8fa8307a8"
+      },
+      {
+        "path": "bubba/modeling/architecture.py",
+        "sha256": "0832fcf6dd2b67622d4b93faff2f3ea06065570980b3638d562c6b9d0f5bc27b"
+      },
+      {
+        "path": "bubba/modeling/attention.py",
+        "sha256": "4cd58a17c618da518ebdd730a6977517b2acac556544b9796abda57e11266d72"
+      },
+      {
+        "path": "bubba/modeling/bus.py",
+        "sha256": "364f22feca5e215fd3d1807bb07ffef73149ed88d46b304b21af64348e13c94c"
+      },
+      {
+        "path": "bubba/modeling/concept.py",
+        "sha256": "a90978d33eb6f3164edeaed800d1f7d58b8dcc31b91589853c8f6c8506ebe5ee"
+      },
+      {
+        "path": "bubba/modeling/core.py",
+        "sha256": "567f7e1391573874e0813d4c4a99acfbecd46efa41fb57d6062cd72e6f16d6d9"
+      },
+      {
+        "path": "bubba/modeling/crossattn.py",
+        "sha256": "710e74c13b00f467ed6de56f38aea5935e8a8aaa1568d4a06fe0c0e715712ebe"
+      },
+      {
+        "path": "bubba/modeling/diffusion_head.py",
+        "sha256": "4927cac224a8a8cb87f526a9ebca208ef02005f3a22e798e2eea3e8de10d9418"
+      },
+      {
+        "path": "bubba/modeling/encoder_decoder.py",
+        "sha256": "6f366d01437f572f6538b22149e9d1ad91e3f917b25991ebeb1982c54da94b76"
+      },
+      {
+        "path": "bubba/modeling/engram.py",
+        "sha256": "b7dc7ac440ff30aee315e7419e1b3a7e0b12d6cc5697e8b2224c45935bd27aa9"
+      },
+      {
+        "path": "bubba/modeling/errors.py",
+        "sha256": "cb999492e774509a0ddb91093ff2cfb4115725ee90baed53a56a681925fe6471"
+      },
+      {
+        "path": "bubba/modeling/families.py",
+        "sha256": "2d1bcd8a2fd81a53ad8bbb3bf305e329dacfb2c8fab7de293af747aa539b30bf"
+      },
+      {
+        "path": "bubba/modeling/hf.py",
+        "sha256": "1f171d6f362454eb90ac34f9c4cf298d34c1e8fe6e8b7b169142d505e6340869"
+      },
+      {
+        "path": "bubba/modeling/hnet.py",
+        "sha256": "8f7a55f1fa5ab60e6f3b3ef3dfe766b345b6ca14732838f35d4d49023323081e"
+      },
+      {
+        "path": "bubba/modeling/jepa.py",
+        "sha256": "4f24def1be7f6af9896be65e67cc0b5a76fad40af971bd7a4f684db7659ba9e4"
+      },
+      {
+        "path": "bubba/modeling/kv.py",
+        "sha256": "a04d5690c3c23dbde3b4b32818cf23328d17d04dd6b6e083ecff42d84c6d919f"
+      },
+      {
+        "path": "bubba/modeling/latentmoe.py",
+        "sha256": "51b7180da3719e3ef0a360e0a937e7aa55e3087934baa735458903b220f3761b"
+      },
+      {
+        "path": "bubba/modeling/layers.py",
+        "sha256": "b27e9487edaaf3ac31e790c70fd7a884ad28af3eab2df766538c4dbaa114f236"
+      },
+      {
+        "path": "bubba/modeling/liquid.py",
+        "sha256": "c4b93292710dd33d9258dc598be0720ea2ff9012c39a41211b70bcef97979809"
+      },
+      {
+        "path": "bubba/modeling/looped.py",
+        "sha256": "b61cf9af1bf6b0b2704dedba3817dac2f844455a6b821d56d76ca774f4dad58a"
+      },
+      {
+        "path": "bubba/modeling/lrc/__init__.py",
+        "sha256": "6fbd1f6157d55d56f1e47f015623cb342cfeb13d4c79a6ccc974015e47a01a79"
+      },
+      {
+        "path": "bubba/modeling/lrc/base.py",
+        "sha256": "17220d0d29f1a09a9c62e70eaf9d9cf2f7058ace9ae926b22aebbc4d33270798"
+      },
+      {
+        "path": "bubba/modeling/lrc/gdn.py",
+        "sha256": "02d0073f010b3dadf23ac1cdf5115de3a555f9a1899a97a00f7d67899a423873"
+      },
+      {
+        "path": "bubba/modeling/lrc/lstm.py",
+        "sha256": "deffd74935db16fa084fb60c4e67f7a135ef9a79aaa45718545f0087754eb70e"
+      },
+      {
+        "path": "bubba/modeling/lrc/mamba3.py",
+        "sha256": "1aa016105c467b1f09aac0f42d2416ccbe9e353991ed57bc52f38a199f3b977b"
+      },
+      {
+        "path": "bubba/modeling/lrc/registry.py",
+        "sha256": "35287b7e66b199f3f8ea6fe83fdcd80e6ba64369162d8d5ed9757fcb4f58f208"
+      },
+      {
+        "path": "bubba/modeling/lrc/retnet.py",
+        "sha256": "54d96a4de42590788e989b94d1f30ecb8b14636cdad8e7ce7030446c34d2c7c4"
+      },
+      {
+        "path": "bubba/modeling/lrc/rwkv7.py",
+        "sha256": "75c5bf603422f623fef8c952d05e76c9fc26ae4617845b3ea7d427b3108ec0b3"
+      },
+      {
+        "path": "bubba/modeling/moe.py",
+        "sha256": "82e1e7fcccdc3eb0a6409c1ac9ad702fb1c0971d02c42df85a49680a1aa2d38e"
+      },
+      {
+        "path": "bubba/modeling/release.py",
+        "sha256": "0792debdfc0d13cbd869958c95231092e5fcf2d5f381ff91ed9a51e132f3e8af"
+      },
+      {
+        "path": "bubba/modeling/ring.py",
+        "sha256": "e1c75d29fb0ead666ab8e4702db73c61e150f1f6b21d1ccf5d8265fa97ec4869"
+      },
+      {
+        "path": "bubba/modeling/router.py",
+        "sha256": "850b2973cbf61afdbc81354a8aa8e2e507097ffe0d94882e658abebbf9da902b"
+      },
+      {
+        "path": "bubba/release_manifest.py",
+        "sha256": "cd9e8179a1dc2d69967ef9d5b95a6f21d2fa8beeef809f76fd6fdb4ef2e39051"
+      },
+      {
+        "path": "bubba/serving/__init__.py",
+        "sha256": "1afa739d70368aa4a2bd12f19e3d819c4d26e2f3e4dc24692fa298beeaa6905d"
+      },
+      {
+        "path": "bubba/serving/__main__.py",
+        "sha256": "60229cc430f3807dbc832837312b708bfa2f9767ee657841a99a4497d479923e"
+      },
+      {
+        "path": "bubba/serving/backend.py",
+        "sha256": "cb2bc89f3f03aeffe84ac79ad51c571f2874f08da2bb9ba00cee87d591ad34be"
+      },
+      {
+        "path": "bubba/serving/server.py",
+        "sha256": "00e557121621fe15b5099663f07c82955494e4072fcfbc721ecada3eb332506f"
+      },
+      {
+        "path": "bubba/serving/smoke.py",
+        "sha256": "a9ecb79010b08476fa962169a1deb322178f58ae25f26627d95d9b3f513e060e"
+      },
+      {
+        "path": "bubba/tokenizer/__init__.py",
+        "sha256": "3242df62f78f1f455d710e8bbf592c44c84a4d9c1a58e218aa0dc600b11121a1"
+      },
+      {
+        "path": "bubba/training/__init__.py",
+        "sha256": "85935cfcc7aa71ff3ccf4abd3307c8323df0050a432531118d60bbac7ac400e8"
+      },
+      {
+        "path": "bubba/training/data.py",
+        "sha256": "74368af570eb393305e7acff9568404a4a03877ac16c6a8c60a801aa0573d5e1"
+      },
+      {
+        "path": "bubba/training/lora.py",
+        "sha256": "77a5638db60857e5dd9a12032457fd40d3e64e1952a5f2ab3d92fc17c2678ab3"
+      },
+      {
+        "path": "bubba/util.py",
+        "sha256": "2be8b0fa5ced7878f5048b952a28662f770845b34a4b297788f3921b138c01b6"
+      },
+      {
+        "path": "configs/architecture-release.json",
+        "sha256": "b0f52f6a8de6c56f7c2b17d40c155adec486b37cd98f73cb2e20154317c88e9a"
+      },
+      {
+        "path": "configs/core-1.785b.json",
+        "sha256": "3e7c88fa60b6fdfcbad20c57310d6a9aafbc3a07155aced8e44f087aa8f9cb9a"
+      },
+      {
+        "path": "configs/core-154m.json",
+        "sha256": "3d33e774e46eb3f04560c9db4435cc10b40e519fa6749500acd52bb101698c99"
+      },
+      {
+        "path": "configs/hf_datasets.json",
+        "sha256": "687ebd2d1cb6ba913fd3bc33fcaf46936c591f0ec22beed8356ebf8fd167574d"
+      },
+      {
+        "path": "configs/long-256k.json",
+        "sha256": "e30df206d343ff73a7a9f71e88ba5dc58162f2b5c8a5dabe4ec5d4c8eea67b66"
+      },
+      {
+        "path": "pyproject.toml",
+        "sha256": "d596edb2a12ea4094286596bcf1176931531faa27af7e077ea3301f058dc3395"
+      },
+      {
+        "path": "scripts/build_tokenizer_65k.py",
+        "sha256": "05f5e94f74f01ec03b817552d418c7f89a4f60b0ee2248f08fa2eaaba876d919"
+      },
+      {
+        "path": "scripts/compare_hf_pair.py",
+        "sha256": "ac3fb1613579464ec6bbc58cf383f293dd6860ffa5975ec3760bdd9f20cf589a"
+      },
+      {
+        "path": "scripts/data_programme.py",
+        "sha256": "2aa84c1ef0207a97133ab2d7c5a525b9acd8ead933b6f5dd6fab921fb3de5dc7"
+      },
+      {
+        "path": "scripts/export_dataset.py",
+        "sha256": "7c60d33790db7f5d1d33c0fe8fd9eb0f26684dad4b3e89deb41deeb6ad01e20b"
+      },
+      {
+        "path": "scripts/export_hf.py",
+        "sha256": "65a4b9fe73b7911786550a8c91eb7f533905d4eae012852ed6f001541c3a4df3"
+      },
+      {
+        "path": "scripts/family_status.py",
+        "sha256": "2ba2710e3134cc52898ab531d030dca1485a1e0dd616d1fd50e596bd8fd05a48"
+      },
+      {
+        "path": "scripts/hf_datasets.py",
+        "sha256": "423258c0538d5088b6a6c3b4aecb1e0cf388127d4b9e33bc54c8a3ca874e90b5"
+      },
+      {
+        "path": "scripts/hf_export_check.py",
+        "sha256": "ef642d8a5e2ecce0391541f2573024933561929088541d69dfa8035328b5c2e9"
+      },
+      {
+        "path": "scripts/kernel_matrix.py",
+        "sha256": "2d81a7a3b15a0fb463667d477013fb7e43bc714a00627ffd15d95e1aeb391957"
+      },
+      {
+        "path": "scripts/prepare_smoke_data.py",
+        "sha256": "83daa352c0261d64fd16b2eb80094961a2f07a8fabe239e4f9bac0eb5d7c7fdb"
+      },
+      {
+        "path": "scripts/run_compression_experiment.py",
+        "sha256": "9a158eb12e9268ba59f559fdc3b0ff63ff337ecb6c3bbb80ce585bc05b7c3b1c"
+      },
+      {
+        "path": "scripts/run_evaluation.py",
+        "sha256": "89c36d26657745107c935f71a3dc155810e3e008a224e109cd565eedc890f6ed"
+      },
+      {
+        "path": "scripts/run_gnn_experiment.py",
+        "sha256": "979b11b1a0f02c44ebcc083e280d4024af9446633c1bb78d44469beaa73bf499"
+      },
+      {
+        "path": "scripts/seed_memory.py",
+        "sha256": "99be464d5cb508075dbc0fbb1ea25f79341af724fd27076a2d071a2244b49a50"
+      },
+      {
+        "path": "scripts/serve_model.py",
+        "sha256": "6842550c94d2083c1b97b5ad2c7e697506030aaa1ccc146bdab0482c55552a65"
+      },
+      {
+        "path": "scripts/unsloth_gradient_check.py",
+        "sha256": "e7c98b5edb6a5783b2eb0f1e029a8b0a2145c7dc1e254b4de796682d6376b96f"
+      },
+      {
+        "path": "scripts/unsloth_inference_check.py",
+        "sha256": "bf990eee2d443a6c3e7df288ad70274240d45da9bc92d9cf700d4254df372714"
+      },
+      {
+        "path": "scripts/write_release_manifests.py",
+        "sha256": "64465d717aa70c5dcf864a2881b0253068b252e6818e30832db470f027a1754e"
+      }
+    ],
+    "files": 109,
+    "kind": "source-tree-sha256",
+    "sha256": "f105f79291dd52290bf9e840f6e2a450d054f4862739edfeca41bdaaceda7cb3"
+  },
+  "context_length": 262144,
+  "converters": {
+    "transformers_version": "5.5.4"
+  },
+  "created_at": "2026-12-07T01:43:45Z",
+  "data_manifest_hash": "3f0f7342e48234ee31451451c457a2b9a1cef93ffdfaa18cb4560e4515941499",
+  "data_manifest_kind": "packed-training-data",
+  "data_manifests": {
+    "packed_training_data": {
+      "kind": "bubba-data-programme-1",
+      "path": "reports/data_pipeline/dry_run.json",
+      "sha256": "3f0f7342e48234ee31451451c457a2b9a1cef93ffdfaa18cb4560e4515941499"
+    },
+    "tokenizer_corpus": {
+      "kind": "tokenizer-training-corpus",
+      "path": "reports/data_manifest.json",
+      "sha256": "1f4ad9314cc8cf369ee511bb749b050795783804cc5f375613112746ccab0c9a"
+    }
+  },
+  "export": "<repo-root>\\exports\\bubba-1_785b-256k-with-moe",
+  "files": {
+    "README.md": "930a32b97e8184a4b1d92256d099d4fc00d68697a4598a4e6c6e1a79ff113f7c",
+    "bubba_export.json": "a3a271366e63c8aa5f443262c47576541a6bf0034cd7f88bdbf0608e6a719d35",
+    "chat_template.jinja": "efc39208872e93667296bbc8d8843ad9b735ab7e4e8f36d3ca9002a3f581994f",
+    "config.json": "ea58dd3d6e24f87007f34b1e798bda79930701a3a2ce160cbb4db1ebb4b4d296",
+    "configs/architecture-release.json": "d0d206c10386cb6ed7ce4d7c8c993dc7db5e60e8df42606388ee4bc50f58bb42",
+    "configuration_bubba.py": "ac0d33cb725d9759ef9eca187584abae0fe4e7253bb556291cfcfa8947787d83",
+    "generation_config.json": "797b1720a5e6d1045e29dc37f552eae9c3b6966e18831a80b786413b038e08cd",
+    "model.safetensors": "d836edf246b3ee6e008cd0f707491f8a8e2aa603717532014e35b1d92dfa7d96",
+    "modeling_bubba.py": "ae04c6f5ff035d15edfe28a4a03a08a6aac98984d3fef2cfb664de1f9b5dfe66",
+    "tokenizer.json": "13161d88754aa796156740f579128a61331bb177f28e1f61c76e274823fdfc33",
+    "tokenizer_config.json": "f9da1038098b9139c792b636ae977c342233fccc3e0d88c14a0058254ef6d6f5"
+  },
+  "model_id": "Bubba-Core-1.785B",
+  "module_alphas": {
+    "concept": [
+      1.0
+    ],
+    "cross_attention": [
+      1.0
+    ],
+    "diffusion": [
+      1.0
+    ],
+    "engram": [
+      1.0,
+      1.0
+    ],
+    "hypernetwork": [
+      1.0,
+      1.0
+    ],
+    "jepa": [
+      1.0
+    ],
+    "latent_moe": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "liquid": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "looped_depth": [
+      1.0,
+      1.0
+    ],
+    "moe": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "recurrent": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "module_gates": {
+    "disabled": [],
+    "enabled": true,
+    "gates": {
+      "concept": [
+        1.0
+      ],
+      "cross_attention": [
+        1.0
+      ],
+      "diffusion": [
+        1.0
+      ],
+      "engram": [
+        1.0,
+        1.0
+      ],
+      "hypernetwork": [
+        1.0,
+        1.0
+      ],
+      "jepa": [
+        1.0
+      ],
+      "latent_moe": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "liquid": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "looped_depth": [
+        1.0,
+        1.0
+      ],
+      "moe": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "recurrent": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "names": [
+      "moe",
+      "latent_moe",
+      "engram",
+      "hypernetwork",
+      "looped_depth",
+      "cross_attention",
+      "concept",
+      "diffusion",
+      "jepa",
+      "liquid",
+      "recurrent"
+    ],
+    "open_count": 11
+  },
+  "notes": [
+    "random-initialization export: not a trained release candidate",
+    "module_alphas come from the exported gate state",
+    "code_revision is a content hash of the project source tree, not a git commit"
+  ],
+  "parameter_count": 1887222817,
+  "random_init": true,
+  "release_candidate": false,
+  "schema": "bubba-release-manifest/1",
+  "tokenizer_corpus_manifest_hash": "1f4ad9314cc8cf369ee511bb749b050795783804cc5f375613112746ccab0c9a",
+  "tokenizer_hash": "13161d88754aa796156740f579128a61331bb177f28e1f61c76e274823fdfc33",
+  "tokenizer_vocab_size": 65536,
+  "training_stage": "untrained_random_init"
+}

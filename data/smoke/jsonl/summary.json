@@ -1,0 +1,42 @@
+{
+  "counts": {
+    "sft_train": 73,
+    "sft_val": 10,
+    "train": 73,
+    "val": 10
+  },
+  "documents": 83,
+  "files": {
+    "sft_train": "data\\smoke\\jsonl\\sft_train.jsonl",
+    "sft_val": "data\\smoke\\jsonl\\sft_val.jsonl",
+    "train": "data\\smoke\\jsonl\\train.jsonl",
+    "val": "data\\smoke\\jsonl\\val.jsonl"
+  },
+  "formats": {
+    "sft": "messages (tokens count content only, before chat-template tokens)",
+    "text": "text"
+  },
+  "out": "data\\smoke\\jsonl",
+  "source": "prepare_smoke_data.gather_documents",
+  "token_totals": {
+    "sft_train": 62498,
+    "sft_val": 5289,
+    "train": 118832,
+    "val": 28447
+  },
+  "tokenizer": "<repo-root>\\checkpoints\\tokenizer-smoke",
+  "tokenizer_error": null,
+  "tokenizer_loaded": true,
+  "tokens_max": {
+    "sft_train": 1864,
+    "sft_val": 1113,
+    "train": 8699,
+    "val": 14639
+  },
+  "tokens_min": {
+    "sft_train": 196,
+    "sft_val": 79,
+    "train": 117,
+    "val": 13
+  }
+}

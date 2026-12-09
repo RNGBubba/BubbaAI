@@ -1,0 +1,3365 @@
+{
+  "claim": "dry corpus ingest, clean, dedup, tokenize and context-length packing produced verifiable shards",
+  "command": "python -m bubba.data_pipeline --input data/open --out .cache/data_pipeline_dry --tokenizer checkpoints/tokenizer-65k --context-length 64 --val-percent 10 --min-chars 32 --max-files 5 --max-chars 1000000 --sequences-per-shard 8 --license public-domain or CC-BY-SA; see data/open/README.md --report reports/data_pipeline/dry_run.json",
+  "control": "no control; mechanical dry run over supplied open text",
+  "counts": {
+    "dropped_tail_tokens": {
+      "train": 63,
+      "val": 0
+    },
+    "empty": 0,
+    "exact_duplicates": 0,
+    "kept": 2,
+    "near_duplicates": 0,
+    "seen": 5,
+    "too_long": 3,
+    "too_short": 0,
+    "total_chars": 825666,
+    "train_documents": 1,
+    "train_tokens": 111487,
+    "val_documents": 1,
+    "val_tokens": 96640
+  },
+  "created_at": "2026-12-07T01:09:57Z",
+  "device": "cpu",
+  "duplicates": [],
+  "input": "data\\open",
+  "license": "public-domain or CC-BY-SA; see data/open/README.md",
+  "limitations": [
+    "This is a dry/mechanical run over the supplied input, not the blueprint's 20-50 GB licensed corpus.",
+    "Near-duplicate detection uses MinHash candidates plus verified signatures; it is not a semantic deduplicator.",
+    "License labels are supplied by the caller; this pipeline does not grant rights.",
+    "No model training, optimizer step or weight update occurs here."
+  ],
+  "output": ".cache\\data_pipeline_dry",
+  "result": "shards_produced",
+  "samples": {
+    "documents_kept": 2,
+    "documents_seen": 5,
+    "train_documents": 1,
+    "val_documents": 1
+  },
+  "schema": "bubba-data-programme-1",
+  "settings": {
+    "context_length": 64,
+    "max_chars": 1000000,
+    "max_files": 5,
+    "min_chars": 32,
+    "near_duplicate_threshold": 0.85,
+    "seed": 0,
+    "sequences_per_shard": 8,
+    "val_percent": 10.0
+  },
+  "shards": {
+    "train": [
+      {
+        "documents": 1,
+        "metadata": "train-00000.json",
+        "path": "train-00000.bin",
+        "sequences": 8,
+        "sha256": "f6840f774338e16ee8c7049e681df49653b407f4e2c9d9cc41f53300be1ec35a",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00001.json",
+        "path": "train-00001.bin",
+        "sequences": 8,
+        "sha256": "b742f520418665eadcaf1a1e6b4f2519d57436b35801cf2da776eba8e652f886",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00002.json",
+        "path": "train-00002.bin",
+        "sequences": 8,
+        "sha256": "835b75bb075052484732b2750cd64c43c04ea3399fb46fe93df25cb6e6b2326a",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00003.json",
+        "path": "train-00003.bin",
+        "sequences": 8,
+        "sha256": "7ab35b31b558ba409a2f81de340d10522ffb3af9f76376b1c616981de1869af6",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00004.json",
+        "path": "train-00004.bin",
+        "sequences": 8,
+        "sha256": "69a8438f0a74e4d0908afbf92c368f2f1c3365e9afae99de474aaafb8278ebd4",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00005.json",
+        "path": "train-00005.bin",
+        "sequences": 8,
+        "sha256": "6098c8ec700cf78b10fed7bee3bdd2750417de7338d4d12971b93e5966ea6aa1",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00006.json",
+        "path": "train-00006.bin",
+        "sequences": 8,
+        "sha256": "943a50a53a6496484d4802e12eb75cb38f1b9f11bdfa4383e1f1b6b4a5b1c2ce",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00007.json",
+        "path": "train-00007.bin",
+        "sequences": 8,
+        "sha256": "0798c1864dbf2b75007c27abfeb802c5ef4aa2d2301b71d2605b94af9c1c9b4d",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00008.json",
+        "path": "train-00008.bin",
+        "sequences": 8,
+        "sha256": "d9fbb0b3edbc79b98e61f3fb86b07f9920baff93649a54029857e819004aae28",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00009.json",
+        "path": "train-00009.bin",
+        "sequences": 8,
+        "sha256": "469c75984757cfc6f0d844087c3504a1229e3ee6d28beb273a70f5ba85beb413",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00010.json",
+        "path": "train-00010.bin",
+        "sequences": 8,
+        "sha256": "d437aa0dd134b827bdc9a4b84f88064c501069e33b658068ee371ed2d3d79ba7",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00011.json",
+        "path": "train-00011.bin",
+        "sequences": 8,
+        "sha256": "ec50b36f2c02401a1fbd8e17d15ad61ca81bdba5e78ee33d1fed41cf2326fe2d",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00012.json",
+        "path": "train-00012.bin",
+        "sequences": 8,
+        "sha256": "443bbdfabb94e61e2c2738f863d43d258292ecc20a28766793df6ba52bcfc62d",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00013.json",
+        "path": "train-00013.bin",
+        "sequences": 8,
+        "sha256": "18a1e538a5782927cd60ad2ec4f31c2eff06bb3c3f0db0ed410e46427c88047a",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00014.json",
+        "path": "train-00014.bin",
+        "sequences": 8,
+        "sha256": "0e053ad9846d5131d7cbd978d010b642b3eb818c571ab97676b8726103a8f6fd",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00015.json",
+        "path": "train-00015.bin",
+        "sequences": 8,
+        "sha256": "398b14abe6fb4f11f3cf6cdb99c432596087732cec91ff03075ff029a047fb1c",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00016.json",
+        "path": "train-00016.bin",
+        "sequences": 8,
+        "sha256": "ef5a2902f311d7cc0d0f25996643e2b2b882726dbf2fa8e91a5cf425e133111e",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00017.json",
+        "path": "train-00017.bin",
+        "sequences": 8,
+        "sha256": "2a1aab4f57ca7b96959e65e7acac20aa4fd035e79910ddd5cdcbeda54b5cc4ac",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00018.json",
+        "path": "train-00018.bin",
+        "sequences": 8,
+        "sha256": "4e6c505b7f1544633566aa410f7ce172bfeed261529e883f69877a33d7007bb3",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00019.json",
+        "path": "train-00019.bin",
+        "sequences": 8,
+        "sha256": "719081bc103da0208e2dbfd7163c9e26c5381217dd7bf4f5744a55d17398ba4d",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00020.json",
+        "path": "train-00020.bin",
+        "sequences": 8,
+        "sha256": "7f8e699e334038b7c245a7b92b658f9d1f03c5b2c21825640223a93f1e8aeb90",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00021.json",
+        "path": "train-00021.bin",
+        "sequences": 8,
+        "sha256": "9e56b1c690e9d6460deae85266f34d1f4b94c09304019248459054d0578ed915",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00022.json",
+        "path": "train-00022.bin",
+        "sequences": 8,
+        "sha256": "32babcb73ae4fbe1ebd348ca57dd44b79f7369cf089a39ce03c3017f54ae9605",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00023.json",
+        "path": "train-00023.bin",
+        "sequences": 8,
+        "sha256": "b652e278bd380ddbf57630d637c58be0e5d288d6ad3ab90fdd25c05c7e4bc0a6",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00024.json",
+        "path": "train-00024.bin",
+        "sequences": 8,
+        "sha256": "90ac1ec00d3400bab5e81dbc984d001c19cb0d231939faa23b7ba316e09e36cf",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00025.json",
+        "path": "train-00025.bin",
+        "sequences": 8,
+        "sha256": "00b6eddd26665d1143615be4e1270b24d37b8a7cea050d00736e3c9b5b899ca4",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00026.json",
+        "path": "train-00026.bin",
+        "sequences": 8,
+        "sha256": "723f4671e52474a21eecd74f2fa050b910dd6ab58150a5520b67316ac8899773",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00027.json",
+        "path": "train-00027.bin",
+        "sequences": 8,
+        "sha256": "8edf1b853290ad336fdf3593a8630ebc2404f84d3b25ae9da63969a76d208562",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00028.json",
+        "path": "train-00028.bin",
+        "sequences": 8,
+        "sha256": "40f1251e1c3b201bf6f3875f7df50671e1be63eca91386fc284e561ce7a0c015",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00029.json",
+        "path": "train-00029.bin",
+        "sequences": 8,
+        "sha256": "80fe07e0fb3ef15b853fc2de51292b0ae1c52f45be2022479e08e2eb8be76b0a",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00030.json",
+        "path": "train-00030.bin",
+        "sequences": 8,
+        "sha256": "bd0ce75e017860ee9722a63eeda7dc0a058a00ac3534bb90ba9038ec35a34479",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00031.json",
+        "path": "train-00031.bin",
+        "sequences": 8,
+        "sha256": "50b19f9b7ecf9768bbae0721d7535969565b7d9cbb0cc211957d539486f9b914",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00032.json",
+        "path": "train-00032.bin",
+        "sequences": 8,
+        "sha256": "c04631fd947f3c59d0987efebeb8175d761fa350ad9f2d78b8d01986d1aaccf7",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00033.json",
+        "path": "train-00033.bin",
+        "sequences": 8,
+        "sha256": "a78829fc66701fda7c9710a29926e48ab6f70646d5ac14e2f06dd292d5927c35",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00034.json",
+        "path": "train-00034.bin",
+        "sequences": 8,
+        "sha256": "564441d52325879148f20c8ff3b34f9641a70f02a035cf2c360080bd67bbea92",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00035.json",
+        "path": "train-00035.bin",
+        "sequences": 8,
+        "sha256": "ad43543b34e9c2b503903bfbaa5a9105fcd3fe11713ea602a359604e6db84f63",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00036.json",
+        "path": "train-00036.bin",
+        "sequences": 8,
+        "sha256": "a3b4ffd842c7b8b9d53936397a207f62913e6a90f0f7b059a7f243b2d93e0447",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00037.json",
+        "path": "train-00037.bin",
+        "sequences": 8,
+        "sha256": "075a35ec93d57ce26af93dbd79c0ac34660dbdefc6b3f4214e95929a5ee7df02",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00038.json",
+        "path": "train-00038.bin",
+        "sequences": 8,
+        "sha256": "166618d7ff7c84b3019980d12baa5902daf0d5a37602655673a3d2b8695d1a52",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00039.json",
+        "path": "train-00039.bin",
+        "sequences": 8,
+        "sha256": "edbd7702c60bfa88576d3f0f4df8c198a3a06c4078ed9fcc238d6b7e5b87fc0b",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00040.json",
+        "path": "train-00040.bin",
+        "sequences": 8,
+        "sha256": "3ae2c6b00b8cda5c9db11963757c0ca2f374139d671f8eab50685802060ddf87",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00041.json",
+        "path": "train-00041.bin",
+        "sequences": 8,
+        "sha256": "f62f1349c2a9ba62f485a0700774caacbdc80ecd3f2969270d35f44b4ae9d9e4",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00042.json",
+        "path": "train-00042.bin",
+        "sequences": 8,
+        "sha256": "632a4a55caac7c8151ffaa7669cd218d664c137a82404594af2a40ce2c783df1",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00043.json",
+        "path": "train-00043.bin",
+        "sequences": 8,
+        "sha256": "a179fea3acfef7f26e56d444835d67fd9c8b7b9ebfd2cf6cc17594432aaa6deb",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00044.json",
+        "path": "train-00044.bin",
+        "sequences": 8,
+        "sha256": "eebbef216f261ecc1b9dee7aca72fcd105ac4bd4986b199a878ae453b7597d93",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00045.json",
+        "path": "train-00045.bin",
+        "sequences": 8,
+        "sha256": "71048c4a25b90f6e99c18713fcda2c08dbc2e31e5da75e0666b2323672feefe3",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00046.json",
+        "path": "train-00046.bin",
+        "sequences": 8,
+        "sha256": "2988a5797e48a6870a77dbac4630121c6b6b7ab164391dffba0e38e23aea2f1f",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00047.json",
+        "path": "train-00047.bin",
+        "sequences": 8,
+        "sha256": "3361501cdd6f03dc22c96375c4876c9cc88964e94629bba6a8748d5de5d378f2",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00048.json",
+        "path": "train-00048.bin",
+        "sequences": 8,
+        "sha256": "8dca52e800e5f26c57371a01796b5a6f66fc60f8a6da97cd795898bb9a1a98ee",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00049.json",
+        "path": "train-00049.bin",
+        "sequences": 8,
+        "sha256": "acf2f9c7bda89e5dc214176b5079430daf1cf6804102acbb4866443f1b35401a",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00050.json",
+        "path": "train-00050.bin",
+        "sequences": 8,
+        "sha256": "70e5523e95e7935d31c962c71b3d4bf3b774759939681b1e94915e48fddb0e7f",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00051.json",
+        "path": "train-00051.bin",
+        "sequences": 8,
+        "sha256": "5a3f1caf7b9e7bf6452eb2bb5fe3cfa5946f5482d11ea2ace4b40278f9ee2632",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00052.json",
+        "path": "train-00052.bin",
+        "sequences": 8,
+        "sha256": "cf77a81b883036e6756efc30cfd7a57e7a8824d490ab6ebfe6eea2b983d95eb7",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00053.json",
+        "path": "train-00053.bin",
+        "sequences": 8,
+        "sha256": "1d5eed5b36e9b7bfc90d05a2e0ca631a617d152055befcad51c5141d4e142012",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00054.json",
+        "path": "train-00054.bin",
+        "sequences": 8,
+        "sha256": "c6e8f3b2c529a26b1c6d7dfc26fb03cc7f6be3f42df2f0dd62db65e36cde8f69",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00055.json",
+        "path": "train-00055.bin",
+        "sequences": 8,
+        "sha256": "d4a35de3dfee4a31993fa06a2dbce1eae960bcd791b3a4899fede655dba87b0b",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00056.json",
+        "path": "train-00056.bin",
+        "sequences": 8,
+        "sha256": "d382ccfa83093fb9adaa4e2f412a32364934619cb8bc542f08a1638023770287",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00057.json",
+        "path": "train-00057.bin",
+        "sequences": 8,
+        "sha256": "a4fc7e02cac972970f67bb4d5adeee03275491b8f01a033c660d033b37f7f014",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00058.json",
+        "path": "train-00058.bin",
+        "sequences": 8,
+        "sha256": "5434a5a791a981ecc34f35166ec4d2d4f9eee70a9cb72d5abae021f067bf6242",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00059.json",
+        "path": "train-00059.bin",
+        "sequences": 8,
+        "sha256": "e9c7698fe303bdebc72af87e5dc09176a4c0ea95949418601be12a9ad072a1c9",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00060.json",
+        "path": "train-00060.bin",
+        "sequences": 8,
+        "sha256": "c86e2e41aba9d10dabbbeff302cae12ba6b4565697a6a87750a469c63d65c8cd",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00061.json",
+        "path": "train-00061.bin",
+        "sequences": 8,
+        "sha256": "3af3dec2325f3208b5a303657f57c83a35919005aac61a8856aa1b7cf78f2eef",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00062.json",
+        "path": "train-00062.bin",
+        "sequences": 8,
+        "sha256": "ca3a3be0aad6bed8e0e4f3f8b2b28a6828af4c18e7286640d8490b660dfc3a83",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00063.json",
+        "path": "train-00063.bin",
+        "sequences": 8,
+        "sha256": "c759d679cebef0b69c7cb88f5f9117a25c42dc13ae97959f6b07a65a08af5e5e",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00064.json",
+        "path": "train-00064.bin",
+        "sequences": 8,
+        "sha256": "860b4674a563e71a97d13761f1fd81d04311ef2ad6eca3b4b2167c0768d854d9",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00065.json",
+        "path": "train-00065.bin",
+        "sequences": 8,
+        "sha256": "9235493e30644894eba6dc85853ea69adaf0021282e61094d0adb87b2f1da941",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00066.json",
+        "path": "train-00066.bin",
+        "sequences": 8,
+        "sha256": "bae85ef4c34b0ca9001b89634697c6c80a8c9261103d26513fd8678406599264",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00067.json",
+        "path": "train-00067.bin",
+        "sequences": 8,
+        "sha256": "f77c47862e9a93869a73276bf8aaf598e9d4510bd88e133a6bba418d11151357",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00068.json",
+        "path": "train-00068.bin",
+        "sequences": 8,
+        "sha256": "3acca54d1c4d0d5bf8bf0039f09e7c051e78cec35d503cad52fdbe4d8ae6882d",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00069.json",
+        "path": "train-00069.bin",
+        "sequences": 8,
+        "sha256": "78a461c7ea6a09a21803e47f989593c8f83d265d07e8b9d5e3820d2b5c0dd366",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00070.json",
+        "path": "train-00070.bin",
+        "sequences": 8,
+        "sha256": "e7888e9188bad28447ea9a4281d6ee04552e3a707e9780438f9cb0e7d2f34c64",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00071.json",
+        "path": "train-00071.bin",
+        "sequences": 8,
+        "sha256": "bd32043ac1d4dca2a1bf896215e312765b980f010d94c2990d9c223e78f0a5d6",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00072.json",
+        "path": "train-00072.bin",
+        "sequences": 8,
+        "sha256": "ee95d6347d086c6ec2558a00b0102626f650c80679634043c5a0824c92222a3f",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00073.json",
+        "path": "train-00073.bin",
+        "sequences": 8,
+        "sha256": "fa64fd8db3dcbb015d37a08d3f1c20d1a6503a389da663af1482e82375e4f018",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00074.json",
+        "path": "train-00074.bin",
+        "sequences": 8,
+        "sha256": "65caadb7ac5b5b6db300a1125c73e109093e06553111e1a74d068f849d0bfc72",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00075.json",
+        "path": "train-00075.bin",
+        "sequences": 8,
+        "sha256": "f7082b38593bf985d8bbb8dbca5d0a913705f3d2b6c15b21894cf8bafb5c7f9b",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00076.json",
+        "path": "train-00076.bin",
+        "sequences": 8,
+        "sha256": "0896f9b2ff41db9c8abe4c82ba072b52efc685816b4816e5f2fecd033ba6df66",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00077.json",
+        "path": "train-00077.bin",
+        "sequences": 8,
+        "sha256": "479c09f139abc2b0533c6d978d9897f0c2237fe4dcf9db2595e7b6c7ce307a3f",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00078.json",
+        "path": "train-00078.bin",
+        "sequences": 8,
+        "sha256": "19a9a39c02b04248ae6f33edeee3fdf7aa2f48d473684778c0fb29131e09a49b",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00079.json",
+        "path": "train-00079.bin",
+        "sequences": 8,
+        "sha256": "8d78530108e105664f5ec474a336ddef374b056f6591db1afd4028ee49f1357d",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00080.json",
+        "path": "train-00080.bin",
+        "sequences": 8,
+        "sha256": "a5867f3c54da4597e829cc668a4c28e41195f751c42a34a65bef6366ed21ff0a",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00081.json",
+        "path": "train-00081.bin",
+        "sequences": 8,
+        "sha256": "ca3152abfd4c8a345238b3f3f7cf54385f602cc42e57ade0b3905711054e5707",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00082.json",
+        "path": "train-00082.bin",
+        "sequences": 8,
+        "sha256": "78bd9a59bae3744600151f3dc0042d496b54cde7892b3f43164726499874b258",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00083.json",
+        "path": "train-00083.bin",
+        "sequences": 8,
+        "sha256": "5579e66caaa828d74cf0fcd11d1c86d8ded6d3e988d04e6a4bd3549836b5a3d7",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00084.json",
+        "path": "train-00084.bin",
+        "sequences": 8,
+        "sha256": "b6404bf928748ce60a5a38cec6d01c6fd5ef9beae509ddae689e4730162e2f0e",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00085.json",
+        "path": "train-00085.bin",
+        "sequences": 8,
+        "sha256": "0533b07c49fa680a7d102713d6a70d6556e3d862d37aa208dbf9e0d0158ce32c",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00086.json",
+        "path": "train-00086.bin",
+        "sequences": 8,
+        "sha256": "cff7be8beb6884bd5ed519bcd73ed055551be4f9ecdd08c3d6470a638bb6cb8c",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00087.json",
+        "path": "train-00087.bin",
+        "sequences": 8,
+        "sha256": "a214cdcc471307b09fc8c4b37635e8d4af19dfe41c91c10cb9224bbc7b102564",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00088.json",
+        "path": "train-00088.bin",
+        "sequences": 8,
+        "sha256": "c3de7fe59ebf832be008af316610285a2b753a74fec3dc872c186fa197d05f59",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00089.json",
+        "path": "train-00089.bin",
+        "sequences": 8,
+        "sha256": "842aeac4c25766328702cef30280c78384314d7748c2bcd852bbd7b17876f078",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00090.json",
+        "path": "train-00090.bin",
+        "sequences": 8,
+        "sha256": "0b235d8914a90d05a8faf79725fd854a3129d11080cb971e219d049f217c98f6",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00091.json",
+        "path": "train-00091.bin",
+        "sequences": 8,
+        "sha256": "c594a49d256d4b8f3dd89949d4cf952070d02fdd1a6a32c2c7b497bbb8e1f950",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00092.json",
+        "path": "train-00092.bin",
+        "sequences": 8,
+        "sha256": "c6dd47160e0c5873107ec217f2d58a65725bae515ad50b3541112a8f06c9496a",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00093.json",
+        "path": "train-00093.bin",
+        "sequences": 8,
+        "sha256": "9404d344f154b7c240aab3e9ad6457ee3845a08257b69a2f5b87e7d184ba4036",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00094.json",
+        "path": "train-00094.bin",
+        "sequences": 8,
+        "sha256": "0ee24904cef5f33ee232fc738e71f42b07181253d63e7e7ddbc4cb4927809367",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00095.json",
+        "path": "train-00095.bin",
+        "sequences": 8,
+        "sha256": "abcbe2c95300ee1ac6c0c9dc5fc15d1763e5e9a5a450ce4b5dd25ca4409da6c3",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00096.json",
+        "path": "train-00096.bin",
+        "sequences": 8,
+        "sha256": "c2838bb270fd35d86a65dfacdb82291ddfcb9ea0f68ac97e2c2ab82575292a46",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00097.json",
+        "path": "train-00097.bin",
+        "sequences": 8,
+        "sha256": "9e5b75be6b9d5cf2bcd17e5641bed85c058c9c65d33c2326eb45849b18ab87d4",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00098.json",
+        "path": "train-00098.bin",
+        "sequences": 8,
+        "sha256": "05776ac6699f0954224ffac29ee01574945ae68d68e7aa7bc47d6dc955f112b6",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00099.json",
+        "path": "train-00099.bin",
+        "sequences": 8,
+        "sha256": "d8650cc63999c109b6c09cde0e139e5639ddcf47bf6e0cc3eea8e8cc8d9e8f5d",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00100.json",
+        "path": "train-00100.bin",
+        "sequences": 8,
+        "sha256": "8ed9456e533e077a88925cee4a474dc0d33dac6b4fcf03b496152ef37292b53e",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00101.json",
+        "path": "train-00101.bin",
+        "sequences": 8,
+        "sha256": "83f6babea487db925b8c3f4eb7eae133744ef80bbc84c2ca5f79236ace9bb2af",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00102.json",
+        "path": "train-00102.bin",
+        "sequences": 8,
+        "sha256": "453afa462c4b691b7ffa1027ca6ab8466329759d138d71d53e5789040fbe57f6",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00103.json",
+        "path": "train-00103.bin",
+        "sequences": 8,
+        "sha256": "0ddb3100beb66bdd47b7e8e1742f7119b642a781411050986fe6b519ba60c57b",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00104.json",
+        "path": "train-00104.bin",
+        "sequences": 8,
+        "sha256": "7805e59b09a42ef6c08b491831e5e95d5ed54571162e9341bc7609348392bbdd",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00105.json",
+        "path": "train-00105.bin",
+        "sequences": 8,
+        "sha256": "712daf9c9c06d7f470faa80be7f5ee9fc0cd6b7005e13f5bd1af5a6f56affec2",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00106.json",
+        "path": "train-00106.bin",
+        "sequences": 8,
+        "sha256": "6aaad4348b1e4c56eca5142802a0fd5ab24091dea1f93d89cb06ea984ba8b396",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00107.json",
+        "path": "train-00107.bin",
+        "sequences": 8,
+        "sha256": "ded55c6a24dd1d8c6e134ab719c71ab41f2a1fd9cccfb64f8194c18098c03c2a",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00108.json",
+        "path": "train-00108.bin",
+        "sequences": 8,
+        "sha256": "d8e855cac0975c48a7ecf0b4f864132ba60d7e5c129668c0eb47c29943954549",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00109.json",
+        "path": "train-00109.bin",
+        "sequences": 8,
+        "sha256": "e15817a1bfa7a4581b07a31e346146e9a7aeecb85cbacb23ef85928b104fa4f4",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00110.json",
+        "path": "train-00110.bin",
+        "sequences": 8,
+        "sha256": "fcfe38f4652029216421811d12d4d77cab65f646b38e9db3af9c82e138985c4a",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00111.json",
+        "path": "train-00111.bin",
+        "sequences": 8,
+        "sha256": "2809041c40abf3f421ee45c7cd97b095439b9b5b1f468845e7ab37ba52e5aacd",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00112.json",
+        "path": "train-00112.bin",
+        "sequences": 8,
+        "sha256": "3f8b8565c04c787036b8f706343fe17d20e326f3961ccfcf4c6a5a40fcd4eb45",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00113.json",
+        "path": "train-00113.bin",
+        "sequences": 8,
+        "sha256": "c9ef27cca958906b750fa8f9a71c4e3a5f2784fa92f54a6b733037ab29c105e6",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00114.json",
+        "path": "train-00114.bin",
+        "sequences": 8,
+        "sha256": "d7e6bdc2f72ebb4ce4b9a6f0b43633ea7104c803f7fa9a39c8e5c89b1156242e",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00115.json",
+        "path": "train-00115.bin",
+        "sequences": 8,
+        "sha256": "9c9ff938dbaf75c3baf27172e0816095bcbfcc03b2a1a1eb7379b314ff02fcdc",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00116.json",
+        "path": "train-00116.bin",
+        "sequences": 8,
+        "sha256": "21057c9d06095eefd03dc9bde8b1878ab21212ed578052c45259157d1ab3742b",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00117.json",
+        "path": "train-00117.bin",
+        "sequences": 8,
+        "sha256": "ecf9145c6b117090c436468abd8d1414388fc16394929d65ce01aca0f779e7b4",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00118.json",
+        "path": "train-00118.bin",
+        "sequences": 8,
+        "sha256": "915c44ded72fcfeaf497423235dea87b6c228945d847e08930ea30f4b34302f9",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00119.json",
+        "path": "train-00119.bin",
+        "sequences": 8,
+        "sha256": "9d334b6955a2437e2fe307e3140a4f14f56358742e7c33dafb8ced8ae2bc33ba",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00120.json",
+        "path": "train-00120.bin",
+        "sequences": 8,
+        "sha256": "dbb432dd2d6ef198f6653a0f13dfc988c81c6ebc6291d602de82a56af9b04da4",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00121.json",
+        "path": "train-00121.bin",
+        "sequences": 8,
+        "sha256": "93682edaf8129f9288c44729a93f837afb527341bf912ea64f16cecc2935cdc2",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00122.json",
+        "path": "train-00122.bin",
+        "sequences": 8,
+        "sha256": "2dcc6d1254ceeb62a2b6743a63f027dfa49a535343702dbfcdceaf6826243418",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00123.json",
+        "path": "train-00123.bin",
+        "sequences": 8,
+        "sha256": "beb48cc3ed01fffb1002ff1445b6b8e57dc0e186179516cba9bbdeb36ce9a5a4",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00124.json",
+        "path": "train-00124.bin",
+        "sequences": 8,
+        "sha256": "7a54c3f0466ac6bbc149d744dfd97ec6d70ab8b98b6113ff4f4b5847445110d9",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00125.json",
+        "path": "train-00125.bin",
+        "sequences": 8,
+        "sha256": "b153d8c74f1dbc1ace457d3eb7351026ce772a8bcd5be9d42cf913bf486b432e",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00126.json",
+        "path": "train-00126.bin",
+        "sequences": 8,
+        "sha256": "8dfd229be9b21983c9d74fa9e0c50f9e2e2729b83ef20f70eb4ffdcd1df80008",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00127.json",
+        "path": "train-00127.bin",
+        "sequences": 8,
+        "sha256": "5925bdfa61cb95aabd9ef9003df97ea9743ae67aadf9b79b8bb618a836f4ac07",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00128.json",
+        "path": "train-00128.bin",
+        "sequences": 8,
+        "sha256": "7b6a4216a226a33e9f3d6245e64c3be8791589f2f968c7bc1b3af9ea48e371f8",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00129.json",
+        "path": "train-00129.bin",
+        "sequences": 8,
+        "sha256": "c340cca2f069707e85ba01cb1692a3049cafd715b1abb4d3b9f5d29a1973c4ae",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00130.json",
+        "path": "train-00130.bin",
+        "sequences": 8,
+        "sha256": "cd12371168fd67f64cb8e3a6bc5335dcf00bf8dd8124e925f42085821e164171",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00131.json",
+        "path": "train-00131.bin",
+        "sequences": 8,
+        "sha256": "26aef2fed3a2224ce2fc3d71958a3d7dea60762be31b4dbc442d6f24ade364fe",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00132.json",
+        "path": "train-00132.bin",
+        "sequences": 8,
+        "sha256": "ba7df897aa2d1eae5299eae5086ca877bf0ccc6ae30515daea92059340745714",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00133.json",
+        "path": "train-00133.bin",
+        "sequences": 8,
+        "sha256": "474c283dde4b147e0ca9804bf2fbcd16bb6aae5e9180953ad77401dd2e0e64b1",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00134.json",
+        "path": "train-00134.bin",
+        "sequences": 8,
+        "sha256": "1d011e789cae18d1650b126330fa2fe2e6e02e7214513174bdc4911d21c1166c",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00135.json",
+        "path": "train-00135.bin",
+        "sequences": 8,
+        "sha256": "26f1e7ed8bf244820cd94e6d47b9135c0766cbb97cbe7c101aaed4c1d586d656",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00136.json",
+        "path": "train-00136.bin",
+        "sequences": 8,
+        "sha256": "7d920c70a8c56f5fecbe339c0458d17ce271f8cdb9183d252be47337606134a4",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00137.json",
+        "path": "train-00137.bin",
+        "sequences": 8,
+        "sha256": "9e6f30e8d709e9e78397eafd482f67c295e1922d3216bd54312ee1211db5151a",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00138.json",
+        "path": "train-00138.bin",
+        "sequences": 8,
+        "sha256": "824ccb28d33dc9ff50e0d41ab8c13ee5439bc5de34db4ddc254e9d1836b4b6a9",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00139.json",
+        "path": "train-00139.bin",
+        "sequences": 8,
+        "sha256": "2afaecb2178b6a817d844b18aaa58e9df54ac006100a80749cc91ab549d6b6eb",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00140.json",
+        "path": "train-00140.bin",
+        "sequences": 8,
+        "sha256": "86d22c5c9b7e5356a9dfa2f07c3366c723aa07573b17c7990ce67e24b90b780a",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00141.json",
+        "path": "train-00141.bin",
+        "sequences": 8,
+        "sha256": "b0ce4ac0117a2245f8b3fbca65cb5a35716d8a6d822bcfbc8b9be1e432f36960",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00142.json",
+        "path": "train-00142.bin",
+        "sequences": 8,
+        "sha256": "7e41c2dedad6fad6b924c5d48c1a429b969cd5a2be938b8b89f51866e08c7380",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00143.json",
+        "path": "train-00143.bin",
+        "sequences": 8,
+        "sha256": "fd7e558a110b962766ba05efdcdbe0de6016f24aa00250aaf2a0fd54566fd3d1",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00144.json",
+        "path": "train-00144.bin",
+        "sequences": 8,
+        "sha256": "447041cb0c35b01aae43fd393b821d1dbdb4073382e54d1d5c79cb59ced9ffe4",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00145.json",
+        "path": "train-00145.bin",
+        "sequences": 8,
+        "sha256": "3df6670a5c32a2b423cc2f2cffd3a0bcfbf91dafe94b8158d6423c4a55a90e1c",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00146.json",
+        "path": "train-00146.bin",
+        "sequences": 8,
+        "sha256": "745440da4e53a13729de60b5953a6ee68370a48769d299babaf7ea2d52f7d55f",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00147.json",
+        "path": "train-00147.bin",
+        "sequences": 8,
+        "sha256": "0be29559632565a190c58d14a78e35f66a3246d2f3dca31d9f4977dd0d854c57",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00148.json",
+        "path": "train-00148.bin",
+        "sequences": 8,
+        "sha256": "dd4b917c0a012357a1041a5b20fa2f40b452c77c0f02df9657b9927a74fd63bb",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00149.json",
+        "path": "train-00149.bin",
+        "sequences": 8,
+        "sha256": "992887b4b61ee36f928b53001c72b56a51e7a503dcd47186056015a21aed6bfb",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00150.json",
+        "path": "train-00150.bin",
+        "sequences": 8,
+        "sha256": "ea66f2bc5b96512545b2f682d2bd7eeb65e5b164cd2ead80195d0099da64223b",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00151.json",
+        "path": "train-00151.bin",
+        "sequences": 8,
+        "sha256": "fcec0350cc0a87b752fd189b2aed722ede9395236902a877e0c5345b63d0016b",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00152.json",
+        "path": "train-00152.bin",
+        "sequences": 8,
+        "sha256": "dd2abbd6ee8c1cf270c0f62df2524f4f63c38df15238ec3d8a96bc5755714dc5",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00153.json",
+        "path": "train-00153.bin",
+        "sequences": 8,
+        "sha256": "26336ffb48d4215a3ded6ba920fb34b4411f22adb6e1e21954d9e185192f073e",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00154.json",
+        "path": "train-00154.bin",
+        "sequences": 8,
+        "sha256": "865c0816ce4f3cc61f7cbda84d630c56386f2c5c00c90d0a011bf077e16746d9",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00155.json",
+        "path": "train-00155.bin",
+        "sequences": 8,
+        "sha256": "877a95a34e11336b566107ddf9050426324a7f1794086d9b0b1ae36611b63abe",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00156.json",
+        "path": "train-00156.bin",
+        "sequences": 8,
+        "sha256": "ba1677cece88c06642704b2fc5cc3e9d2beca00eb2fac6c2af2a7b6982434a9f",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00157.json",
+        "path": "train-00157.bin",
+        "sequences": 8,
+        "sha256": "b1f696ded336a973292e7eebb2986eba40acd7760a6887a03017e20d26ee12a2",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00158.json",
+        "path": "train-00158.bin",
+        "sequences": 8,
+        "sha256": "c02259025a154e55b8989280e14b6793cfe7edb1108feb5413add35b9d1c9978",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00159.json",
+        "path": "train-00159.bin",
+        "sequences": 8,
+        "sha256": "4d3360e927239c2ba07f5210ca49491e4176a3f93f9988943e35edc5963c73c2",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00160.json",
+        "path": "train-00160.bin",
+        "sequences": 8,
+        "sha256": "266c6dcc39bf5c2bdb86fb86d7b6faf6f0a18a38546ee3e318ec60d7899641b0",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00161.json",
+        "path": "train-00161.bin",
+        "sequences": 8,
+        "sha256": "096cf77feeffe4314e73bb2d9452f4e59b13e45934bd3ecc376781586ddb69f3",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00162.json",
+        "path": "train-00162.bin",
+        "sequences": 8,
+        "sha256": "83cf8d3bda119427944c2af94d6b3313e5c423e41307dd5531d600debeb3ad9f",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00163.json",
+        "path": "train-00163.bin",
+        "sequences": 8,
+        "sha256": "a485cae7614ddd56ae1dd5835339cc6469cfd90ed5a8fcfca373b5fbba64dbc9",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00164.json",
+        "path": "train-00164.bin",
+        "sequences": 8,
+        "sha256": "f29c17fad5aa027ee4242b60c18ab5c0dafe1e8e607f89c2e3b5ac462fa04e62",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00165.json",
+        "path": "train-00165.bin",
+        "sequences": 8,
+        "sha256": "d27dc6612c978d3208dac841e2ec6077c07c5b794d0c6b204a4c8b914abadee3",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00166.json",
+        "path": "train-00166.bin",
+        "sequences": 8,
+        "sha256": "5b617113d424fcf035e514f46f80c7c709d1c8644ca922d62fcd7cd28848aa7f",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00167.json",
+        "path": "train-00167.bin",
+        "sequences": 8,
+        "sha256": "8cb374f6339bed17bf5a874c7839868925b9e40a13841f310487956262dc5554",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00168.json",
+        "path": "train-00168.bin",
+        "sequences": 8,
+        "sha256": "d1da52e37d2f669e6ea33287dd502b9a5921ace0f3b8e471b43031d40270179e",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00169.json",
+        "path": "train-00169.bin",
+        "sequences": 8,
+        "sha256": "92572ad4dd8b800ff6966d88f66e2f39e40b4021321c14024ab2b405e9d8e80b",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00170.json",
+        "path": "train-00170.bin",
+        "sequences": 8,
+        "sha256": "727e76c13b98c788c1b438334d58c0df97c260c5312c9f017710a0373141fc55",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00171.json",
+        "path": "train-00171.bin",
+        "sequences": 8,
+        "sha256": "86671bbc4129c430e418515d7479a2eaa40043fc7329014dd4c397f3a6c6a42d",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00172.json",
+        "path": "train-00172.bin",
+        "sequences": 8,
+        "sha256": "171b497e2a61f12bc106f4e17be165a12312a43599f4ec87893351ec7dc5236b",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00173.json",
+        "path": "train-00173.bin",
+        "sequences": 8,
+        "sha256": "f0b70f7b908b3d2c85abd5d9a5cffc8828723b29b1a1498c83d330444d757a7f",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00174.json",
+        "path": "train-00174.bin",
+        "sequences": 8,
+        "sha256": "d1967e6dd0fb61623916bf1eb51c3f8e494274caf5b6dfb85eb07bf097225ffa",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00175.json",
+        "path": "train-00175.bin",
+        "sequences": 8,
+        "sha256": "cce03a1ee230f137bdbbea92096a068355fb2c35f826fd61638c241fd7b4dcde",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00176.json",
+        "path": "train-00176.bin",
+        "sequences": 8,
+        "sha256": "380d05b69db88a2263965bfc7dbf61fd5d7f18c3c5919d63021b5002fa77814f",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00177.json",
+        "path": "train-00177.bin",
+        "sequences": 8,
+        "sha256": "ced15f81b8accf741a2717a3f5d0da693caa744706022ffed46943263c7e7b9b",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00178.json",
+        "path": "train-00178.bin",
+        "sequences": 8,
+        "sha256": "79880e5d9e77d690acb3af059ecde3fab0b5564de65b5e858501704392f2ac5e",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00179.json",
+        "path": "train-00179.bin",
+        "sequences": 8,
+        "sha256": "59d79b4e3c2d0ad19dff133a7eda6ee86fcfd07464381ecf6db26977802d598c",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00180.json",
+        "path": "train-00180.bin",
+        "sequences": 8,
+        "sha256": "83db04d6581e318eaff98597c6f030e92bd86e9874e07dcba4a6f0a286a55757",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00181.json",
+        "path": "train-00181.bin",
+        "sequences": 8,
+        "sha256": "233488b2bcc9328300ea6f67f5c69faff66bfe80583da83dac3eabf2e297fcb3",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00182.json",
+        "path": "train-00182.bin",
+        "sequences": 8,
+        "sha256": "fae15c12f2ee8670bd00286522050823c59bcddcb3ed0ebb4bbca02ad028f8d5",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00183.json",
+        "path": "train-00183.bin",
+        "sequences": 8,
+        "sha256": "042d6a7d5193dbd6f4dce3fbcc290cf531f9bf6a67dbef17f3de2efafc29e618",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00184.json",
+        "path": "train-00184.bin",
+        "sequences": 8,
+        "sha256": "751e3cd36b5acb8b5f16d35541541c9776baefd4aa56814c9414aa1ed50d90d6",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00185.json",
+        "path": "train-00185.bin",
+        "sequences": 8,
+        "sha256": "806a37f35dd8f05ce2f042a58c995f42d2b80b0c5f9ec170e83a7e4b495a4829",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00186.json",
+        "path": "train-00186.bin",
+        "sequences": 8,
+        "sha256": "ffd6f85bcb3974950a68f33ae7cba576b3d7f8b4fa17789c36e017f8fff00750",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00187.json",
+        "path": "train-00187.bin",
+        "sequences": 8,
+        "sha256": "4a45c2475379e2b72c95fbe01f7f37f276126ac756216b4db5d33657edc2657d",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00188.json",
+        "path": "train-00188.bin",
+        "sequences": 8,
+        "sha256": "83f9a62cfeb59c661f437ec6e5b91dd498be73766d23dfd7b2616fe1c88d6701",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00189.json",
+        "path": "train-00189.bin",
+        "sequences": 8,
+        "sha256": "d317391a0a7d1ec1606f33058d00408814f5236c8c3f8812391aafc233e67997",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00190.json",
+        "path": "train-00190.bin",
+        "sequences": 8,
+        "sha256": "753ae97956f754bb6cd5e0bdaba50b9f45d7dd71f07eb05d5295ae2e5d81e916",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00191.json",
+        "path": "train-00191.bin",
+        "sequences": 8,
+        "sha256": "915afb3c96e6cd59da4cf70a99b063d255447ec600551c9cdac1ff8cd434df2f",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00192.json",
+        "path": "train-00192.bin",
+        "sequences": 8,
+        "sha256": "3bdf6c88ba8692c337e218dd1f9c37956b932deda2f47f3643378b3203bd4b48",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00193.json",
+        "path": "train-00193.bin",
+        "sequences": 8,
+        "sha256": "8ac3f8ee589da245d3fccd2c29b31a05a65299353b3904bdaea6996c52409fb5",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00194.json",
+        "path": "train-00194.bin",
+        "sequences": 8,
+        "sha256": "0edfe7e41c0b982cda9faaced1b3fd37f6bb941586f97f104880a5eb11bb11b7",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00195.json",
+        "path": "train-00195.bin",
+        "sequences": 8,
+        "sha256": "acd44ee352ae8dd836b5ca3611e914893a5781795572b90ef255be859fdc3b68",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00196.json",
+        "path": "train-00196.bin",
+        "sequences": 8,
+        "sha256": "a4635b034e965a25f8cdd48f641a8c2183430b9118aa182e9b5451dccc4b2279",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00197.json",
+        "path": "train-00197.bin",
+        "sequences": 8,
+        "sha256": "5b298f220dc40c9afbff720d1f8843d5a99b6015cc3388c4a3112eccbd4a9691",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00198.json",
+        "path": "train-00198.bin",
+        "sequences": 8,
+        "sha256": "cc7b070cec49223171b8d638b8d84864ba3591d624588564ae65ddb4aeca1e78",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00199.json",
+        "path": "train-00199.bin",
+        "sequences": 8,
+        "sha256": "c94e57d55bd2a03728ca89a241d9969321f33744a7124b05214c5b5924d859a9",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00200.json",
+        "path": "train-00200.bin",
+        "sequences": 8,
+        "sha256": "c76bc6ac3bc3ae556c02935bc3d5a6a6197e4f08d169db55f7fe81efdf10f263",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00201.json",
+        "path": "train-00201.bin",
+        "sequences": 8,
+        "sha256": "0bbfa2b2512bcaec40548e44d26b1b6b92adc472ca36ce179996d776ceff7b72",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00202.json",
+        "path": "train-00202.bin",
+        "sequences": 8,
+        "sha256": "03bc46350f88e0d5fac185f769cebfc4f3e35fb4a2a29aff9d14047ac10b8856",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00203.json",
+        "path": "train-00203.bin",
+        "sequences": 8,
+        "sha256": "9f820f15fe176ea47665f6efbe8aeee26ba67ae1864e87719faa3d6717223eb7",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00204.json",
+        "path": "train-00204.bin",
+        "sequences": 8,
+        "sha256": "657d2462ba5b4f70ca6896bf557bc382ebdf6593e54742d0e9f014c4d24ce3fa",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00205.json",
+        "path": "train-00205.bin",
+        "sequences": 8,
+        "sha256": "4f53e1703ae98581421c59afd096b81d8ef48b3d191b533973146743bcb14961",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00206.json",
+        "path": "train-00206.bin",
+        "sequences": 8,
+        "sha256": "07276a94e4a2e811d7205eb60d192114843eb9b50113d8bbdc7e0df1c9110039",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00207.json",
+        "path": "train-00207.bin",
+        "sequences": 8,
+        "sha256": "a442b013241b21d4fce751c48ea65909863d3a3af8e3429a4c2781672ef8c894",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00208.json",
+        "path": "train-00208.bin",
+        "sequences": 8,
+        "sha256": "c77fd9a3f1defdb98f9dfb5f926621535315430d91778f312d302469020619c9",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00209.json",
+        "path": "train-00209.bin",
+        "sequences": 8,
+        "sha256": "a55d57f7b756eb7370cb26090830b163f7011f39f4bd2fb140679508e610c2a1",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00210.json",
+        "path": "train-00210.bin",
+        "sequences": 8,
+        "sha256": "0824b38cf7bd1db98fc39de7167e9981ce906e387e1009a68478f32706c8de92",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00211.json",
+        "path": "train-00211.bin",
+        "sequences": 8,
+        "sha256": "1d6821346954c559228c54e34454e0515143be7d07976e7c360f18691224a7dc",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00212.json",
+        "path": "train-00212.bin",
+        "sequences": 8,
+        "sha256": "f5054858e6f54240d75efe41bb1c278a347e082d0b64a2d82940000163e57005",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00213.json",
+        "path": "train-00213.bin",
+        "sequences": 8,
+        "sha256": "8cf8baeea3062d792aea41350944fa6507df86aed0c1704982922c739fa9cd48",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00214.json",
+        "path": "train-00214.bin",
+        "sequences": 8,
+        "sha256": "91437f376a65d334df585e19c1f5b378b2a433a2c3376ab9287731afc1fd388c",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00215.json",
+        "path": "train-00215.bin",
+        "sequences": 8,
+        "sha256": "6fb2e13d43dc98d959ae32777145a11033b9afd82c0aa28d5143e33f8a66d393",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00216.json",
+        "path": "train-00216.bin",
+        "sequences": 8,
+        "sha256": "74cf6bd493305a494c1ffea00b43b91d4069bf132c5bb7f7a2834ff7083c32cc",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "train-00217.json",
+        "path": "train-00217.bin",
+        "sequences": 5,
+        "sha256": "7869743f0a1b6795cd527be6d303d55fd2f170caf994b8c20437181d6f6250dd",
+        "tokens": 320
+      }
+    ],
+    "val": [
+      {
+        "documents": 1,
+        "metadata": "val-00000.json",
+        "path": "val-00000.bin",
+        "sequences": 8,
+        "sha256": "c9d52fd980cd0b478b937d99d0c05126bd2de2aab3ddccdd66dd45e243b04293",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00001.json",
+        "path": "val-00001.bin",
+        "sequences": 8,
+        "sha256": "eaf4f636c03f75e0d80cb8d60ee4643fefe11a93eab32c46a9b1c5faee59df56",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00002.json",
+        "path": "val-00002.bin",
+        "sequences": 8,
+        "sha256": "ac5ff5f4af50a7e4e7719762c3ee7ce5b4311e4bce1a159ce5e20752a54d154f",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00003.json",
+        "path": "val-00003.bin",
+        "sequences": 8,
+        "sha256": "863ee2bc5e85e816c50aa499b0c9ab5035c4ebb5df8e4f3d60d10d1641dc280e",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00004.json",
+        "path": "val-00004.bin",
+        "sequences": 8,
+        "sha256": "90d56db5cc596d590f493f3f0b038b2bc5298db3a41d6881778c622abbea8b73",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00005.json",
+        "path": "val-00005.bin",
+        "sequences": 8,
+        "sha256": "68028bd0744a40402e45926b70f94a95e73e6c245580ff647e65f83782644c17",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00006.json",
+        "path": "val-00006.bin",
+        "sequences": 8,
+        "sha256": "aecfea8b9b46436dc3b48ae94bae68723a8724f0ab222d5759f4299e862a975b",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00007.json",
+        "path": "val-00007.bin",
+        "sequences": 8,
+        "sha256": "ebee95b2d5befc28e806e93b7e60cc0241e40af70e4ba3c29882211f83f86c35",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00008.json",
+        "path": "val-00008.bin",
+        "sequences": 8,
+        "sha256": "2b335c5b24d6c9ba170f43878352087728dfda72348ae48bcc37899eb5a98faa",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00009.json",
+        "path": "val-00009.bin",
+        "sequences": 8,
+        "sha256": "c032c6cff952242e5532751ab4ce0a3156f35f8b5dcd5cc6c4b39485ab00e579",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00010.json",
+        "path": "val-00010.bin",
+        "sequences": 8,
+        "sha256": "555f4b59f6d76206c5428cd7570f4b63cec724bcede1664915a392b68ce3a542",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00011.json",
+        "path": "val-00011.bin",
+        "sequences": 8,
+        "sha256": "cc427899272fedfbad7e5ec582bd75edbf6b4762777827affc83d9d97e021788",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00012.json",
+        "path": "val-00012.bin",
+        "sequences": 8,
+        "sha256": "18b4366df5eda38c8ed5f368560baae8db83921d7b466f12d0d31b634b1f2819",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00013.json",
+        "path": "val-00013.bin",
+        "sequences": 8,
+        "sha256": "8f15f1584aa9e3167599d357382785bc7800d99e3a538005d00fb7fb5e6b41d1",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00014.json",
+        "path": "val-00014.bin",
+        "sequences": 8,
+        "sha256": "6f68f5c202609b4c9248de5293633928a3015319c6cb26d6df5e0a6c318d29fa",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00015.json",
+        "path": "val-00015.bin",
+        "sequences": 8,
+        "sha256": "ee18f22786cb143cdb018f8700b3bb47985b605445721b91ba4dc4307303130b",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00016.json",
+        "path": "val-00016.bin",
+        "sequences": 8,
+        "sha256": "01ecd313d35f194fa3f6bc02be8544edb0069e04ccde5eccd8012fc8c736004b",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00017.json",
+        "path": "val-00017.bin",
+        "sequences": 8,
+        "sha256": "e4b64bf0b528f05486e752cd7d301fb1a54ece45c778963afa6f9eea6d5eff2e",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00018.json",
+        "path": "val-00018.bin",
+        "sequences": 8,
+        "sha256": "1a1fe1bc98574252a27a3b78540e046ab333d0fcd71b42abd938e62149772c07",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00019.json",
+        "path": "val-00019.bin",
+        "sequences": 8,
+        "sha256": "555285bbe2fde4c4d5c95fe712f7d224d44c1dda2328722f554a7e05c71572bb",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00020.json",
+        "path": "val-00020.bin",
+        "sequences": 8,
+        "sha256": "bdbb164ec85e0d470712d3ab514b841fc100e8701ceb16f4349f139390dbf84f",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00021.json",
+        "path": "val-00021.bin",
+        "sequences": 8,
+        "sha256": "76d3c4095f592cd7ceaf00ee5fcc97a89811d9b587dd7ecd8d9893c7f8f83dcc",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00022.json",
+        "path": "val-00022.bin",
+        "sequences": 8,
+        "sha256": "2356112f4e4ff26867356843478a86c79f79bb463cc8931c205c30b4c8b6bd23",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00023.json",
+        "path": "val-00023.bin",
+        "sequences": 8,
+        "sha256": "e2d27750b15181046f2832ead33d38e555527292f52764b6b06ba6c2bf705276",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00024.json",
+        "path": "val-00024.bin",
+        "sequences": 8,
+        "sha256": "8c1f21e6c161ba9f830bfc9e216dbdf1653279274a444854fed3cc413fe590e2",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00025.json",
+        "path": "val-00025.bin",
+        "sequences": 8,
+        "sha256": "eb1708fd9718a3a6a6358573a413e66d2f95e33932fd11cd406e0b32ef8fc60c",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00026.json",
+        "path": "val-00026.bin",
+        "sequences": 8,
+        "sha256": "7b59bea65e4f7045965397a96d16d11e472eb2838d016956e778135a8adcfcf9",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00027.json",
+        "path": "val-00027.bin",
+        "sequences": 8,
+        "sha256": "1530cf0e215bcfaba7036a66b5791519f0f247c0d21ea890b93529c72b549779",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00028.json",
+        "path": "val-00028.bin",
+        "sequences": 8,
+        "sha256": "60e3ab9bb2bf32f93ebfdfd1b6050d98ddfef5572b94041d3d2eab5a61c49cac",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00029.json",
+        "path": "val-00029.bin",
+        "sequences": 8,
+        "sha256": "a707858730aad0fb70c709ccb26d545ecf781be0de8d0bfd1ce04ed8f6db6ede",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00030.json",
+        "path": "val-00030.bin",
+        "sequences": 8,
+        "sha256": "a07082479c42b8ce3e334cc2f60cddf6fe29a1e04bd629e39c4bcdd19b0aaf77",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00031.json",
+        "path": "val-00031.bin",
+        "sequences": 8,
+        "sha256": "88ef3acc02c45a039f28e200d0c58b4b27eafd071cbbdae0724831458ed8364d",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00032.json",
+        "path": "val-00032.bin",
+        "sequences": 8,
+        "sha256": "453debcf3d0df89df460c912b291ea62043c38a88855283e5515a8501e254dd0",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00033.json",
+        "path": "val-00033.bin",
+        "sequences": 8,
+        "sha256": "32c80b6d0cdee91ec748a44c4104751a6d6227132170e641a936b3e100ab3a53",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00034.json",
+        "path": "val-00034.bin",
+        "sequences": 8,
+        "sha256": "2d735bf9d7650a4cdef6f260cd7f98729e8c28d176982e444bf47547d4c02696",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00035.json",
+        "path": "val-00035.bin",
+        "sequences": 8,
+        "sha256": "904ac02184ab2e953322a93abd611affba4c42ae390bb3cc8e9b493ff79b1e38",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00036.json",
+        "path": "val-00036.bin",
+        "sequences": 8,
+        "sha256": "da10164ad95bc756cafea470d1c851be1908273aef496607daaec7d4c25ee830",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00037.json",
+        "path": "val-00037.bin",
+        "sequences": 8,
+        "sha256": "823cc5af9dc56339a8075694af91ef05450859aa59a7c26a4301c251da7bc959",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00038.json",
+        "path": "val-00038.bin",
+        "sequences": 8,
+        "sha256": "4d0ca16414f82e75cab81750562249f5f7ff4ef82b816f013138d6fb24e2e139",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00039.json",
+        "path": "val-00039.bin",
+        "sequences": 8,
+        "sha256": "88d86a15e9c609d387f5037f0be3b81b188d1591f22e5bc2856c026dcec4ed3f",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00040.json",
+        "path": "val-00040.bin",
+        "sequences": 8,
+        "sha256": "86a2f619c90ad2855242c293f06e23cb8d30f017130476ffd6a9b34754f50cc7",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00041.json",
+        "path": "val-00041.bin",
+        "sequences": 8,
+        "sha256": "78edf9ffc31cfe93006bcd4641786ce965430231202b0472e4cf785f6e345055",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00042.json",
+        "path": "val-00042.bin",
+        "sequences": 8,
+        "sha256": "c3956f1d4e16ee1b4dac4ae65d2a9973d979f61867a78d788d96b68c9e2560d2",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00043.json",
+        "path": "val-00043.bin",
+        "sequences": 8,
+        "sha256": "adb5c0f03fe3f0345fbfc54c135a989eb67f02b37001fdc893d8eaec690b40ba",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00044.json",
+        "path": "val-00044.bin",
+        "sequences": 8,
+        "sha256": "c62ac948dd8c1f462d44bd4a81dcbc25b265bdfb4c8b143d5eaca91a10fd92ef",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00045.json",
+        "path": "val-00045.bin",
+        "sequences": 8,
+        "sha256": "fb45866aca70064a3198f873232709402c35ec17aabd1ad12fb544c48bc2e6a6",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00046.json",
+        "path": "val-00046.bin",
+        "sequences": 8,
+        "sha256": "7d226385b8a37f110056dda48d66562f8c95d6a057f7b561c1a901dde023597e",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00047.json",
+        "path": "val-00047.bin",
+        "sequences": 8,
+        "sha256": "82fd7d520fb0e612144fa9891679d45c62b38304b11ffa6ce947353c06de8aa9",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00048.json",
+        "path": "val-00048.bin",
+        "sequences": 8,
+        "sha256": "ac307528a397eb4b53b1824cf0f34afeba2459da191603ec3f55425b00e7c838",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00049.json",
+        "path": "val-00049.bin",
+        "sequences": 8,
+        "sha256": "745c2177623ef59376d2ea6362ab81435f4ee78ce50f4396451d8ffa7f77b583",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00050.json",
+        "path": "val-00050.bin",
+        "sequences": 8,
+        "sha256": "7030cb905d9fe382a2d0129b5fea26251e6d0ff5e6a81bc0181b56a455b53c7a",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00051.json",
+        "path": "val-00051.bin",
+        "sequences": 8,
+        "sha256": "993387b1773f217e8a72777d305d99282cd686bc049325e12280f93aa12e6814",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00052.json",
+        "path": "val-00052.bin",
+        "sequences": 8,
+        "sha256": "9c204a8f8cdd9ff726d2b68ea9ebc745e6eef33dd082baa4db3c77adaadca18c",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00053.json",
+        "path": "val-00053.bin",
+        "sequences": 8,
+        "sha256": "188efa249b92f8bf1dc4931af1d6e43f93cb124a712bb5c27e9271186eec5e06",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00054.json",
+        "path": "val-00054.bin",
+        "sequences": 8,
+        "sha256": "cdf0c5b2474f0d759fc4bcec9b0db0493f23492376369d8b8d281c2d9077423d",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00055.json",
+        "path": "val-00055.bin",
+        "sequences": 8,
+        "sha256": "6bf1cb979866392112c0105223bbf769b1813df594c589dc9b5415828ae5da45",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00056.json",
+        "path": "val-00056.bin",
+        "sequences": 8,
+        "sha256": "db175ad4a33c5f2ca68ab97b7d660d0f4db2cf0fdb5eab4b0c1149b6d26dc979",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00057.json",
+        "path": "val-00057.bin",
+        "sequences": 8,
+        "sha256": "c461c633eaa923009bf68cdbec23c7b4cf5fae509a4bf6ecb82068f1f68c612d",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00058.json",
+        "path": "val-00058.bin",
+        "sequences": 8,
+        "sha256": "15bb67f49decf232481fe777f6654c78251ede904906be0f4bf9c2b57d0bb767",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00059.json",
+        "path": "val-00059.bin",
+        "sequences": 8,
+        "sha256": "43af705cc1333dc4c3d877562fdf90534debbd9d873c80a01b5e600458cdb959",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00060.json",
+        "path": "val-00060.bin",
+        "sequences": 8,
+        "sha256": "dc8fc4b98c5bdbed9a45ccca49f84071b46a65b09eec41e86e0212e3ee508db5",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00061.json",
+        "path": "val-00061.bin",
+        "sequences": 8,
+        "sha256": "4307429c8778030fffb4ba7fc596245a59f1398c38c38719c47e9bb8e5d40c02",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00062.json",
+        "path": "val-00062.bin",
+        "sequences": 8,
+        "sha256": "3888c6aa4f7d715fcbfdd726acd47634b98c823c6a56411b61d5affa6c5b9dc9",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00063.json",
+        "path": "val-00063.bin",
+        "sequences": 8,
+        "sha256": "61a6172396fc0eca4545435c712d2d5a6f00c1bf56452b801b8b437cdbd7db95",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00064.json",
+        "path": "val-00064.bin",
+        "sequences": 8,
+        "sha256": "a8be041bc1e95145f8007a7978ff63d7354be1f4ac4da2038af156af826be4d6",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00065.json",
+        "path": "val-00065.bin",
+        "sequences": 8,
+        "sha256": "9cf05e3489552c60253c0cf6eade27bb6a1bb9b8fbb7d1b404bf9878afcba46f",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00066.json",
+        "path": "val-00066.bin",
+        "sequences": 8,
+        "sha256": "6039015a6ab6704b44b89e467578d3529d816cdfdf9b50810ac4bc6678db40d6",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00067.json",
+        "path": "val-00067.bin",
+        "sequences": 8,
+        "sha256": "6f76c8a3b5566b77f6aad75ea82d5eaa7ff0697c6a4e4c8aac5e5e09cdf16451",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00068.json",
+        "path": "val-00068.bin",
+        "sequences": 8,
+        "sha256": "234cdabcf8c0e65c26667b9c84fac6d5a2b806b00ab6b3023794fc379c710199",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00069.json",
+        "path": "val-00069.bin",
+        "sequences": 8,
+        "sha256": "160a95b21896d684b0206d6988dd93f6c236ce861802de446b5ac6d3f5399c2e",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00070.json",
+        "path": "val-00070.bin",
+        "sequences": 8,
+        "sha256": "a77b8da6488a4310fbf76818d0b40e3b5bf932134b466783e5f80e0d57b25ecb",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00071.json",
+        "path": "val-00071.bin",
+        "sequences": 8,
+        "sha256": "69b67f021f69ab5347095ad741e892e0b1dcba15793ec546173cdc8f579e49f6",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00072.json",
+        "path": "val-00072.bin",
+        "sequences": 8,
+        "sha256": "0b58d554666c07334e3b0695f9bf5a0edebe5a0e7f871756e90332ba0d715cec",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00073.json",
+        "path": "val-00073.bin",
+        "sequences": 8,
+        "sha256": "e2108c613588672e2bb17274753abac5e5e363487347122df83465bbcbe951ff",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00074.json",
+        "path": "val-00074.bin",
+        "sequences": 8,
+        "sha256": "fda9fb00b036f2d6cf8db893ba97916bd9276174db225c46b2c0625c6612a375",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00075.json",
+        "path": "val-00075.bin",
+        "sequences": 8,
+        "sha256": "072321adf40a770589ac39e58cb97ad0d06532c44a19d4b8e54e6377e57701fb",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00076.json",
+        "path": "val-00076.bin",
+        "sequences": 8,
+        "sha256": "5ae5d3e6c27958e34f7984523fa930e51de29b34878d6182cb6239a1d47fdbd1",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00077.json",
+        "path": "val-00077.bin",
+        "sequences": 8,
+        "sha256": "1e77c0d9a3f8e97d03f8acd6d1c0dd0259814e3080e8ede08de3b2cb0d3b9aab",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00078.json",
+        "path": "val-00078.bin",
+        "sequences": 8,
+        "sha256": "60cf6ff3f47108ce96607fc06b1d311ce14ddd0349f603aa134a8dc0a6267f9b",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00079.json",
+        "path": "val-00079.bin",
+        "sequences": 8,
+        "sha256": "bd48d848c8f1487cd24357608c5bccaba59a38bb3182c40f735ea115ccbc6980",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00080.json",
+        "path": "val-00080.bin",
+        "sequences": 8,
+        "sha256": "92b7e9d52418a1f3e384ae1b954a52577c48727ef2f2abe58eacfc4dbbf3c9f4",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00081.json",
+        "path": "val-00081.bin",
+        "sequences": 8,
+        "sha256": "6740586bf8241b0992aced1a7324634df9a5a98ead3c4022e938e29331e4df88",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00082.json",
+        "path": "val-00082.bin",
+        "sequences": 8,
+        "sha256": "bde4b9768dda8cca5dc43f6931c837fbd4a551c2ed1f196d02ee1bf3e6771f2d",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00083.json",
+        "path": "val-00083.bin",
+        "sequences": 8,
+        "sha256": "60eb03a606e23eef84bf6b4c446d7fbb867703cf411251b194b2e22c680b9e0b",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00084.json",
+        "path": "val-00084.bin",
+        "sequences": 8,
+        "sha256": "421ae67fe06fbb10fda53b5f7045c7ccf90e4caa453d2ecce1f30835a771ef49",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00085.json",
+        "path": "val-00085.bin",
+        "sequences": 8,
+        "sha256": "9aedda1302ecf75796df2e487ae505481958a30a84753372bb81b4d962de1d48",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00086.json",
+        "path": "val-00086.bin",
+        "sequences": 8,
+        "sha256": "f676c51ce056f61b21ef9015e27179bd332df5cf523c3f1b63c718ee40ea7061",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00087.json",
+        "path": "val-00087.bin",
+        "sequences": 8,
+        "sha256": "fdd2ecb957b1083017925514f1619aa8c4c44b49b0cfabc398d20023670524b5",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00088.json",
+        "path": "val-00088.bin",
+        "sequences": 8,
+        "sha256": "f73ad61c60360f01647ca0586c6aae983e39c99b25c51bd30cc95f974dc06ac8",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00089.json",
+        "path": "val-00089.bin",
+        "sequences": 8,
+        "sha256": "1c5f9a9e0c1415fdff214dcedec69825915d574e2deff72490f579bdc14b8d61",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00090.json",
+        "path": "val-00090.bin",
+        "sequences": 8,
+        "sha256": "788b44ee917bc0ace2d0fb6e5fff4e9f9da23eb75b09d82c68f06c666fe3c28e",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00091.json",
+        "path": "val-00091.bin",
+        "sequences": 8,
+        "sha256": "15e576b25a0400e1683f773c26d0e05654715c958ea017ed950683ac93c02cc5",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00092.json",
+        "path": "val-00092.bin",
+        "sequences": 8,
+        "sha256": "2c60b3f7c7190304549b02555857f182f5c9e0959417b41fd782a1f5fdd5dae0",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00093.json",
+        "path": "val-00093.bin",
+        "sequences": 8,
+        "sha256": "a5b0b05282cc22a52839a1bcba02461fcb7ce8f89dd68fd3db6051c0e617b410",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00094.json",
+        "path": "val-00094.bin",
+        "sequences": 8,
+        "sha256": "ce0ba1ce80812340c20ce08e43873b2e4b6bcaa4a79e867d1d3fd8d9abd93a19",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00095.json",
+        "path": "val-00095.bin",
+        "sequences": 8,
+        "sha256": "79cb759b8062a55fd9308e2fce77c754488cd59297b21b695ac8422105116744",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00096.json",
+        "path": "val-00096.bin",
+        "sequences": 8,
+        "sha256": "ede7505d7b64802032d4f6a0a571eee9b8c41eb2e178422be0ef14d5bbc566e8",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00097.json",
+        "path": "val-00097.bin",
+        "sequences": 8,
+        "sha256": "ec7aa6365701d8727868d39d3abb93b3c8727ec1679fddc01499286ce3c03a21",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00098.json",
+        "path": "val-00098.bin",
+        "sequences": 8,
+        "sha256": "0359f69e4e2f24b2223154310f81d330419737d492c3b04f4bf2bc9284ddd5f3",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00099.json",
+        "path": "val-00099.bin",
+        "sequences": 8,
+        "sha256": "8aaa6f92e532e2e6c84c5d7fe016020487e3da006049419378d2337aed3e33ab",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00100.json",
+        "path": "val-00100.bin",
+        "sequences": 8,
+        "sha256": "27486538b7f92e4a4ef430ab6a46b7d9acb0b3a40eb72ec56c4d25124620a44f",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00101.json",
+        "path": "val-00101.bin",
+        "sequences": 8,
+        "sha256": "c3804762e148b78a20517bf8d73cf56008625405cefc96d47d3ace75a9abe371",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00102.json",
+        "path": "val-00102.bin",
+        "sequences": 8,
+        "sha256": "060168c577e1b2a07cdaa276967b988ba0bf011ff4ad299c2bd2149dd721ab57",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00103.json",
+        "path": "val-00103.bin",
+        "sequences": 8,
+        "sha256": "b048c6457b44d692adc4c4f497c3cf2ca189aa6036dd98c766eddb37b71ece46",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00104.json",
+        "path": "val-00104.bin",
+        "sequences": 8,
+        "sha256": "e9ff68f16dda6c939e4d7356c348d681aae577c90b7e751fdeae4d7ae5ee5298",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00105.json",
+        "path": "val-00105.bin",
+        "sequences": 8,
+        "sha256": "86a1435b0d27994cb9ab6bbce85a547b4e58d60dda8feeba55cdd0a339357e57",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00106.json",
+        "path": "val-00106.bin",
+        "sequences": 8,
+        "sha256": "2087803766599fec12fe9a623dec0730354638c802e1b71461017186dfae3602",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00107.json",
+        "path": "val-00107.bin",
+        "sequences": 8,
+        "sha256": "0e102f8aafb925f25ebb2a6c690337bf4f715420cb7c4ad4e3eac71f9d10ff2d",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00108.json",
+        "path": "val-00108.bin",
+        "sequences": 8,
+        "sha256": "2c2432591fa6448d00a8aa983515ba805e77f827def1186f55ab0bf573795a7a",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00109.json",
+        "path": "val-00109.bin",
+        "sequences": 8,
+        "sha256": "22750fe627c1923dfe4e96096b819db877453aa381f6a5713d8229a531a58fc6",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00110.json",
+        "path": "val-00110.bin",
+        "sequences": 8,
+        "sha256": "25b8faf498469439fa28d2e3ab7d92221e7b115f207d8762bf8aabc738c96803",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00111.json",
+        "path": "val-00111.bin",
+        "sequences": 8,
+        "sha256": "d14805747a97f9780609d375c4d3dcfb5b91d07344dd0516a43a5032fbb7fccd",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00112.json",
+        "path": "val-00112.bin",
+        "sequences": 8,
+        "sha256": "c1651f0a34f6c9c4d168ec9d4a0cf3a41629e845eda7b582df7ecb52b56eea3d",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00113.json",
+        "path": "val-00113.bin",
+        "sequences": 8,
+        "sha256": "7d5e2cd0e6a254b0d204698fbaada57fb9778dc56d3ccc008e7a7ad2014fc078",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00114.json",
+        "path": "val-00114.bin",
+        "sequences": 8,
+        "sha256": "a52fd74bf51257fdfd1fc0f5c48c81285077280ac8b138327497a394b4f8d515",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00115.json",
+        "path": "val-00115.bin",
+        "sequences": 8,
+        "sha256": "ac1d44db2ae820dcda15c39cb7358bda4c27b50970d485b2348d85c6d011dee6",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00116.json",
+        "path": "val-00116.bin",
+        "sequences": 8,
+        "sha256": "32654049ecbb5b9e9b95c06e614155a04950a0d0051bef1ba5565541a2f198a2",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00117.json",
+        "path": "val-00117.bin",
+        "sequences": 8,
+        "sha256": "b28402afb6942a457a9ba40dd4ddb49a20782bcecb7387827a40e8b1f78e4658",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00118.json",
+        "path": "val-00118.bin",
+        "sequences": 8,
+        "sha256": "ed9b1fdff8229113739f62cf25cdbeaf4cfd02e3fc5ca11603bbceeae80f39ba",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00119.json",
+        "path": "val-00119.bin",
+        "sequences": 8,
+        "sha256": "2a592d70c7c9c3e53cec5f267062feb735654bff6662b95f41bb1e6b0ae4fc59",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00120.json",
+        "path": "val-00120.bin",
+        "sequences": 8,
+        "sha256": "13e0fa362e562d5a3d2faea0001d3652c8f62798cd1dd4bed7c0d36406d90681",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00121.json",
+        "path": "val-00121.bin",
+        "sequences": 8,
+        "sha256": "d1dac6640343e4d7c69e007064646ce1868f0758b30f97a26612fb065c56e45a",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00122.json",
+        "path": "val-00122.bin",
+        "sequences": 8,
+        "sha256": "27249fc71061a747cd21b5a77006d0efdf6c8f9f3dda8f9a7c17d5ae7991db7c",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00123.json",
+        "path": "val-00123.bin",
+        "sequences": 8,
+        "sha256": "e6f7535c95d7d4d680ae82e34349de489e0c07c2bbe44f354cb7bd9205443cc8",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00124.json",
+        "path": "val-00124.bin",
+        "sequences": 8,
+        "sha256": "cfcfe5f4aafd473296cd5706bbe64b9a8184e61478015086526a707192f078bd",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00125.json",
+        "path": "val-00125.bin",
+        "sequences": 8,
+        "sha256": "9325bb6bb971d8aa268bd2ea5feefef367aa9551cea7224bab3e78b9c21c8cf3",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00126.json",
+        "path": "val-00126.bin",
+        "sequences": 8,
+        "sha256": "225b4c1a0c738a9583bff548b2691b6e9787fad58b347113dd9a73c3d1315aad",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00127.json",
+        "path": "val-00127.bin",
+        "sequences": 8,
+        "sha256": "60ade920cc534dbfb62e038d8be564c5afa97aa64b212ae75735634f25c80089",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00128.json",
+        "path": "val-00128.bin",
+        "sequences": 8,
+        "sha256": "b9c09a7df3d06a867edf65ba8dc42286335df7cbd96a490cc891223b50984c04",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00129.json",
+        "path": "val-00129.bin",
+        "sequences": 8,
+        "sha256": "c9f9b113c69c66f0a75db403ea7fff730e3ba1ec793895253ba19f43d338248a",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00130.json",
+        "path": "val-00130.bin",
+        "sequences": 8,
+        "sha256": "b27793c2363e029d5c8a75620fcdc647dac7ac76b17b9634f1b14b3243b3d705",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00131.json",
+        "path": "val-00131.bin",
+        "sequences": 8,
+        "sha256": "f38cc209877f9363c03ebcacd7a0b3964f0d29e3fe68821b9623c1522e3d8710",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00132.json",
+        "path": "val-00132.bin",
+        "sequences": 8,
+        "sha256": "56fe8adee7dc07bc31d33a738dc9a8df937a1795cbf407cb36cd74e76fcedd4f",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00133.json",
+        "path": "val-00133.bin",
+        "sequences": 8,
+        "sha256": "bfb880168709085a4bfda6fbc8fb0828913bf553997a9849c4830a91a88e9c02",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00134.json",
+        "path": "val-00134.bin",
+        "sequences": 8,
+        "sha256": "924051332ae416e0cd1492702109f6c7d9bf576c11738b2588ae6e4ed89798d2",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00135.json",
+        "path": "val-00135.bin",
+        "sequences": 8,
+        "sha256": "b798ca2602d1bb6436f52bb6109cf52f33ba66f8553230b49d2cde96f0f69dc8",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00136.json",
+        "path": "val-00136.bin",
+        "sequences": 8,
+        "sha256": "279a6b46b4ce610e59ceff22abb5c740efdba4ad57dd05fbe5e218256550f27c",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00137.json",
+        "path": "val-00137.bin",
+        "sequences": 8,
+        "sha256": "14f506aa67748bc8807ac507bf434c1f0897638dbb7e034e09db616f12598198",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00138.json",
+        "path": "val-00138.bin",
+        "sequences": 8,
+        "sha256": "d5b59f2fc045a35433e611c56d441b90d1edc2736594dc52f9a48ba0b71c0d54",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00139.json",
+        "path": "val-00139.bin",
+        "sequences": 8,
+        "sha256": "00f3cd200b159b6d2ab8c390bf5ab444d9ed4797669cb8ec7189ff3f95244c03",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00140.json",
+        "path": "val-00140.bin",
+        "sequences": 8,
+        "sha256": "cd10b8b2b52863b7604a5e02926821c141db3ad49baff6de1ca93f18dcdb097f",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00141.json",
+        "path": "val-00141.bin",
+        "sequences": 8,
+        "sha256": "562c26c2907f82da0a4cc415ba912310e46b43be202e9ea08c70e38ab96f8e06",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00142.json",
+        "path": "val-00142.bin",
+        "sequences": 8,
+        "sha256": "4788698390ba737292247b44ecc402166e299c750cf12288de0d256f3153b51b",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00143.json",
+        "path": "val-00143.bin",
+        "sequences": 8,
+        "sha256": "db7481a20dfd266a4111b0a9920a6a6fe8fc00636fb7141924f6bb42cab6eae6",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00144.json",
+        "path": "val-00144.bin",
+        "sequences": 8,
+        "sha256": "2d2f4ff2e94b2aa2cfc623204e00e859064345df8618b22e976f839d6fa69bdd",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00145.json",
+        "path": "val-00145.bin",
+        "sequences": 8,
+        "sha256": "13bf6b974711e871380bea464178a14a302545f134dac7bbad0fbdd98bc5e3ad",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00146.json",
+        "path": "val-00146.bin",
+        "sequences": 8,
+        "sha256": "1e86dc5d31c6039406e42419914d1ab7596aaa98ac4d907dd3546a7a90b20886",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00147.json",
+        "path": "val-00147.bin",
+        "sequences": 8,
+        "sha256": "e694907f1f87f69de66d9f1183d2657e2809f73df16c174a2189b480347f2002",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00148.json",
+        "path": "val-00148.bin",
+        "sequences": 8,
+        "sha256": "1a9d255573b2330e9f94299bf29d6a737151c3f342ca8b8ead0c60ea4f909f41",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00149.json",
+        "path": "val-00149.bin",
+        "sequences": 8,
+        "sha256": "7309a4d6b66c8aa4ab6fedce82be00e7d38587adec4001502ee73008e84e2216",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00150.json",
+        "path": "val-00150.bin",
+        "sequences": 8,
+        "sha256": "378b3f6fc037eb8af8c691b60f62cb097d7bb3182e80837a7c8e50844a780044",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00151.json",
+        "path": "val-00151.bin",
+        "sequences": 8,
+        "sha256": "aed32cd38cae01b2776e0d62c57fb5a96eadbd125bed62390e98b4bb9c4580b9",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00152.json",
+        "path": "val-00152.bin",
+        "sequences": 8,
+        "sha256": "d8b686e788a07d76354aef5b25ac3df653aaf2f7326a1b9e19907fa274d6184f",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00153.json",
+        "path": "val-00153.bin",
+        "sequences": 8,
+        "sha256": "03f9a2228773814c9e4ecabba8c602f0a53d6ced71e0b253621f9917dbba3f02",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00154.json",
+        "path": "val-00154.bin",
+        "sequences": 8,
+        "sha256": "6a9c6a3b737ae6cd95818f7e62002d32ea53a76ccdea4fbdfae005b52d436411",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00155.json",
+        "path": "val-00155.bin",
+        "sequences": 8,
+        "sha256": "3914ec2b0772041a91f7085855d276129e8d26595cbe3cac2d0d863dcaf0ffac",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00156.json",
+        "path": "val-00156.bin",
+        "sequences": 8,
+        "sha256": "d477e166dcd303216a246f5b9e8508cbe6accbc34b4fcd3fa02324ade38efd21",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00157.json",
+        "path": "val-00157.bin",
+        "sequences": 8,
+        "sha256": "fa05351f6a884bd61d076ccffa36a0ce25742422282290259efe638545e152a8",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00158.json",
+        "path": "val-00158.bin",
+        "sequences": 8,
+        "sha256": "523c6180ae276a34f95b70f26586f6fddeacffa00d85d5a04e0e806a4a203ae5",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00159.json",
+        "path": "val-00159.bin",
+        "sequences": 8,
+        "sha256": "ae4c96648a693c0bb03c801c32012b2a31ac0c462a464fee8a6c17766dfade38",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00160.json",
+        "path": "val-00160.bin",
+        "sequences": 8,
+        "sha256": "481224a6f9265c2644b0ebc6bdad8e61f2a337c145984678f0920baa41e49d46",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00161.json",
+        "path": "val-00161.bin",
+        "sequences": 8,
+        "sha256": "04f8ba61c508fb6db15e0f269efbc486bacc3d4c1a9092f38174da11ab89c9c3",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00162.json",
+        "path": "val-00162.bin",
+        "sequences": 8,
+        "sha256": "86baa42893de05d155c0825c0fee786d4797df1c7450da5e2982c9d6a7a3ffc9",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00163.json",
+        "path": "val-00163.bin",
+        "sequences": 8,
+        "sha256": "ac85fb6e11951cd792107d9d89765da7acc015e28d92d301ed23c00b2a5c08b2",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00164.json",
+        "path": "val-00164.bin",
+        "sequences": 8,
+        "sha256": "743dc527a729da87fb57acbe4f8a0a6be21b1d530f88a49dd3db57591f8a9008",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00165.json",
+        "path": "val-00165.bin",
+        "sequences": 8,
+        "sha256": "fe85a45a902f06de0c8d233fd494fafbe47675ac31dbe0efaf569bbdea7d3da6",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00166.json",
+        "path": "val-00166.bin",
+        "sequences": 8,
+        "sha256": "bfaa4096084f81e38efbbcab310578e22190faa3644408bb0012bd0308b0bf15",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00167.json",
+        "path": "val-00167.bin",
+        "sequences": 8,
+        "sha256": "b36291e1c45eb57b08a02e3d8203c601ec35cf2da96fc47354815e908fa0251b",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00168.json",
+        "path": "val-00168.bin",
+        "sequences": 8,
+        "sha256": "56b26189f1aace8607b31a4ce59d9bfc12786a58de188a1b9ba797d570e2f35f",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00169.json",
+        "path": "val-00169.bin",
+        "sequences": 8,
+        "sha256": "e6f728335206f0d0891ddb8bf523a0423e519a969593ff753bf04cd6ccb6e9fa",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00170.json",
+        "path": "val-00170.bin",
+        "sequences": 8,
+        "sha256": "b9fb338693d1b515a1409f3366ba5af409f15adb04fb61a58992dca8685035a9",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00171.json",
+        "path": "val-00171.bin",
+        "sequences": 8,
+        "sha256": "00b2b6d4525bdaa803406a40fccbfc5175503cb769fe15a935eea69edf352606",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00172.json",
+        "path": "val-00172.bin",
+        "sequences": 8,
+        "sha256": "7bc137b1761472cdcf43ee54077e8d0159e2706f888dde0c90252abae881c46d",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00173.json",
+        "path": "val-00173.bin",
+        "sequences": 8,
+        "sha256": "6e1d772555d1fcf014fded899784820c70ad702b13c87816e2468e408b8f7626",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00174.json",
+        "path": "val-00174.bin",
+        "sequences": 8,
+        "sha256": "bd254bf9d95720925ef0a1e6a0f45433b5cba07a60acd8546ca4ae1f10c90513",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00175.json",
+        "path": "val-00175.bin",
+        "sequences": 8,
+        "sha256": "a4a21f3ad124b31f356a6864959b2a33cca2561968203acb430a91c9b2870b7a",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00176.json",
+        "path": "val-00176.bin",
+        "sequences": 8,
+        "sha256": "fd89bb846643545212f2022cdfc4437c6f80da7ea3caf306295b9a86db42777c",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00177.json",
+        "path": "val-00177.bin",
+        "sequences": 8,
+        "sha256": "cebf0b9cb5da1d5b8773091e90defa9ea9ef04a864fd7adc66458c3cc3cf5539",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00178.json",
+        "path": "val-00178.bin",
+        "sequences": 8,
+        "sha256": "ee56ed51115a7a91e1c4418ea85ef545fc7d7f19c5be890682e6736970f35196",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00179.json",
+        "path": "val-00179.bin",
+        "sequences": 8,
+        "sha256": "e19744fed83e8b05b69638bbecb7b6105a865bcfd9ddf1f878f18b22699fea83",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00180.json",
+        "path": "val-00180.bin",
+        "sequences": 8,
+        "sha256": "6b6ccef6935a8375a192960c9fc7e7639c5ee28fb5ab8d40aece130ff243ff32",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00181.json",
+        "path": "val-00181.bin",
+        "sequences": 8,
+        "sha256": "d2f2512b092cc18522e538a3c16f4dcb41f0843816e73f7cd160aa86f565e11b",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00182.json",
+        "path": "val-00182.bin",
+        "sequences": 8,
+        "sha256": "34a327afee023c3597ed752158bea94043d2b071d42551840b50c10e3cdcd816",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00183.json",
+        "path": "val-00183.bin",
+        "sequences": 8,
+        "sha256": "dda3d7db21e4d16f7e7857b4ef8d86c4e3df291fea5d7911d4e6f874d8e28672",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00184.json",
+        "path": "val-00184.bin",
+        "sequences": 8,
+        "sha256": "96449d1fdb60e5f78bc72232e10c94de53d5e3de5e9bf4aac597c8b751596686",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00185.json",
+        "path": "val-00185.bin",
+        "sequences": 8,
+        "sha256": "74d8709f980630c8fbab08790be6288555066daa7bc9cba616210adf375cea84",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00186.json",
+        "path": "val-00186.bin",
+        "sequences": 8,
+        "sha256": "7e125c21352ccd83d6ac25a78eb85a6a34d8d24b4e54212fbad7e78334e362a0",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00187.json",
+        "path": "val-00187.bin",
+        "sequences": 8,
+        "sha256": "17269b426db4ca030086a4012672ce2c84b801872f5c98edda89181c9446f8a0",
+        "tokens": 512
+      },
+      {
+        "documents": 1,
+        "metadata": "val-00188.json",
+        "path": "val-00188.bin",
+        "sequences": 6,
+        "sha256": "c3e3d7b70369c214fd53583df8cbed7da6bc42fbd6b149b18ae82c542d01a835",
+        "tokens": 384
+      }
+    ]
+  },
+  "source_manifest_hash": "d0e83e6591a9fdb0cffe49ec1ef8345b55c459ecd65c8a216c7bb2cf4f39175d",
+  "sources": [
+    {
+      "documents": 1,
+      "license": "public-domain or CC-BY-SA; see data/open/README.md",
+      "path": "gutenberg\\pg113.txt",
+      "sha256": "40709a2894f0816a97dd8a67d3082cfc4dac31e45b45ee55a908d62e1dd18c23",
+      "size_bytes": 475315,
+      "text_chars": 447913
+    },
+    {
+      "documents": 1,
+      "license": "public-domain or CC-BY-SA; see data/open/README.md",
+      "path": "gutenberg\\pg120.txt",
+      "sha256": "5bc08275eacea8640b1aa185c645283bb8c564d7b23df6b03437d229b4fc6ebd",
+      "size_bytes": 399873,
+      "text_chars": 383806
+    },
+    {
+      "documents": 1,
+      "license": "public-domain or CC-BY-SA; see data/open/README.md",
+      "path": "gutenberg\\pg1661.txt",
+      "sha256": "922e2a12ccb43a4c9544c260b2166c6ad2097aeb5957faeee113f173bb857cd0",
+      "size_bytes": 607606,
+      "text_chars": 581601
+    },
+    {
+      "documents": 1,
+      "license": "public-domain or CC-BY-SA; see data/open/README.md",
+      "path": "gutenberg\\pg174.txt",
+      "sha256": "38f36b510417177aa87a6a24c968e3ec63a447b7df36a9c1a7c5a3f2d9e51547",
+      "size_bytes": 465814,
+      "text_chars": 448657
+    },
+    {
+      "documents": 1,
+      "license": "public-domain or CC-BY-SA; see data/open/README.md",
+      "path": "gutenberg\\pg205.txt",
+      "sha256": "2d9a76a2e3e8195c69430516ebd33c4d0757a53ad432ff6186b7b794e6fe99f9",
+      "size_bytes": 667957,
+      "text_chars": 654203
+    }
+  ],
+  "tokenizer": {
+    "eos_id": 2,
+    "hash": "13161d88754aa796156740f579128a61331bb177f28e1f61c76e274823fdfc33",
+    "max_length": 262144,
+    "vocab_size": 65536
+  },
+  "training": false
+}

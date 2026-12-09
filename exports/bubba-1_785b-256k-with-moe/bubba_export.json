@@ -1,0 +1,368 @@
+{
+  "architecture": {
+    "modules": [
+      {
+        "attach_layers": {
+          "12": [
+            2,
+            6,
+            9
+          ],
+          "36": [
+            3,
+            12,
+            24,
+            33
+          ]
+        },
+        "config": {
+          "experts": 4,
+          "intermediate": 1024,
+          "shared": true,
+          "top_k": 2
+        },
+        "gate": "open",
+        "kind": "moe",
+        "name": "moe"
+      },
+      {
+        "attach_layers": {
+          "12": [
+            3,
+            7
+          ],
+          "36": [
+            4,
+            13,
+            27
+          ]
+        },
+        "config": {
+          "experts": 4,
+          "intermediate": 512,
+          "latent": 256,
+          "top_k": 2
+        },
+        "gate": "open",
+        "kind": "latentmoe",
+        "name": "latent_moe"
+      },
+      {
+        "attach_layers": {
+          "12": [
+            1,
+            5
+          ],
+          "36": [
+            2,
+            18
+          ]
+        },
+        "config": {
+          "ngram": 3,
+          "table_size": 4096
+        },
+        "gate": "open",
+        "kind": "engram",
+        "name": "engram"
+      },
+      {
+        "attach_layers": {
+          "12": [
+            4,
+            10
+          ],
+          "36": [
+            7,
+            25
+          ]
+        },
+        "config": {
+          "rank": 4
+        },
+        "gate": "open",
+        "kind": "hypernetwork",
+        "name": "hypernetwork"
+      },
+      {
+        "attach_layers": {
+          "12": [
+            6,
+            8
+          ],
+          "36": [
+            15,
+            21
+          ]
+        },
+        "config": {
+          "loops": 2
+        },
+        "gate": "open",
+        "kind": "looped",
+        "name": "looped_depth"
+      },
+      {
+        "attach_layers": {
+          "12": [
+            8
+          ],
+          "36": [
+            20
+          ]
+        },
+        "config": {
+          "heads": 4
+        },
+        "gate": "open",
+        "kind": "cross_attention",
+        "name": "cross_attention"
+      },
+      {
+        "attach_layers": {
+          "12": [
+            9
+          ],
+          "36": [
+            26
+          ]
+        },
+        "config": {
+          "concept_dim": 1024
+        },
+        "gate": "open",
+        "kind": "concept",
+        "name": "concept"
+      },
+      {
+        "attach_layers": {
+          "12": [
+            10
+          ],
+          "36": [
+            29
+          ]
+        },
+        "config": {
+          "steps": 2,
+          "vocab_size": 512
+        },
+        "gate": "open",
+        "kind": "diffusion",
+        "name": "diffusion"
+      },
+      {
+        "attach_layers": {
+          "12": [
+            11
+          ],
+          "36": [
+            31
+          ]
+        },
+        "config": {
+          "projection": 256
+        },
+        "gate": "open",
+        "kind": "jepa",
+        "name": "jepa"
+      },
+      {
+        "attach_layers": {
+          "12": [
+            2,
+            6
+          ],
+          "36": [
+            3,
+            12,
+            24,
+            33
+          ]
+        },
+        "config": {},
+        "gate": "open",
+        "kind": "liquid",
+        "name": "liquid",
+        "experimental": true
+      },
+      {
+        "attach_layers": {
+          "12": [
+            2,
+            6
+          ],
+          "36": [
+            3,
+            12,
+            24,
+            33
+          ]
+        },
+        "config": {
+          "heads": 4,
+          "kernel": "gdn"
+        },
+        "gate": "open",
+        "kind": "recurrent",
+        "name": "recurrent",
+        "experimental": true
+      }
+    ],
+    "name": "bubba-ultra-hybrid",
+    "parameter_budget": {
+      "core_1.785b": 1785312768,
+      "core_154m": 154159872,
+      "measured_by": "count_parameters(model) sums model.state_dict(); core counts include every RMSNorm weight",
+      "note": "the original 19.6M sidecar estimate for the 154M preset was superseded by this measured graph; concept, diffusion and JEPA are training-only auxiliaries: discarded at inference, so excluded from the inference FLOP budget but still instantiated and counted in the state dict.",
+      "release_budget_excludes": [
+        "concept",
+        "diffusion",
+        "jepa"
+      ],
+      "sidecar_overhead": {
+        "1.785b": 0.0571,
+        "154m": 0.2324
+      },
+      "sidecars_1.785b": 101910049,
+      "sidecars_154m": 35816731,
+      "total_1.785b": 1887222817,
+      "total_154m": 189976603
+    },
+    "policy": {
+      "core_baseline": "the dense core is the reference; with every gate closed the full graph is bit-exact to it",
+      "gate_policy": "every one of the 11 sidecars present in this folder is open at alpha 1.0 and its weights are untrained; liquid and recurrent are experimental and are off by default through disabled_sidecars, so 9 sidecars run on load; the closed-gate template lives in configs/architecture-release.json and this export does not carry that state",
+      "promotion": "a family is promoted only when it beats the core at matched active FLOPs",
+      "runtime_activation": "manifest only; module placement is never decided ad hoc at runtime"
+    },
+    "version": "0.1.0"
+  },
+  "auto_map": {
+    "AutoConfig": "configuration_bubba.BubbaHFConfig",
+    "AutoModelForCausalLM": "modeling_bubba.BubbaHFForCausalLM"
+  },
+  "closed_gate": false,
+  "context_length": 262144,
+  "dtype": "bfloat16",
+  "families": [
+    "moe",
+    "latent_moe",
+    "engram",
+    "hypernetwork",
+    "looped_depth",
+    "cross_attention",
+    "concept",
+    "diffusion",
+    "jepa",
+    "liquid",
+    "recurrent"
+  ],
+  "files": {
+    "README.md": "930a32b97e8184a4b1d92256d099d4fc00d68697a4598a4e6c6e1a79ff113f7c",
+    "chat_template.jinja": "efc39208872e93667296bbc8d8843ad9b735ab7e4e8f36d3ca9002a3f581994f",
+    "config.json": "ea09565b88b28abc11e4cbde313f7aa2e7328bb7c59a46d6390e15888e6deded",
+    "configuration_bubba.py": "ac0d33cb725d9759ef9eca187584abae0fe4e7253bb556291cfcfa8947787d83",
+    "generation_config.json": "797b1720a5e6d1045e29dc37f552eae9c3b6966e18831a80b786413b038e08cd",
+    "modeling_bubba.py": "ae04c6f5ff035d15edfe28a4a03a08a6aac98984d3fef2cfb664de1f9b5dfe66",
+    "tokenizer.json": "13161d88754aa796156740f579128a61331bb177f28e1f61c76e274823fdfc33",
+    "tokenizer_config.json": "f9da1038098b9139c792b636ae977c342233fccc3e0d88c14a0058254ef6d6f5"
+  },
+  "gates": "open",
+  "gates_state": {
+    "disabled": [
+      "liquid",
+      "recurrent"
+    ],
+    "enabled": true,
+    "gates": {
+      "concept": [
+        1.0
+      ],
+      "cross_attention": [
+        1.0
+      ],
+      "diffusion": [
+        1.0
+      ],
+      "engram": [
+        1.0,
+        1.0
+      ],
+      "hypernetwork": [
+        1.0,
+        1.0
+      ],
+      "jepa": [
+        1.0
+      ],
+      "latent_moe": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "liquid": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "looped_depth": [
+        1.0,
+        1.0
+      ],
+      "moe": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "recurrent": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "names": [
+      "moe",
+      "latent_moe",
+      "engram",
+      "hypernetwork",
+      "looped_depth",
+      "cross_attention",
+      "concept",
+      "diffusion",
+      "jepa",
+      "liquid",
+      "recurrent"
+    ],
+    "open_count": 9
+  },
+  "model": "Bubba-Core-1.785B",
+  "model_vocab_size": 65536,
+  "parameters": 1887222817,
+  "preset": "core-1.785b",
+  "random_init": true,
+  "sidecar_training": "untrained",
+  "runtime_files": [
+    "configuration_bubba.py",
+    "modeling_bubba.py"
+  ],
+  "runtime_package": "embedded",
+  "seed": 0,
+  "self_contained": true,
+  "source_checkpoint": null,
+  "tokenizer": "<repo-root>\\checkpoints\\tokenizer-65k",
+  "tokenizer_hash": "13161d88754aa796156740f579128a61331bb177f28e1f61c76e274823fdfc33",
+  "tokenizer_vocab_size": 65536,
+  "transformers_version": "5.5.4",
+  "untrained": true,
+  "experimental_sidecars": [
+    "liquid",
+    "recurrent"
+  ],
+  "disabled_sidecars": [
+    "liquid",
+    "recurrent"
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "count": 19,
+  "families": [
+    {
+      "id": 1,
+      "implementation": "BubbaModel",
+      "kind": "core",
+      "manifest_name": null,
+      "name": "dense_decoder",
+      "note": "",
+      "training": "reference"
+    },
+    {
+      "id": 2,
+      "implementation": "BubbaForCausalLM.encode",
+      "kind": "mode",
+      "manifest_name": null,
+      "name": "encoder_only",
+      "note": "bidirectional attention; non-causal by design",
+      "training": "active"
+    },
+    {
+      "id": 3,
+      "implementation": "SourceEncoder + CrossAttentionBridge",
+      "kind": "mode",
+      "manifest_name": "cross_attention",
+      "name": "encoder_decoder",
+      "note": "the shipped cross_attention bridge runs in self-attention mode: encoder_decoder is false in every config, so SourceEncoder is never built",
+      "training": "inactive"
+    },
+    {
+      "id": 4,
+      "implementation": "BubbaAttention(mode=sparse)",
+      "kind": "mode",
+      "manifest_name": null,
+      "name": "sparse_attention",
+      "note": "",
+      "training": "active"
+    },
+    {
+      "id": 5,
+      "implementation": "MoE",
+      "kind": "sidecar",
+      "manifest_name": "moe",
+      "name": "moe",
+      "note": "present; trained in the user's Unsloth run, not by this repo",
+      "training": "user_trained"
+    },
+    {
+      "id": 6,
+      "implementation": "LatentMoE",
+      "kind": "sidecar",
+      "manifest_name": "latent_moe",
+      "name": "latent_moe",
+      "note": "present; trained in the user's Unsloth run, not by this repo",
+      "training": "user_trained"
+    },
+    {
+      "id": 7,
+      "implementation": "Engram",
+      "kind": "sidecar",
+      "manifest_name": "engram",
+      "name": "engram",
+      "note": "",
+      "training": "active"
+    },
+    {
+      "id": 8,
+      "implementation": "Mamba3Core",
+      "kind": "kernel",
+      "manifest_name": "recurrent",
+      "name": "mamba3",
+      "note": "",
+      "training": "active"
+    },
+    {
+      "id": 9,
+      "implementation": "RWKV7Core",
+      "kind": "kernel",
+      "manifest_name": "recurrent",
+      "name": "rwkv7",
+      "note": "",
+      "training": "active"
+    },
+    {
+      "id": 10,
+      "implementation": "RetNetCore",
+      "kind": "kernel",
+      "manifest_name": "recurrent",
+      "name": "retnet",
+      "note": "",
+      "training": "active"
+    },
+    {
+      "id": 11,
+      "implementation": "GatedDeltaNetCore",
+      "kind": "kernel",
+      "manifest_name": "recurrent",
+      "name": "gated_deltanet",
+      "note": "",
+      "training": "active"
+    },
+    {
+      "id": 12,
+      "implementation": "BubbaModel(hybrid_layers)",
+      "kind": "layout",
+      "manifest_name": null,
+      "name": "hybrid_layout",
+      "note": "",
+      "training": "active"
+    },
+    {
+      "id": 13,
+      "implementation": "LSTMCore",
+      "kind": "kernel",
+      "manifest_name": "recurrent",
+      "name": "lstm",
+      "note": "lower-bound control",
+      "training": "control"
+    },
+    {
+      "id": 14,
+      "implementation": "HNetFrontend",
+      "kind": "frontend",
+      "manifest_name": null,
+      "name": "hnet",
+      "note": "optional byte front end",
+      "training": "active"
+    },
+    {
+      "id": 15,
+      "implementation": "BubbaModel(loop_layers)",
+      "kind": "execution",
+      "manifest_name": null,
+      "name": "looped_core",
+      "note": "core layer-repeat mode; loop_layers is empty in every shipped config. The shipped looped_depth sidecar is a separate release sidecar, not this mode",
+      "training": "disabled"
+    },
+    {
+      "id": 16,
+      "implementation": "DiffusionRefiner",
+      "kind": "sidecar",
+      "manifest_name": "diffusion",
+      "name": "diffusion",
+      "note": "",
+      "training": "active"
+    },
+    {
+      "id": 17,
+      "implementation": "ConceptHead",
+      "kind": "sidecar",
+      "manifest_name": "concept",
+      "name": "concept",
+      "note": "",
+      "training": "active"
+    },
+    {
+      "id": 18,
+      "implementation": "LiquidFilter",
+      "kind": "sidecar",
+      "manifest_name": "liquid",
+      "name": "liquid",
+      "note": "",
+      "training": "active"
+    },
+    {
+      "id": 19,
+      "implementation": "JEPAHead",
+      "kind": "sidecar",
+      "manifest_name": "jepa",
+      "name": "jepa",
+      "note": "",
+      "training": "active"
+    }
+  ],
+  "sidecar_count": 11,
+  "sidecars": [
+    {
+      "family": "moe",
+      "kind": "moe",
+      "name": "moe",
+      "note": ""
+    },
+    {
+      "family": "latent_moe",
+      "kind": "latentmoe",
+      "name": "latent_moe",
+      "note": ""
+    },
+    {
+      "family": "engram",
+      "kind": "engram",
+      "name": "engram",
+      "note": ""
+    },
+    {
+      "family": null,
+      "kind": "hypernetwork",
+      "name": "hypernetwork",
+      "note": "release sidecar; not one of the 19 blueprint families"
+    },
+    {
+      "family": null,
+      "kind": "looped",
+      "name": "looped_depth",
+      "note": "release sidecar; distinct from the disabled looped_core mode"
+    },
+    {
+      "family": "encoder_decoder",
+      "kind": "cross_attention",
+      "name": "cross_attention",
+      "note": "self-attention mode in every shipped config"
+    },
+    {
+      "family": "concept",
+      "kind": "concept",
+      "name": "concept",
+      "note": ""
+    },
+    {
+      "family": "diffusion",
+      "kind": "diffusion",
+      "name": "diffusion",
+      "note": ""
+    },
+    {
+      "family": "jepa",
+      "kind": "jepa",
+      "name": "jepa",
+      "note": ""
+    },
+    {
+      "family": "liquid",
+      "kind": "liquid",
+      "name": "liquid",
+      "note": ""
+    },
+    {
+      "family": "gated_deltanet",
+      "kind": "recurrent",
+      "name": "recurrent",
+      "note": "one weight block shared by the five recurrent kernels; the exported kernel is gdn"
+    }
+  ]
+}

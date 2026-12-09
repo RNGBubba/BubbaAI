@@ -1,0 +1,211 @@
+{
+  "schema": "bubba.architecture/1",
+  "schema_version": 1,
+  "name": "bubba-ultra-hybrid-non-moe",
+  "version": "0.1.0",
+  "describes": "the 9-sidecar non-MoE release graph as a closed-gate template; the shipped exports open their gates and say so in their own config.json",
+  "variant": "non-moe",
+  "policy": {
+    "core_baseline": "the dense core is the reference; with every gate closed the full graph is bit-exact to it",
+    "gate_policy": "this file is the closed-gate template: all 9 sidecars are present and every gate starts shut. A shipped export overrides it; read the export's own config.json for the state that folder carries",
+    "promotion": "a family is promoted only when it beats the core at matched active FLOPs",
+    "runtime_activation": "manifest only; module placement is never decided ad hoc at runtime"
+  },
+  "parameter_budget": {
+    "core_154m": 154159872,
+    "core_1.785b": 1785312768,
+    "sidecars_154m": 35816731,
+    "sidecars_1.785b": 71228954,
+    "total_154m": 189976603,
+    "total_1.785b": 1856541722,
+    "measured_by": "count_parameters(model) sums model.state_dict(); core counts include every RMSNorm weight",
+    "sidecar_overhead": {
+      "154m": 0.2324,
+      "1.785b": 0.0399
+    },
+    "release_budget_excludes": [],
+    "flops_budget": {
+      "counted_modules": [
+        "engram",
+        "hypernetwork",
+        "looped_depth",
+        "cross_attention",
+        "concept",
+        "diffusion",
+        "jepa",
+        "liquid",
+        "recurrent"
+      ],
+      "excluded": [],
+      "note": "every module in this folder is counted in the inference FLOP budget when its gate is open; concept, diffusion and JEPA are instantiated and their forward paths run, so they are no longer excluded (FS-09)"
+    },
+    "note": "sidecar totals are the sum of the modules present in this folder; every module is instantiated and its forward path runs when its gate is open, so all of them are counted here and in the FLOP budget."
+  },
+  "status": {
+    "154m": "built and gated; checkpoints are interface/export fixtures, not release-quality training evidence",
+    "1.785b": "shipped as exports/bubba-1_785b-256k-non-moe: 9 sidecars, gates open, weights untrained",
+    "release_subset": "9 of the 11 release sidecars; moe and latent_moe are absent from this folder"
+  },
+  "modules": [
+    {
+      "name": "engram",
+      "kind": "engram",
+      "attach_layers": {
+        "12": [
+          1,
+          5
+        ],
+        "36": [
+          2,
+          18
+        ]
+      },
+      "gate": "open",
+      "config": {
+        "table_size": 4096,
+        "ngram": 3
+      }
+    },
+    {
+      "name": "hypernetwork",
+      "kind": "hypernetwork",
+      "attach_layers": {
+        "12": [
+          4,
+          10
+        ],
+        "36": [
+          7,
+          25
+        ]
+      },
+      "gate": "open",
+      "config": {
+        "rank": 4
+      }
+    },
+    {
+      "name": "looped_depth",
+      "kind": "looped",
+      "attach_layers": {
+        "12": [
+          6,
+          8
+        ],
+        "36": [
+          15,
+          21
+        ]
+      },
+      "gate": "open",
+      "config": {
+        "loops": 2
+      }
+    },
+    {
+      "name": "cross_attention",
+      "kind": "cross_attention",
+      "attach_layers": {
+        "12": [
+          8
+        ],
+        "36": [
+          20
+        ]
+      },
+      "gate": "open",
+      "config": {
+        "heads": 4
+      }
+    },
+    {
+      "name": "concept",
+      "kind": "concept",
+      "attach_layers": {
+        "12": [
+          9
+        ],
+        "36": [
+          26
+        ]
+      },
+      "gate": "open",
+      "config": {
+        "concept_dim": 1024
+      }
+    },
+    {
+      "name": "diffusion",
+      "kind": "diffusion",
+      "attach_layers": {
+        "12": [
+          10
+        ],
+        "36": [
+          29
+        ]
+      },
+      "gate": "open",
+      "config": {
+        "vocab_size": 512,
+        "steps": 2
+      }
+    },
+    {
+      "name": "jepa",
+      "kind": "jepa",
+      "attach_layers": {
+        "12": [
+          11
+        ],
+        "36": [
+          31
+        ]
+      },
+      "gate": "open",
+      "config": {
+        "projection": 256
+      }
+    },
+    {
+      "name": "liquid",
+      "kind": "liquid",
+      "attach_layers": {
+        "12": [
+          2,
+          6
+        ],
+        "36": [
+          3,
+          12,
+          24,
+          33
+        ]
+      },
+      "gate": "open",
+      "config": {}
+    },
+    {
+      "name": "recurrent",
+      "kind": "recurrent",
+      "attach_layers": {
+        "12": [
+          2,
+          6
+        ],
+        "36": [
+          3,
+          12,
+          24,
+          33
+        ]
+      },
+      "gate": "open",
+      "config": {
+        "kernel": "gdn",
+        "heads": 4
+      }
+    }
+  ],
+  "note": "Variant of architecture-release.json that describes the shipped exports/bubba-1_785b-256k-non-moe folder: 9 sidecars, no moe and no latent_moe, every present gate open at alpha 1.0, weights untrained."
+}

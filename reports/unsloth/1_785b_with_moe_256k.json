@@ -1,0 +1,42 @@
+{
+  "call": "FastModel.from_pretrained(load_in_4bit=True, dtype=torch.bfloat16)",
+  "cuda": true,
+  "expected_shape": [
+    1,
+    12,
+    65536
+  ],
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "input_shape": [
+    1,
+    12
+  ],
+  "load_in_4bit": true,
+  "load_seconds": 10.178,
+  "logits_dtype": "torch.bfloat16",
+  "logits_finite": true,
+  "logits_shape": [
+    1,
+    12,
+    65536
+  ],
+  "logits_to_keep": null,
+  "lora_coverage_ok": true,
+  "max_seq_length": 262144,
+  "model": "exports/bubba-1_785b-256k-with-moe",
+  "moe_router_parameters": 21568,
+  "moe_trainable_parameters": 333888,
+  "peak_vram_gb": 3.574,
+  "peft_call": "FastModel.get_peft_model(r=8, target_modules='auto')",
+  "sidecar_trainable_parameters": 2060552,
+  "sidecar_trainable_tensors": 143,
+  "status": "ok",
+  "target_modules": "auto",
+  "tokenizer_class": "TokenizersBackend",
+  "torch": "2.14.1+cu132",
+  "total_parameters": 1896428841,
+  "trainable_parameters": 13930760,
+  "training": false,
+  "unsloth": "2026.12.3",
+  "wall_seconds": 29.399
+}

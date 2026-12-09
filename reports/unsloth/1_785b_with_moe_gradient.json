@@ -1,0 +1,54 @@
+{
+  "backward": true,
+  "checks": {
+    "all_finite": true,
+    "attention_gradients": true,
+    "loss_finite": true,
+    "moe_gradients": true,
+    "sidecar_gradients": true
+  },
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "gradient_all": {
+    "abs_sum": 6047.739908547344,
+    "finite": true,
+    "grad_tensors": 642,
+    "non_zero_grad_tensors": 321
+  },
+  "gradient_attention": {
+    "abs_sum": 1629.551958501339,
+    "finite": true,
+    "grad_tensors": 294,
+    "non_zero_grad_tensors": 147
+  },
+  "gradient_moe": {
+    "abs_sum": 2.223285853251582,
+    "finite": true,
+    "grad_tensors": 52,
+    "non_zero_grad_tensors": 26
+  },
+  "gradient_sidecar": {
+    "abs_sum": 122.14638868087786,
+    "finite": true,
+    "grad_tensors": 138,
+    "non_zero_grad_tensors": 69
+  },
+  "gradient_smoke": true,
+  "input_shape": [
+    1,
+    16
+  ],
+  "loss": 11.554399490356445,
+  "loss_finite": true,
+  "model": "exports/bubba-1_785b-256k-with-moe",
+  "moe_present": true,
+  "optimizer": false,
+  "peak_vram_gb": 3.661,
+  "saved": false,
+  "status": "ok",
+  "torch": "2.14.1+cu132",
+  "trainable_parameters": 13930760,
+  "training": false,
+  "unsloth": "2026.12.3",
+  "wall_seconds": 31.02,
+  "weight_update": false
+}

@@ -1,0 +1,55 @@
+{
+  "claim": "A two-layer mean-aggregation GCN beats a structural/feature control on held-out community-graph edges.",
+  "command": ".venv/Scripts/python.exe scripts/run_gnn_experiment.py",
+  "control": "degree + common-neighbour + Adamic-Adar + Jaccard + preferential attachment + raw node features",
+  "data": {
+    "communities": 6,
+    "edges": 186,
+    "features": 8,
+    "name": "deterministic homophilous community graph",
+    "nodes": 60
+  },
+  "device": "CPU/numpy",
+  "generated_at": "2026-12-07T01:20:33Z",
+  "graph_store_export": {
+    "edges": 2,
+    "node_types": 2,
+    "nodes": 3,
+    "queryable": {
+      "edges": 2,
+      "nodes": 3
+    },
+    "resolved_alice": true
+  },
+  "limitations": [
+    "The default graph is synthetic; it tests the experiment code, not a trained model's graph quality.",
+    "Message passing is fixed mean aggregation; the only learned parameters are the two linear transforms and the edge head.",
+    "Node embeddings come from a transductive split; no inductive node test is claimed.",
+    "Node classification is reported but is near chance on this synthetic split; edge and relation results are the supported claims.",
+    "The GraphStore export is exercised separately and is not claimed to be a benchmark result.",
+    "The actual GraphStore export is a three-node smoke fixture, not an edge-prediction benchmark."
+  ],
+  "llm_training": false,
+  "metrics": {
+    "control_edge_accuracy": 0.660714,
+    "control_edge_auc": 0.712691,
+    "gnn_edge_accuracy": 0.723214,
+    "gnn_edge_auc": 0.794324,
+    "gnn_minus_control_auc": 0.081633,
+    "gnn_node_accuracy": 0.2,
+    "gnn_relation_accuracy": 0.517857,
+    "gnn_relation_classes": 6
+  },
+  "optimizer": "numpy gradient descent for the synthetic GNN fit",
+  "relation_label_provenance": "synthetic labels: (community_src + community_dst) % communities; not semantic relation extraction",
+  "result": "positive",
+  "samples": {
+    "test_neg": 56,
+    "test_pos": 56,
+    "train_neg": 130,
+    "train_pos": 130
+  },
+  "seed": 0,
+  "training": "gnn_experiment_only_on_synthetic_edges",
+  "weight_writes": false
+}

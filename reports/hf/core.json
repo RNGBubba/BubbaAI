@@ -1,0 +1,242 @@
+{
+  "checks": {
+    "auto_model": {
+      "class_name": "BubbaHFForCausalLM",
+      "ok": true
+    },
+    "auto_tokenizer": {
+      "ok": true,
+      "tokenizer": "TokenizersBackend"
+    },
+    "bounded_logits": {
+      "ok": true,
+      "shape": [
+        1,
+        1,
+        65536
+      ]
+    },
+    "bus_gate_state": {
+      "expected_families": [],
+      "loaded_families": [],
+      "ok": true,
+      "open_count": 0
+    },
+    "closed_or_selected_logits_bit_exact": {
+      "max_abs_diff": 0.0,
+      "ok": true
+    },
+    "config_built_gate_state": {
+      "expected": 0,
+      "ok": true,
+      "open_count": 0
+    },
+    "config_contract": {
+      "architectures": [
+        "BubbaHFForCausalLM"
+      ],
+      "auto_map": {
+        "AutoConfig": "configuration_bubba.BubbaHFConfig",
+        "AutoModelForCausalLM": "modeling_bubba.BubbaHFForCausalLM"
+      },
+      "ok": true
+    },
+    "finite_weights": {
+      "ok": true
+    },
+    "forward_logits": {
+      "expected": [
+        1,
+        10,
+        65536
+      ],
+      "ok": true,
+      "shape": [
+        1,
+        10,
+        65536
+      ]
+    },
+    "generation_config_loaded": {
+      "eos_token_id": 2,
+      "ok": true,
+      "pad_token_id": 0
+    },
+    "generation_step": {
+      "ok": true,
+      "shape": [
+        1,
+        11
+      ]
+    },
+    "gradient_checkpointing_toggle": {
+      "disabled": true,
+      "enabled": true,
+      "ok": true
+    },
+    "labels_loss": {
+      "loss": 8.034098625183105,
+      "ok": true
+    },
+    "prepare_inputs_for_generation": {
+      "keys": [
+        "attention_mask",
+        "input_ids",
+        "use_cache"
+      ],
+      "ok": true
+    },
+    "required_files": {
+      "missing": [],
+      "ok": true,
+      "shards": [
+        "model.safetensors"
+      ]
+    },
+    "self_contained_child_load": {
+      "child": {
+        "finite": true,
+        "logits_shape": [
+          1,
+          4,
+          65536
+        ],
+        "model": "BubbaHFForCausalLM",
+        "tokenizer": "TokenizersBackend"
+      },
+      "ok": true
+    },
+    "self_contained_shims": {
+      "ok": true,
+      "shims": [
+        "configuration_bubba.py",
+        "modeling_bubba.py"
+      ]
+    },
+    "state_dict_bit_exact": {
+      "ok": true,
+      "unequal": []
+    },
+    "state_dict_keys": {
+      "missing": [],
+      "ok": true,
+      "unexpected": []
+    },
+    "tie_weights_call": {
+      "ok": true
+    },
+    "tied_embeddings": {
+      "input": "Embedding",
+      "ok": true,
+      "output": "Embedding"
+    },
+    "tokenizer_parity": {
+      "ok": true,
+      "samples": [
+        {
+          "equal": true,
+          "hf": [
+            822,
+            3638,
+            7177,
+            7108,
+            8183,
+            1500,
+            380,
+            8462,
+            7935,
+            23
+          ],
+          "native": [
+            822,
+            3638,
+            7177,
+            7108,
+            8183,
+            1500,
+            380,
+            8462,
+            7935,
+            23
+          ],
+          "text": "The quick brown fox jumps over the lazy dog."
+        },
+        {
+          "equal": true,
+          "hf": [
+            523,
+            1362,
+            17,
+            294,
+            21,
+            989,
+            531,
+            285,
+            384,
+            989,
+            427,
+            386,
+            208
+          ],
+          "native": [
+            523,
+            1362,
+            17,
+            294,
+            21,
+            989,
+            531,
+            285,
+            384,
+            989,
+            427,
+            386,
+            208
+          ],
+          "text": "def forward(self, x):\n    return x + 1\n"
+        },
+        {
+          "equal": true,
+          "hf": [
+            901,
+            780,
+            2180,
+            35,
+            528,
+            42,
+            2994
+          ],
+          "native": [
+            901,
+            780,
+            2180,
+            35,
+            528,
+            42,
+            2994
+          ],
+          "text": "Memory pass integrity: PASS"
+        }
+      ]
+    },
+    "tokenizer_vocab_within_model": {
+      "exact": false,
+      "model_vocab": 65536,
+      "ok": true,
+      "tokenizer_vocab": 9076
+    },
+    "unsloth_desktop_contract": {
+      "config_transformers_version": "5.5.4",
+      "manifest_transformers_version": "5.5.4",
+      "model_max_length": 262144,
+      "ok": true,
+      "tokenizer_has_tokenizer_file": false,
+      "tokenizer_max_length": 262144
+    }
+  },
+  "dtype": "float32",
+  "model": "<repo-root>\\exports\\bubba-154m-hf",
+  "native_checkpoint": "<repo-root>\\checkpoints\\core-154m\\step_0000120",
+  "status": "ok",
+  "wall_seconds": 13.958
+}

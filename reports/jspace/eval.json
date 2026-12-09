@@ -1,0 +1,84 @@
+{
+  "generated_at": "2026-12-09T01:38:42+00:00",
+  "model": {
+    "layers": 4,
+    "hidden_size": 64,
+    "vocab_size": 512,
+    "sidecars": false,
+    "weights": "random, untrained"
+  },
+  "prompts": [
+    {
+      "tokens": 6,
+      "input_sha256": "5f544d51f4618ae3c5c6bcc2bbb9a8f64f63585665c1440d3075790d5e00ccbd",
+      "lens_top1": 6,
+      "model_top1": 6,
+      "matches_model": true,
+      "stability": 1.0
+    },
+    {
+      "tokens": 5,
+      "input_sha256": "77a25155559b9e1d904af11faf3296e3cc0e3ba62d073c4e1255c7e08fa6885d",
+      "lens_top1": 152,
+      "model_top1": 152,
+      "matches_model": true,
+      "stability": 0.25
+    },
+    {
+      "tokens": 7,
+      "input_sha256": "0187962636b79c2522e5948d115970ce9c106383eb769c2bf7ea898e4e4a9330",
+      "lens_top1": 18,
+      "model_top1": 18,
+      "matches_model": true,
+      "stability": 1.0
+    }
+  ],
+  "lens": {
+    "layers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "stability": {
+      "runs": 3,
+      "mean": 0.75,
+      "min": 0.25,
+      "max": 1.0
+    }
+  },
+  "jacobian": {
+    "layer": 0,
+    "target_token": 7,
+    "position": 6,
+    "rows": 6,
+    "shape": [
+      64
+    ],
+    "norm": 2.994811773300171,
+    "method": "autograd-exact-row-averaged",
+    "approximation": "mean of exact autograd rows for one target token; not a full Jacobian",
+    "prompt_sha256s": [
+      "5f544d51f4618ae3c5c6bcc2bbb9a8f64f63585665c1440d3075790d5e00ccbd",
+      "77a25155559b9e1d904af11faf3296e3cc0e3ba62d073c4e1255c7e08fa6885d",
+      "0187962636b79c2522e5948d115970ce9c106383eb769c2bf7ea898e4e4a9330"
+    ],
+    "seeds": [
+      0,
+      1
+    ],
+    "extra": {},
+    "file": "reports/jspace/jacobian_L0_T7.npz"
+  },
+  "gate7": {
+    "pass": true,
+    "checks": {
+      "lens_matches_the_model_head": true,
+      "stability_in_range": true,
+      "jacobian_row_nonzero": true,
+      "jacobian_saved": true,
+      "matrix_rows_match_prompts_and_seeds": true
+    },
+    "claim": "logit lens + one averaged exact Jacobian row + additive steering with a matched random control; no averaged J-lens"
+  }
+}

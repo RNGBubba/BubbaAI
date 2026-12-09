@@ -1,0 +1,127 @@
+{
+  "schema": "bubba.architecture/1",
+  "schema_version": 1,
+  "name": "bubba-ultra-hybrid",
+  "version": "0.1.0",
+  "describes": "the 11-sidecar MoE release graph as a closed-gate template; the shipped exports open their gates and say so in their own config.json",
+  "variant": "with-moe",
+  "policy": {
+    "core_baseline": "the dense core is the reference; with every gate closed the full graph is bit-exact to it",
+    "gate_policy": "this file is the closed-gate template: all 11 sidecars are present and every gate starts shut. A shipped export overrides it; read the export's own config.json for the state that folder carries",
+    "promotion": "a family is promoted only when it beats the core at matched active FLOPs",
+    "runtime_activation": "manifest only; module placement is never decided ad hoc at runtime"
+  },
+  "parameter_budget": {
+    "core_154m": 154159872,
+    "core_1.785b": 1785312768,
+    "sidecars_154m": 35816731,
+    "sidecars_1.785b": 101910049,
+    "total_154m": 189976603,
+    "total_1.785b": 1887222817,
+    "measured_by": "count_parameters(model) sums model.state_dict(); core counts include every RMSNorm weight",
+    "sidecar_overhead": {"154m": 0.2324, "1.785b": 0.0571},
+    "release_budget_excludes": [],
+    "flops_budget": {
+      "counted_modules": [
+        "moe",
+        "latent_moe",
+        "engram",
+        "hypernetwork",
+        "looped_depth",
+        "cross_attention",
+        "concept",
+        "diffusion",
+        "jepa",
+        "liquid",
+        "recurrent"
+      ],
+      "excluded": [],
+      "note": "every module in modules[] is counted in the inference FLOP budget when its gate is open; concept, diffusion and JEPA are instantiated and their forward paths run, so they are no longer excluded (FS-09)"
+    },
+    "note": "the original 19.6M sidecar estimate for the 154M preset was superseded by this measured graph; every module is instantiated and its forward path runs when its gate is open, so all of them are counted in the state dict and in the FLOP budget."
+  },
+  "status": {
+    "154m": "built and gated; checkpoints are interface/export fixtures, not release-quality training evidence",
+    "1.785b": "built and parameter-measured on meta only; not trained locally: it needs the offloaded multi-GPU run",
+    "release_subset": "11 of the blueprint's 19 candidate families; the rest are deferred alternatives"
+  },
+  "modules": [
+    {
+      "name": "moe",
+      "kind": "moe",
+      "attach_layers": {"12": [2, 6, 9], "36": [3, 12, 24, 33]},
+      "gate": "closed",
+      "config": {"experts": 4, "top_k": 2, "shared": true, "intermediate": 1024}
+    },
+    {
+      "name": "latent_moe",
+      "kind": "latentmoe",
+      "attach_layers": {"12": [3, 7], "36": [4, 13, 27]},
+      "gate": "closed",
+      "config": {"latent": 256, "experts": 4, "top_k": 2, "intermediate": 512}
+    },
+    {
+      "name": "engram",
+      "kind": "engram",
+      "attach_layers": {"12": [1, 5], "36": [2, 18]},
+      "gate": "closed",
+      "config": {"table_size": 4096, "ngram": 3}
+    },
+    {
+      "name": "hypernetwork",
+      "kind": "hypernetwork",
+      "attach_layers": {"12": [4, 10], "36": [7, 25]},
+      "gate": "closed",
+      "config": {"rank": 4}
+    },
+    {
+      "name": "looped_depth",
+      "kind": "looped",
+      "attach_layers": {"12": [6, 8], "36": [15, 21]},
+      "gate": "closed",
+      "config": {"loops": 2}
+    },
+    {
+      "name": "cross_attention",
+      "kind": "cross_attention",
+      "attach_layers": {"12": [8], "36": [20]},
+      "gate": "closed",
+      "config": {"heads": 4}
+    },
+    {
+      "name": "concept",
+      "kind": "concept",
+      "attach_layers": {"12": [9], "36": [26]},
+      "gate": "closed",
+      "config": {"concept_dim": 1024}
+    },
+    {
+      "name": "diffusion",
+      "kind": "diffusion",
+      "attach_layers": {"12": [10], "36": [29]},
+      "gate": "closed",
+      "config": {"vocab_size": 512, "steps": 2}
+    },
+    {
+      "name": "jepa",
+      "kind": "jepa",
+      "attach_layers": {"12": [11], "36": [31]},
+      "gate": "closed",
+      "config": {"projection": 256}
+    },
+    {
+      "name": "liquid",
+      "kind": "liquid",
+      "attach_layers": {"12": [2, 6], "36": [3, 12, 24, 33]},
+      "gate": "closed",
+      "config": {}
+    },
+    {
+      "name": "recurrent",
+      "kind": "recurrent",
+      "attach_layers": {"12": [2, 6], "36": [3, 12, 24, 33]},
+      "gate": "closed",
+      "config": {"kernel": "gdn", "heads": 4}
+    }
+  ]
+}

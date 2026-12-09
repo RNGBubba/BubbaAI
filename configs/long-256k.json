@@ -1,0 +1,21 @@
+{
+  "model_type": "bubba_core",
+  "name": "Bubba-Core-1.785B-256K",
+  "hidden_size": 1536,
+  "intermediate_size": 8960,
+  "num_hidden_layers": 36,
+  "num_attention_heads": 12,
+  "num_key_value_heads": 2,
+  "head_dim": 128,
+  "vocab_size": 65536,
+  "max_position_embeddings": 262144,
+  "rope_theta": 1000000.0,
+  "rope_scaling": null,
+  "rms_norm_eps": 1e-06,
+  "hidden_act": "silu",
+  "tie_word_embeddings": true,
+  "attention_dropout": 0.0,
+  "initializer_range": 0.02,
+  "dtype": "bfloat16",
+  "kv_cache_dtype": "auto"
+}

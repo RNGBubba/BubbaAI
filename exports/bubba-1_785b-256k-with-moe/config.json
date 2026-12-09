@@ -1,0 +1,404 @@
+{
+  "architecture": {
+    "modules": [
+      {
+        "attach_layers": {
+          "12": [
+            2,
+            6,
+            9
+          ],
+          "36": [
+            3,
+            12,
+            24,
+            33
+          ]
+        },
+        "config": {
+          "experts": 4,
+          "intermediate": 1024,
+          "shared": true,
+          "top_k": 2
+        },
+        "gate": "open",
+        "kind": "moe",
+        "name": "moe"
+      },
+      {
+        "attach_layers": {
+          "12": [
+            3,
+            7
+          ],
+          "36": [
+            4,
+            13,
+            27
+          ]
+        },
+        "config": {
+          "experts": 4,
+          "intermediate": 512,
+          "latent": 256,
+          "top_k": 2
+        },
+        "gate": "open",
+        "kind": "latentmoe",
+        "name": "latent_moe"
+      },
+      {
+        "attach_layers": {
+          "12": [
+            1,
+            5
+          ],
+          "36": [
+            2,
+            18
+          ]
+        },
+        "config": {
+          "ngram": 3,
+          "table_size": 4096
+        },
+        "gate": "open",
+        "kind": "engram",
+        "name": "engram"
+      },
+      {
+        "attach_layers": {
+          "12": [
+            4,
+            10
+          ],
+          "36": [
+            7,
+            25
+          ]
+        },
+        "config": {
+          "rank": 4
+        },
+        "gate": "open",
+        "kind": "hypernetwork",
+        "name": "hypernetwork"
+      },
+      {
+        "attach_layers": {
+          "12": [
+            6,
+            8
+          ],
+          "36": [
+            15,
+            21
+          ]
+        },
+        "config": {
+          "loops": 2
+        },
+        "gate": "open",
+        "kind": "looped",
+        "name": "looped_depth"
+      },
+      {
+        "attach_layers": {
+          "12": [
+            8
+          ],
+          "36": [
+            20
+          ]
+        },
+        "config": {
+          "heads": 4
+        },
+        "gate": "open",
+        "kind": "cross_attention",
+        "name": "cross_attention"
+      },
+      {
+        "attach_layers": {
+          "12": [
+            9
+          ],
+          "36": [
+            26
+          ]
+        },
+        "config": {
+          "concept_dim": 1024
+        },
+        "gate": "open",
+        "kind": "concept",
+        "name": "concept"
+      },
+      {
+        "attach_layers": {
+          "12": [
+            10
+          ],
+          "36": [
+            29
+          ]
+        },
+        "config": {
+          "steps": 2,
+          "vocab_size": 512
+        },
+        "gate": "open",
+        "kind": "diffusion",
+        "name": "diffusion"
+      },
+      {
+        "attach_layers": {
+          "12": [
+            11
+          ],
+          "36": [
+            31
+          ]
+        },
+        "config": {
+          "projection": 256
+        },
+        "gate": "open",
+        "kind": "jepa",
+        "name": "jepa"
+      },
+      {
+        "attach_layers": {
+          "12": [
+            2,
+            6
+          ],
+          "36": [
+            3,
+            12,
+            24,
+            33
+          ]
+        },
+        "config": {},
+        "gate": "open",
+        "kind": "liquid",
+        "name": "liquid",
+        "experimental": true
+      },
+      {
+        "attach_layers": {
+          "12": [
+            2,
+            6
+          ],
+          "36": [
+            3,
+            12,
+            24,
+            33
+          ]
+        },
+        "config": {
+          "heads": 4,
+          "kernel": "gdn"
+        },
+        "gate": "open",
+        "kind": "recurrent",
+        "name": "recurrent",
+        "experimental": true
+      }
+    ],
+    "name": "bubba-ultra-hybrid",
+    "parameter_budget": {
+      "core_1.785b": 1785312768,
+      "core_154m": 154159872,
+      "measured_by": "count_parameters(model) sums model.state_dict(); core counts include every RMSNorm weight; sidecar totals are the sum of the modules present in this folder",
+      "note": "sidecar totals are the sum of the modules present in this folder; concept, diffusion and JEPA are instantiated and their forward paths run when their gates are open, so they are counted here. The release_budget_excludes list records a FLOP-budget intent only, not a claim that those modules are absent.",
+      "release_budget_excludes": [
+        "concept",
+        "diffusion",
+        "jepa"
+      ],
+      "sidecar_overhead": {
+        "1.785b": 0.0571,
+        "154m": 0.2324
+      },
+      "sidecars_1.785b": 101910049,
+      "sidecars_154m": 35816731,
+      "total_1.785b": 1887222817,
+      "total_154m": 189976603
+    },
+    "policy": {
+      "core_baseline": "the dense core is the reference; with every gate closed the full graph is bit-exact to it",
+      "gate_policy": "every one of the 11 sidecars present in this folder is open at alpha 1.0 and its weights are untrained; liquid and recurrent are experimental and are off by default through disabled_sidecars, so 9 sidecars run on load; the closed-gate template lives in configs/architecture-release.json and this export does not carry that state",
+      "promotion": "a family is promoted only when it beats the core at matched active FLOPs",
+      "runtime_activation": "manifest only; module placement is never decided ad hoc at runtime"
+    },
+    "version": "0.1.0"
+  },
+  "architectures": [
+    "BubbaHFForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "attention_mode": "causal",
+  "attention_window": 4096,
+  "auto_map": {
+    "AutoConfig": "configuration_bubba.BubbaHFConfig",
+    "AutoModelForCausalLM": "modeling_bubba.BubbaHFForCausalLM"
+  },
+  "bubba_families": [
+    "moe",
+    "latent_moe",
+    "engram",
+    "hypernetwork",
+    "looped_depth",
+    "cross_attention",
+    "concept",
+    "diffusion",
+    "jepa",
+    "liquid",
+    "recurrent"
+  ],
+  "bubba_gates": "open",
+  "bubba_self_contained": true,
+  "bubba_untrained": true,
+  "dtype": "bfloat16",
+  "encoder_decoder": false,
+  "gate_state": {
+    "disabled": [
+      "liquid",
+      "recurrent"
+    ],
+    "enabled": true,
+    "gates": {
+      "concept": [
+        1.0
+      ],
+      "cross_attention": [
+        1.0
+      ],
+      "diffusion": [
+        1.0
+      ],
+      "engram": [
+        1.0,
+        1.0
+      ],
+      "hypernetwork": [
+        1.0,
+        1.0
+      ],
+      "jepa": [
+        1.0
+      ],
+      "latent_moe": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "liquid": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "looped_depth": [
+        1.0,
+        1.0
+      ],
+      "moe": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "recurrent": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "names": [
+      "moe",
+      "latent_moe",
+      "engram",
+      "hypernetwork",
+      "looped_depth",
+      "cross_attention",
+      "concept",
+      "diffusion",
+      "jepa",
+      "liquid",
+      "recurrent"
+    ],
+    "open_count": 9
+  },
+  "sidecar_training": "untrained",
+  "global_tokens": 64,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 1536,
+  "hnet_frontend": false,
+  "hybrid_layers": [],
+  "initializer_range": 0.02,
+  "intermediate_size": 8960,
+  "kv_cache_dtype": "auto",
+  "loop_layers": [],
+  "loop_repeats": 1,
+  "max_position_embeddings": 262144,
+  "model_config": {
+    "attention_dropout": 0.0,
+    "attention_mode": "causal",
+    "attention_window": 4096,
+    "dtype": "bfloat16",
+    "encoder_decoder": false,
+    "global_tokens": 64,
+    "head_dim": 128,
+    "hidden_act": "silu",
+    "hidden_size": 1536,
+    "hnet_frontend": false,
+    "hybrid_layers": [],
+    "initializer_range": 0.02,
+    "intermediate_size": 8960,
+    "kv_cache_dtype": "auto",
+    "loop_layers": [],
+    "loop_repeats": 1,
+    "max_position_embeddings": 262144,
+    "model_type": "bubba_core",
+    "name": "Bubba-Core-1.785B",
+    "num_attention_heads": 12,
+    "num_hidden_layers": 36,
+    "num_key_value_heads": 2,
+    "recurrent_kernel": "gdn",
+    "rms_norm_eps": 1e-06,
+    "rope_scaling": null,
+    "rope_theta": 1000000.0,
+    "source_encoder_layers": 2,
+    "tie_word_embeddings": true,
+    "vocab_size": 65536
+  },
+  "model_type": "bubba_core",
+  "name": "Bubba-Core-1.785B",
+  "num_attention_heads": 12,
+  "num_hidden_layers": 36,
+  "num_key_value_heads": 2,
+  "recurrent_kernel": "gdn",
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": null,
+  "rope_theta": 1000000.0,
+  "source_encoder_layers": 2,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.5.4",
+  "use_cache": false,
+  "vocab_size": 65536,
+  "experimental_sidecars": [
+    "liquid",
+    "recurrent"
+  ],
+  "disabled_sidecars": [
+    "liquid",
+    "recurrent"
+  ]
+}

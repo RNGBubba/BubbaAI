@@ -1,0 +1,23 @@
+{
+  "characters": 471795,
+  "documents": 69,
+  "shards": {
+    "train": [
+      {
+        "documents": 59,
+        "path": "data\\smoke\\train-00000.bin",
+        "tokens": 88417
+      }
+    ],
+    "val": [
+      {
+        "documents": 10,
+        "path": "data\\smoke\\val-00000.bin",
+        "tokens": 28248
+      }
+    ]
+  },
+  "tokenizer_dir": "<repo-root>\\checkpoints\\tokenizer-smoke",
+  "tokenizer_hash": "4fc34139d49bb717f714f803d184bd6db21067a0e374220d5b1e6332d0957b01",
+  "vocab_size": 9076
+}
